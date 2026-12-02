@@ -1,0 +1,12 @@
+# Saídas de compilação do MPLAB X
+build/
+dist/
+debug/
+nbproject/private/
+nbproject/Makefile-*.mk
+nbproject/Makefile-genesis.properties
+*.hex
+*.elf
+
+# Arquivos gerados pelo MCC a cada geração
+mcc-manifest-*.yml
