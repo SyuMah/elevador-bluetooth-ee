@@ -63,14 +63,14 @@ void PIN_MANAGER_Initialize(void)
     /**
     TRISx registers
     */
-    TRISA = 0xBF;
+    TRISA = 0xB7;
     TRISB = 0xED;
 
     /**
     ANSELx registers
     */
     ANSELB = 0xC8;
-    ANSELA = 0x1F;
+    ANSELA = 0x0F;
 
     /**
     WPUx registers
