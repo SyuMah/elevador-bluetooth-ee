@@ -21,6 +21,12 @@ static char rxBuffer[6];
 static uint8_t rxIndice = 0U;
 static bool quadroAberto = false;
 
+/* Fila de bytes recebidos, esvaziada pela interrupção de 1 ms (o EUSART só guarda 2 bytes) */
+#define RX_FILA_TAM 32U
+static volatile uint8_t rxFila[RX_FILA_TAM];
+static volatile uint8_t rxEntrada = 0U;
+static uint8_t rxSaida = 0U;
+
 /* Padrões gráficos nas colunas 1 a 4 para os andares 0, 1, 2 e 3 */
 static const uint8_t FONTE_ANDAR[4][4] = {
     {0x3EU, 0x41U, 0x41U, 0x3EU}, /* Andar 0 */
@@ -74,9 +80,17 @@ void INTERFACE_Inicializar(void) {
     quadroAberto = false;
 }
 
-void SERIAL_ProcessarRecepcao(void) {
+void SERIAL_Tick1ms(void) {
     while (EUSART_is_rx_ready()) {
-        char c = (char)EUSART_Read();
+        rxFila[rxEntrada] = EUSART_Read();
+        rxEntrada = (uint8_t)((rxEntrada + 1U) % RX_FILA_TAM);
+    }
+}
+
+void SERIAL_ProcessarRecepcao(void) {
+    while (rxSaida != rxEntrada) {
+        char c = (char)rxFila[rxSaida];
+        rxSaida = (uint8_t)((rxSaida + 1U) % RX_FILA_TAM);
 
         if (c == '$') {
             quadroAberto = true;

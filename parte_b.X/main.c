@@ -66,6 +66,13 @@ volatile bool g_flagTelemetria300ms = false;
 volatile uint16_t g_contadorEsperaMs = 0U;
 volatile bool g_eventoSensorAndar = false;
 
+// Interrupção de 1 ms do TMR1: base de tempo da parte B e leitura da serial
+static void Tick1ms(void)
+{
+    CONTROLE_Tick1ms();
+    SERIAL_Tick1ms();
+}
+
 /*
                          Main application
  */
@@ -75,7 +82,7 @@ void main(void)
     SYSTEM_Initialize();
     OPTION_REGbits.nWPUEN = 0;                      // liga os pull-ups internos (S1 e S2 não têm resistor na placa)
 
-    TMR1_SetInterruptHandler(CONTROLE_Tick1ms);     // base de tempo da parte B (1 ms)
+    TMR1_SetInterruptHandler(Tick1ms);              // base de tempo e serial (1 ms)
     TMR4_SetInterruptHandler(Movimentacao_Tick1ms); // encoder e velocidade da parte A (1 ms)
 
     CONTROLE_Inicializar();

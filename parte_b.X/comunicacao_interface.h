@@ -17,6 +17,11 @@
 void INTERFACE_Inicializar(void);
 
 /**
+ * @brief Guarda na fila os bytes que chegaram pela UART. Chamada a cada 1 ms pela interrupção do TMR1.
+ */
+void SERIAL_Tick1ms(void);
+
+/**
  * @brief Processa bytes recebidos pela UART e trata comandos no formato "$OD<cr>".
  */
 void SERIAL_ProcessarRecepcao(void);
