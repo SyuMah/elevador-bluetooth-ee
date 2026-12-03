@@ -207,7 +207,8 @@ void MATRIZ_AtualizarDisplay(void) {
     /* Coluna 8 (bits 3..0): andares pendentes no percurso */
     colunas[7] |= (uint8_t)(mascaraLocal & 0x0FU);
 
+    /* A matriz está montada espelhada: a coluna 1 do desenho vai no dígito 8 do MAX7219 */
     for (uint8_t col = 0U; col < 8U; col++) {
-        MAX7219_Escrever((uint8_t)(col + 1U), colunas[col]);
+        MAX7219_Escrever((uint8_t)(8U - col), colunas[col]);
     }
 }

@@ -3512,7 +3512,7 @@
       </entry>
       <entry>
          <key class="com.microchip.mcc.core.tokenManager.RegisterKey" moduleName="Pin Module" registerAlias="WPUB"/>
-         <value>0</value>
+         <value>9</value>
       </entry>
       <entry>
          <key class="com.microchip.mcc.core.tokenManager.SettingKey" moduleName="Pin Module" registerAlias="ANSELA" settingAlias="ANSA0"/>
@@ -3840,7 +3840,7 @@
       </entry>
       <entry>
          <key class="com.microchip.mcc.core.tokenManager.SettingKey" moduleName="Pin Module" registerAlias="WPUB" settingAlias="WPUB0"/>
-         <value>clear</value>
+         <value>set</value>
       </entry>
       <entry>
          <key class="com.microchip.mcc.core.tokenManager.SettingKey" moduleName="Pin Module" registerAlias="WPUB" settingAlias="WPUB1"/>
@@ -3852,7 +3852,7 @@
       </entry>
       <entry>
          <key class="com.microchip.mcc.core.tokenManager.SettingKey" moduleName="Pin Module" registerAlias="WPUB" settingAlias="WPUB3"/>
-         <value>clear</value>
+         <value>set</value>
       </entry>
       <entry>
          <key class="com.microchip.mcc.core.tokenManager.SettingKey" moduleName="Pin Module" registerAlias="WPUB" settingAlias="WPUB4"/>
@@ -5102,7 +5102,7 @@
       </entry>
       <entry>
          <file>mcc_generated_files\mcc.c</file>
-         <hash>9989a2ac8077e1040b5131b7a47352a05f924f8e0f8a58864a148ea482c7c9eb</hash>
+         <hash>f3b00957916b9c647e357a63d746bac41af456f1fa83270352884f5f556d2cae</hash>
       </entry>
       <entry>
          <file>mcc_generated_files\mcc.h</file>
@@ -5110,7 +5110,7 @@
       </entry>
       <entry>
          <file>mcc_generated_files\pin_manager.c</file>
-         <hash>50d653e92ab4ad86fa567aa424fc12fa17dabb1ccd6be45fd39fc4e8b9ad21f1</hash>
+         <hash>34b8ac53c6c53fa610440ca64ba14f6e93a462757f50a7914b20a036134f2a54</hash>
       </entry>
       <entry>
          <file>mcc_generated_files\pin_manager.h</file>
