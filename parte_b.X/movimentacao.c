@@ -160,6 +160,9 @@ static void Mov_SincronizarEncoder(void)
     }
     s_tmr0Ant = atual;
 
+    /* Os 215 do roteiro são bordas; o TMR0 conta só a descida, então cada pulso vale 2. */
+    delta = (uint8_t)(delta << 1);
+
     /* Motor parado fora da janela de inércia: descarta os pulsos (ruído/vibração). */
     if (s_estadoMotor == MOTOR_PARADO)
     {
