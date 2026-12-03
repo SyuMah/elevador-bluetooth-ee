@@ -51,6 +51,9 @@
 
 
 
+void (*IOCBF0_InterruptHandler)(void);
+void (*IOCBF3_InterruptHandler)(void);
+
 
 void PIN_MANAGER_Initialize(void)
 {
@@ -63,13 +66,13 @@ void PIN_MANAGER_Initialize(void)
     /**
     TRISx registers
     */
-    TRISA = 0xB7;
+    TRISA = 0x37;
     TRISB = 0xED;
 
     /**
     ANSELx registers
     */
-    ANSELB = 0xC8;
+    ANSELB = 0xC0;
     ANSELA = 0x0F;
 
     /**
@@ -86,15 +89,105 @@ void PIN_MANAGER_Initialize(void)
     APFCON0 = 0xC0;
     APFCON1 = 0x01;
 
+    /**
+    IOCx registers 
+    */
+    //interrupt on change for group IOCBF - flag
+    IOCBFbits.IOCBF0 = 0;
+    //interrupt on change for group IOCBF - flag
+    IOCBFbits.IOCBF3 = 0;
+    //interrupt on change for group IOCBN - negative
+    IOCBNbits.IOCBN0 = 1;
+    //interrupt on change for group IOCBN - negative
+    IOCBNbits.IOCBN3 = 1;
+    //interrupt on change for group IOCBP - positive
+    IOCBPbits.IOCBP0 = 1;
+    //interrupt on change for group IOCBP - positive
+    IOCBPbits.IOCBP3 = 1;
 
 
 
+    // register default IOC callback functions at runtime; use these methods to register a custom function
+    IOCBF0_SetInterruptHandler(IOCBF0_DefaultInterruptHandler);
+    IOCBF3_SetInterruptHandler(IOCBF3_DefaultInterruptHandler);
    
+    // Enable IOCI interrupt 
+    INTCONbits.IOCIE = 1; 
     
 }
   
 void PIN_MANAGER_IOC(void)
 {   
+	// interrupt on change for pin IOCBF0
+    if(IOCBFbits.IOCBF0 == 1)
+    {
+        IOCBF0_ISR();  
+    }	
+	// interrupt on change for pin IOCBF3
+    if(IOCBFbits.IOCBF3 == 1)
+    {
+        IOCBF3_ISR();  
+    }	
+}
+
+/**
+   IOCBF0 Interrupt Service Routine
+*/
+void IOCBF0_ISR(void) {
+
+    // Add custom IOCBF0 code
+
+    // Call the interrupt handler for the callback registered at runtime
+    if(IOCBF0_InterruptHandler)
+    {
+        IOCBF0_InterruptHandler();
+    }
+    IOCBFbits.IOCBF0 = 0;
+}
+
+/**
+  Allows selecting an interrupt handler for IOCBF0 at application runtime
+*/
+void IOCBF0_SetInterruptHandler(void (* InterruptHandler)(void)){
+    IOCBF0_InterruptHandler = InterruptHandler;
+}
+
+/**
+  Default interrupt handler for IOCBF0
+*/
+void IOCBF0_DefaultInterruptHandler(void){
+    // add your IOCBF0 interrupt custom code
+    // or set custom function using IOCBF0_SetInterruptHandler()
+}
+
+/**
+   IOCBF3 Interrupt Service Routine
+*/
+void IOCBF3_ISR(void) {
+
+    // Add custom IOCBF3 code
+
+    // Call the interrupt handler for the callback registered at runtime
+    if(IOCBF3_InterruptHandler)
+    {
+        IOCBF3_InterruptHandler();
+    }
+    IOCBFbits.IOCBF3 = 0;
+}
+
+/**
+  Allows selecting an interrupt handler for IOCBF3 at application runtime
+*/
+void IOCBF3_SetInterruptHandler(void (* InterruptHandler)(void)){
+    IOCBF3_InterruptHandler = InterruptHandler;
+}
+
+/**
+  Default interrupt handler for IOCBF3
+*/
+void IOCBF3_DefaultInterruptHandler(void){
+    // add your IOCBF3 interrupt custom code
+    // or set custom function using IOCBF3_SetInterruptHandler()
 }
 
 /**

@@ -16,6 +16,9 @@
 
 #define MAX_SOLICITACOES        5U      /**< Número máximo de solicitações simultâneas */
 #define TOTAL_ANDARES           4U      /**< Andares numerados de 0 a 3 */
+#define ANDAR_TERREO            0U      /**< Andar 0 (sensor S1) */
+#define ANDAR_TOPO              3U      /**< Andar 3 (sensor S4) */
+#define ANDAR_INVALIDO          0xFFU   /**< Sem andar: entre andares ou sem alvo */
 #define PERCURSO_TOTAL_MM       180U    /**< Percurso útil total em milímetros */
 #define PULSOS_PERCURSO_TOTAL   215U    /**< Total de pulsos do encoder nos 180 mm */
 
@@ -24,6 +27,9 @@
 #define TEMPO_REVERSAO_MS       500U    /**< Espera antes de inverter sentido do motor em ms */
 
 #define PWM_DUTY_PADRAO         450U    /**< Ciclo útil inicial (resolução 10 bits: ~44%) */
+#define PWM_DUTY_MIN            410U    /**< Ciclo útil mínimo (~40%) */
+#define PWM_DUTY_MAX            512U    /**< Ciclo útil máximo (~50%) */
+#define VELOCIDADE_MAX_DECIMM_S 511U    /**< Limite da velocidade medida (51.1 mm/s) */
 
 /* ============================================================================
  * TIPOS E ESTRUTURAS DE DADOS (TYPEDEFS)

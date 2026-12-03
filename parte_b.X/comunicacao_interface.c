@@ -7,7 +7,6 @@
 #include "projeto_config.h"
 #include "mcc_generated_files/mcc.h"
 #include "mcc_generated_files/spi1.h"
-#include <stdio.h>
 
 /* Registradores principais do controlador MAX7219 */
 #define MAX7219_REG_NOOP        0x00U
@@ -41,6 +40,18 @@ static void MAX7219_Escrever(uint8_t reg, uint8_t dado) {
     (void)SPI_TransferirByte(reg);
     (void)SPI_TransferirByte(dado);
     IO_RB1_SetHigh();
+}
+
+/* Envia 'digitos' algarismos decimais de 'valor', com zeros à esquerda */
+static void SERIAL_EscreverNumero(uint16_t valor, uint8_t digitos) {
+    char texto[5];
+    for (uint8_t i = digitos; i > 0U; i--) {
+        texto[i - 1U] = (char)('0' + (valor % 10U));
+        valor /= 10U;
+    }
+    for (uint8_t i = 0U; i < digitos; i++) {
+        EUSART_Write((uint8_t)texto[i]);
+    }
 }
 
 void INTERFACE_Inicializar(void) {
@@ -125,39 +136,39 @@ void SERIAL_EnviarTelemetria(void) {
         codigoMotor = (uint8_t)MOTOR_DESCENDO;
     }
 
-    uint16_t velInt  = velDeciMmSLocal / 10U;
-    uint16_t velDec  = velDeciMmSLocal % 10U;
-    uint16_t tempInt = tempDeciCLocal / 10U;
-    uint16_t tempDec = tempDeciCLocal % 10U;
-
-    char txBuffer[36];
-    int tamanho = sprintf(txBuffer, "$%u,%u,%u,%03u,%02u.%u,%03u.%u\r",
-                          (unsigned int)ultimoAndarLocal,
-                          (unsigned int)andarDestinoLocal,
-                          (unsigned int)codigoMotor,
-                          (unsigned int)posicaoMmLocal,
-                          (unsigned int)velInt,
-                          (unsigned int)velDec,
-                          (unsigned int)tempInt,
-                          (unsigned int)tempDec);
-
-    for (int i = 0; i < tamanho; i++) {
-        EUSART_Write((uint8_t)txBuffer[i]);
-    }
+    /* Quadro "$A,D,M,HHH,VV.V,TTT.T\r" montado sem sprintf (economiza memória de programa) */
+    EUSART_Write('$');
+    SERIAL_EscreverNumero(ultimoAndarLocal, 1U);
+    EUSART_Write(',');
+    SERIAL_EscreverNumero(andarDestinoLocal, 1U);
+    EUSART_Write(',');
+    SERIAL_EscreverNumero(codigoMotor, 1U);
+    EUSART_Write(',');
+    SERIAL_EscreverNumero(posicaoMmLocal, 3U);
+    EUSART_Write(',');
+    SERIAL_EscreverNumero(velDeciMmSLocal / 10U, 2U);
+    EUSART_Write('.');
+    SERIAL_EscreverNumero(velDeciMmSLocal % 10U, 1U);
+    EUSART_Write(',');
+    SERIAL_EscreverNumero(tempDeciCLocal / 10U, 3U);
+    EUSART_Write('.');
+    SERIAL_EscreverNumero(tempDeciCLocal % 10U, 1U);
+    EUSART_Write('\r');
 }
 
 void SENSORES_AtualizarTemperatura(void) {
     /* ADC 10 bits (0..1023), VDD = 5,0 V e LM35 = 10 mV/°C -> décimos de °C */
+    /* 5000/1024 ~ 39/8 (erro de 0,2%), conta em 16 bits */
     adc_result_t leituraAdc = ADC_GetConversion(channel_AN2);
-    uint32_t tempDecimos = ((uint32_t)leituraAdc * 5000UL) >> 10;
+    uint16_t tempDecimos = (uint16_t)(((uint16_t)leituraAdc * 39U) >> 3);
 
-    if (tempDecimos > 999UL) {
-        tempDecimos = 999UL;
+    if (tempDecimos > 999U) {
+        tempDecimos = 999U;
     }
 
     bool gieAnterior = INTCONbits.GIE;
     INTCONbits.GIE = 0;
-    g_elevador.temperaturaDeciC = (uint16_t)tempDecimos;
+    g_elevador.temperaturaDeciC = tempDecimos;
     INTCONbits.GIE = gieAnterior;
 }
 
