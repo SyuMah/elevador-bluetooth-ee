@@ -2,7 +2,7 @@
    CMP2 Generated Driver File
  
    @Company
-     Microchip Technology Inc.
+     Microchip Technology Inc. 
  
    @File Name
      cmp2.c
@@ -52,8 +52,12 @@
 #include <xc.h>
 #include "cmp2.h"
 
-/* [PATCH-MOVIMENTACAO] Hook de callback para a ISR do CMP2 (mesmo padrao do TMR4/IOC do MCC). */
+/* [PATCH-MOVIMENTACAO] Ponteiro de funcao para callback dinamico da ISR do CMP2.
+ * Esta versao do MCC nao gera suporte nativo a callbacks para comparadores.
+ * Armazena o endereco da rotina da aplicacao (ex.: Mov_ISR_S4) registrada em
+ * tempo de execucao, replicando o mesmo padrao usado pelos drivers TMR4 e IOC */
 void (*CMP2_InterruptHandler)(void);
+
 /**
   Section: CMP2 APIs
 */
@@ -76,7 +80,9 @@ void CMP2_Initialize(void)
     // Clearing IF flag before enabling the interrupt.
     PIR2bits.C2IF = 0;
 
-    // [PATCH-MOVIMENTACAO] handler default (nunca nulo)
+    /* [PATCH-MOVIMENTACAO] Vincula o handler padrao vazio antes de habilitar C2IE.
+     * Garante que o ponteiro nunca esteja nulo caso ocorra uma interrupcao
+     * imediatamente apos PIE2bits.C2IE = 1, evitando desvio para o vetor de reset */
     CMP2_SetInterruptHandler(CMP2_DefaultInterruptHandler);
 
     // Enabling CMP2 interrupt.
@@ -93,19 +99,26 @@ void CMP2_ISR(void)
     // clear the CMP2 interrupt flag
     PIR2bits.C2IF = 0;
 
-    // [PATCH-MOVIMENTACAO] chama o callback registrado em tempo de execucao
+    /* [PATCH-MOVIMENTACAO] Despacha o callback da aplicacao em contexto de ISR.
+     * A flag PIR2bits.C2IF ja foi limpa acima; verifica se o ponteiro e valido
+     * antes da chamada indireta para tratar a deteccao do sensor S4 (RA1) */
     if(CMP2_InterruptHandler)
     {
         CMP2_InterruptHandler();
     }
 }
 
-/** [PATCH-MOVIMENTACAO] Seleciona o handler da interrupcao do CMP2 em tempo de execucao. */
+/* [PATCH-MOVIMENTACAO] Registra a rotina de atendimento da interrupcao do CMP2.
+ * Permite que o modulo movimentacao.c associe Mov_ISR_S4() durante o Init()
+ * sem precisar acoplar logica da aplicacao dentro do driver do MCC.
+ * Atencao: a funcao registrada executa dentro da ISR (deve ser curta e nao-bloqueante) */
 void CMP2_SetInterruptHandler(void (* InterruptHandler)(void)){
     CMP2_InterruptHandler = InterruptHandler;
 }
 
-/** [PATCH-MOVIMENTACAO] Handler default (nao faz nada). */
+/* [PATCH-MOVIMENTACAO] Rotina padrao de seguranca (no-op) para o CMP2.
+ * Mantem o ponteiro de interrupcao valido enquanto nenhum callback da aplicacao
+ * for registrado ou caso se deseje desativar o tratamento de borda */
 void CMP2_DefaultInterruptHandler(void){
     // add your CMP2 interrupt custom code
     // or set custom function using CMP2_SetInterruptHandler()

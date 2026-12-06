@@ -1,152 +1,100 @@
 /**
  * @file movimentacao.c
- * @brief Módulo de Movimentação e Sensoriamento: ponte H, sensores Hall, encoder, posição e velocidade.
+ * @brief Modulo de Movimentação e Sensoriamento: ponte H, sensores Hall, encoder, posição e velocidade.
  *
  * @details
- * Decisões de projeto:
- *  - **Encoder**: o TMR0 conta em hardware as bordas de descida de RA4 (T0CKI). O módulo
- *    lê o TMR0 e acumula a diferença (uint8_t, com wrap natural) em @c s_pulsos, somando ou
- *    subtraindo conforme o sentido (Dir). A sincronização é feita sempre que o sentido pode
- *    mudar ou o valor é usado (comando de motor, ISR de sensor, tick de 1 ms, Atualizar),
- *    portanto nenhum pulso é contado no sentido errado.
- *  - **ISRs enxutas**: nas ISRs só há comparações, somas de 8/16 bits e acessos a registradores.
- *    A conversão pulsos->mm (divisão) e velocidade (divisão) ficam em Movimentacao_Atualizar().
- *  - **Velocidade**: média de blocos de 4 pulsos (tempo medido pelo tick de 1 ms):
- *    v[dmm/s] = N * 8372 / dt[ms], onde 8372 = 180 mm * 10 * 1000 / 215 pulsos.
- *  - **Concorrência**: variáveis compartilhadas são @c volatile; leituras/escritas multi-byte
- *    no loop principal ocorrem com GIE desabilitado (salva e restaura o estado anterior).
- *  - **Parada**: PWM = 0 com IN1 != IN2 coloca o TB6612FNG em freio curto (parada rápida).
- *    Nos fins de curso o hardware (D1/D2 + BC547) também força IN1 = IN2 = 0 (stop).
- *  - **Sem float/double**.
- *  - **Referência dos comparadores**: FVR (FVRCON: CDAFVR = 2x => 2,048 V) ligada à entrada
- *    positiva de CMP1/CMP2. O A3144 em condução fica abaixo de 0,4 V e solto vai a ~5 V, logo o
- *    limiar de 2,048 V fica longe dos dois níveis. A lógica não muda em relação ao DAC: pino abaixo
- *    do limiar => CxOUT = 1 => sensor ativo.
- *  - **Janela de inércia do encoder**: com o motor parado só são contados pulsos nos
- *    MOV_JANELA_INERCIA_MS ms seguintes ao corte (inércia da cabine). Depois disso o TMR0 continua
- *    sendo lido, mas os pulsos são descartados (ruído/vibração não alteram a posição).
- *
- * @note Os comparadores do MCC desta versão não têm hook de callback. Este módulo usa
- *       CMP1_SetInterruptHandler()/CMP2_SetInterruptHandler(), adicionadas por um patch mínimo
- *       (marcado com [PATCH-MOVIMENTACAO]) em cmp1.c/h e cmp2.c/h. Se o MCC for regenerado,
- *       o patch precisa ser reaplicado.
+ * Decisoes de arquitetura e implementacao:
+ *  - Encoder em hardware: o TMR0 conta bordas de descida em RA4 (T0CKI).
+ *    O modulo acumula a diferenca modulo 256 em s_pulsos conforme o sentido atual (Dir),
+ *    sincronizando antes de qualquer mudanca de direcao ou leitura de odometria;
+ *  - ISRs enxutas: interrupcoes executam apenas comparacoes, somas de 8/16 bits
+ *    e escrita em registradores. Divisoes de 16 bits para posicao (mm) e velocidade
+ *    (0,1 mm/s) ficam isoladas no loop principal em Movimentacao_Atualizar();
+ *  - Aritmetica inteira: dispensa ponto flutuante (float/double), economizando
+ *    Flash, RAM e ciclos de CPU no PIC16F1827;    
+ *  - Concorrencia segura: estados compartilhados com ISRs usam volatile e blocos
+ *    multi-byte no loop principal sao protegidos salvando e restaurando GIE;
+ *  - Frenagem e protecao: PWM = 0 com Dir inalterado (IN1 != IN2) aplica freio
+ *    curto (short brake) no TB6612FNG. Uma janela de inercia de 50 ms contabiliza
+ *    o deslizamento apos o corte e descarta vibracoes posteriores;
+ *  - Referencia dos comparadores: FVR configurado em 2x (2,048 V) alimenta a
+ *    entrada nao-inversora de CMP1 (S3) e CMP2 (S4). Como o A3144 conduz abaixo
+ *    de 0,4 V e sobe a ~5 V em repouso, pino menor que 2,048 V leva CxOUT = 1 (ativo).
+ * 
+ * @note 
+ *    Os drivers CMP1 e CMP2 gerados pelo MCC nao possuem hook nativo de callback.
+ *    Este modulo utiliza CMP1_SetInterruptHandler() e CMP2_SetInterruptHandler(),
+ *    adicionados via patch manual ([PATCH-MOVIMENTACAO]) em cmp1.c/h e cmp2.c/h.
  */
 
 #include "movimentacao.h"
 #include "mcc_generated_files/mcc.h"
 
-/* ============================================================================
- * CONSTANTES PRIVADAS
- * ============================================================================ */
-
-/** @brief Pulsos por bloco de medição de velocidade. */
-#define MOV_VEL_PULSOS_BLOCO    4U
-
-/** @brief Máximo de pulsos por bloco (evita estouro de 16 bits em N * MOV_VEL_K: 7 * 8372 = 58604). */
-#define MOV_VEL_N_MAX           7U
-
-/** @brief Décimos de mm por pulso x 1000: (180 mm * 10 * 1000) / 215 = 8372. */
+/* Parametros de medicao de velocidade por blocos de pulsos.
+ * A velocidade e calculada a cada 4 bordas acumuladas usando aritmetica inteira:
+ * v [0,1 mm/s] = (N * MOV_VEL_K) / dt [ms], onde MOV_VEL_K = (180 * 10 * 1000) / 215 = 8372.
+ * Limitar N a 7 evita estouro de 16 bits no numerador (7 * 8372 = 58604 < 65535)*/
+#define MOV_VEL_PULSOS_BLOCO    4U  // Numero minimo de bordas para fechar um bloco
+#define MOV_VEL_N_MAX           7U  // Teto de bordas por bloco (evita overflow 16 bits)
 #define MOV_VEL_K               ((uint16_t)((PERCURSO_TOTAL_MM * 10000UL) / PULSOS_PERCURSO_TOTAL))
 
-/** @brief Sem pulsos por este tempo com o motor ligado => velocidade indicada = 0. */
-#define MOV_TIMEOUT_VEL_MS      400U
+/* Temporizacoes internas de seguranca e filtragem do encoder */
+#define MOV_TIMEOUT_VEL_MS      400U    // Tempo sem pulsos com motor ligado para zerar vel.
+#define MOV_JANELA_INERCIA_MS   50U     // Janela apos corte do PWM para contar inercia
+#define MOV_FVR_ESTABILIZACAO_US 100U   // Atraso de assentamento da FVR antes de ler CMPx
 
-/** @brief Após o corte do PWM, pulsos do encoder ainda são aceitos por este tempo (inércia da cabine). */
-#define MOV_JANELA_INERCIA_MS   50U
+/* Acionamento da direcao da ponte H (pino RA7) */
+#define DIR_SUBIR()             IO_RA7_SetHigh()    // Dir = 1: sentido ascendente
+#define DIR_DESCER()            IO_RA7_SetLow()     // Dir = 0: sentido descendente
 
-/** @brief Tempo de assentamento da FVR antes da primeira leitura dos comparadores (conservador). */
-#define MOV_FVR_ESTABILIZACAO_US 100U
-
-/* ----------------------------------------------------------------------------
- * Acesso aos pinos (nomes gerados pelo MCC em pin_manager.h)
- * ---------------------------------------------------------------------------- */
-
-/** @brief Dir = 1 (sobe). */
-#define DIR_SUBIR()             IO_RA7_SetHigh()
-/** @brief Dir = 0 (desce). */
-#define DIR_DESCER()            IO_RA7_SetLow()
-
-/** @brief S1 (RB0): saída coletor aberto do A3144, ativo em nível baixo. */
+/* Leitura instantanea dos sensores Hall A3144 de cada andar.
+ * S1 e S2 usam entradas digitais com pull-up;
+ * S3 e S4 usam comparadores analogicos contra FVR = 2,048 V */
 #define S1_ATIVO()              (IO_RB0_GetValue() == 0)
-/** @brief S2 (RB3): ativo em nível baixo. */
 #define S2_ATIVO()              (IO_RB3_GetValue() == 0)
-/** @brief S3 (RA0 em C1IN0-): FVR 2x (2,048 V) em C1VP; pino < 2,048 V => C1OUT = 1 => ativo. */
 #define S3_ATIVO()              (CMP1_GetOutputStatus())
-/** @brief S4 (RA1 em C2IN1-): FVR 2x (2,048 V) em C2VP; pino < 2,048 V => C2OUT = 1 => ativo. */
 #define S4_ATIVO()              (CMP2_GetOutputStatus())
 
-/* ----------------------------------------------------------------------------
- * Seção crítica (salva e restaura GIE: seguro mesmo se já estiver desabilitado)
- * ---------------------------------------------------------------------------- */
-
-/** @brief Entra na seção crítica; @p v recebe o GIE anterior. */
+/* Controle de secao critica reentrante: salva o estado atual de GIE antes de
+ * desabilitar interrupcoes e o restaura ao sair, evitando reativar GIE
+ * indevidamente caso ja estivesse desabilitado por uma rotina chamadora */
 #define MOV_ENTRAR_CRITICA(v)   do { (v) = (uint8_t)INTCONbits.GIE; INTCONbits.GIE = 0; } while (0)
-/** @brief Sai da seção crítica restaurando o GIE salvo em @p v. */
 #define MOV_SAIR_CRITICA(v)     do { if (v) { INTCONbits.GIE = 1; } } while (0)
 
-/* ============================================================================
- * ESTADO PRIVADO (compartilhado com ISRs => volatile)
- * ============================================================================ */
+/* Compartilhado com ISRs => volatile
+ * Variaveis de odometria, estado do motor e eventos de andar */
+static volatile uint8_t  s_tmr0Ant;     // Ultima leitura do TMR0 para calculo de delta
+static volatile uint16_t s_pulsos;      // Bordas acumuladas, saturadas em [0, 215]
+static volatile bool     s_subindo;     // Espelho logico do pino Dir (true = subindo)
+static volatile uint8_t  s_estadoMotor; // Estado para telemetria (0 = parado, 2, 3)
+static volatile uint8_t  s_ultimoAndar; // Ultimo andar detectado pelos sensores (0..3)
+static volatile uint8_t  s_andarAlvo;   // Alvo de uso unico (ANDAR_INVALIDO = sem alvo)
+static volatile bool     s_chegouDestino;   // Flag de chegada levantada na ISR do sensor
+static volatile bool     s_paradaProtecao;  // Flag de corte por protecao de fim de curso
+static volatile bool     s_referenciado;    // true apos S1 calibrar o zero fisico em 0 mm
 
-/** @brief Último valor lido do TMR0 (referência para o cálculo do delta de pulsos). */
-static volatile uint8_t  s_tmr0Ant;
-/** @brief Contagem de pulsos do encoder, saturada em [0, PULSOS_PERCURSO_TOTAL]. */
-static volatile uint16_t s_pulsos;
-/** @brief Espelho do pino Dir: true = sobe. */
-static volatile bool     s_subindo;
-/** @brief Estado do motor para a telemetria: MOTOR_PARADO / MOTOR_DESCENDO / MOTOR_SUBINDO. */
-static volatile uint8_t  s_estadoMotor;
-/** @brief Último andar atingido (0..3). */
-static volatile uint8_t  s_ultimoAndar;
-/** @brief Andar-alvo definido pela Pessoa 2 (ANDAR_INVALIDO = sem alvo). */
-static volatile uint8_t  s_andarAlvo;
-/** @brief Flag chegou_destino (levantada na ISR, consumida por Movimentacao_ConsumirChegada()). */
-static volatile bool     s_chegouDestino;
-/** @brief Flag de parada por proteção de fim de curso. */
-static volatile bool     s_paradaProtecao;
-/** @brief true após S1 ter calibrado o zero. */
-static volatile bool     s_referenciado;
+/* Variaveis de base de tempo (1 ms) e acumuladores de velocidade */
+static volatile uint16_t s_ms;  // Relogio livre de 1 ms (wrap natural 16 bits)
+static volatile uint16_t s_msParada;    // Instante do corte de PWM (inicio da inercia)
+static volatile bool     s_janelaInercia;   // true enquanto aceita pulsos pos-parada
+static volatile uint16_t s_msUltPulso;  // Instante do ultimo pulso medido
+static volatile uint16_t s_acumDtMs;    // Tempo acumulado (ms) do bloco em formacao
+static volatile uint8_t  s_acumN;   // Pulsos acumulados do bloco em formacao
+static volatile bool     s_aguardaPrimeiroPulso;    // Descarta intervalo morto na partida do motor
+static volatile uint8_t  s_blocoN;      // Total de pulsos do ultimo bloco fechado
+static volatile uint16_t s_blocoDtMs;   // Duracao (ms) do ultimo bloco fechado
+static volatile bool     s_blocoNovo;   // Sinaliza bloco pronto para calculo no loop
 
-/** @brief Contador de milissegundos (wrap em 65536; só diferenças são usadas). */
-static volatile uint16_t s_ms;
-/** @brief Instante (s_ms) em que o motor passou de ligado para parado (início da janela de inércia). */
-static volatile uint16_t s_msParada;
-/** @brief true enquanto a janela de inércia está aberta (evita reabertura por wrap de s_ms). */
-static volatile bool     s_janelaInercia;
-/** @brief Instante (s_ms) do último pulso contabilizado para a velocidade. */
-static volatile uint16_t s_msUltPulso;
-/** @brief Soma dos intervalos (ms) do bloco de velocidade em formação. */
-static volatile uint16_t s_acumDtMs;
-/** @brief Pulsos do bloco de velocidade em formação. */
-static volatile uint8_t  s_acumN;
-/** @brief true: o próximo pulso só marca o instante de referência (descarta a partida do motor). */
-static volatile bool     s_aguardaPrimeiroPulso;
-/** @brief Último bloco completo: pulsos. */
-static volatile uint8_t  s_blocoN;
-/** @brief Último bloco completo: duração em ms. */
-static volatile uint16_t s_blocoDtMs;
-/** @brief true quando há um bloco novo ainda não convertido em velocidade. */
-static volatile bool     s_blocoNovo;
+/* Saidas processadas no loop principal (Movimentacao_Atualizar) */
+static volatile uint8_t  s_posicaoMm;   // Altura convertida em milimetros (0..180)
+static volatile uint16_t s_velocidadeDeciMmS;   // Velocidade filtrada em 0,1 mm/s (0..511)
 
-/* Estado atualizado apenas no loop principal (Movimentacao_Atualizar) */
-
-/** @brief Posição em mm calculada na última atualização. */
-static volatile uint8_t  s_posicaoMm;
-/** @brief Velocidade em décimos de mm/s calculada na última atualização. */
-static volatile uint16_t s_velocidadeDeciMmS;
-
-/* ============================================================================
- * FUNÇÕES PRIVADAS
- * ============================================================================ */
-
-/**
- * @brief Incorpora ao contador os pulsos acumulados no TMR0 desde a última chamada.
- * @details Deve ser chamada com GIE = 0 (ou de dentro de uma ISR). Custo: uma leitura do TMR0,
- *          uma subtração de 8 bits e, se houve pulso, uma soma/subtração de 16 bits.
- *          O delta é calculado em uint8_t, então o overflow do TMR0 (255 -> 0) é tratado
- *          naturalmente. O sentido usado é o do pino Dir, que só muda com o motor parado
- *          e após uma chamada desta função.
- */
+/* Incorpora ao contador s_pulsos os pulsos acumulados no TMR0 desde a ultima leitura
+ * e alimenta os acumuladores de tempo/pulsos para o calculo de velocidade.
+ * Deve executar exclusivamente em contexto atomico (ISR ou com GIE = 0). A diferenca
+ * em uint8_t trata o estouro de 8 bits do TMR0 automaticamente, e o deslocamento
+ * (delta << 1) converte pulsos de descida em bordas (215 bordas = percurso total).
+ * Com o motor parado, pulsos so sao aceitos dentro dos 50 ms da janela de inercia */
 static void Mov_SincronizarEncoder(void)
 {
     uint8_t  atual = TMR0_ReadTimer();
@@ -156,14 +104,14 @@ static void Mov_SincronizarEncoder(void)
 
     if (delta == 0U)
     {
-        return;
+        return;         // Nenhum pulso novo desde a ultima leitura
     }
     s_tmr0Ant = atual;
 
-    /* Os 215 do roteiro são bordas; o TMR0 conta só a descida, então cada pulso vale 2. */
+    /* O TMR0 conta apenas bordas de descida; multiplica por 2 para obter bordas totais */
     delta = (uint8_t)(delta << 1);
 
-    /* Motor parado fora da janela de inércia: descarta os pulsos (ruído/vibração). */
+    /* Motor parado fora da janela de inercia: descarta os pulsos (ruído/vibração). */
     if (s_estadoMotor == MOTOR_PARADO)
     {
         if ((!s_janelaInercia) || ((uint16_t)(s_ms - s_msParada) > MOV_JANELA_INERCIA_MS))
@@ -173,7 +121,7 @@ static void Mov_SincronizarEncoder(void)
         }
     }
 
-    /* --- contagem de pulsos com saturação em [0, 215] --- */
+    /* Atualiza o contador de posicao com saturacao nos limites fisicos [0, 215] */
     p = s_pulsos;
     if (s_subindo)
     {
@@ -189,14 +137,14 @@ static void Mov_SincronizarEncoder(void)
     }
     s_pulsos = p;
 
-    /* --- base para a velocidade (só com o motor energizado) --- */
+    /* Base para a velocidade (so com o motor energizado) */
     if (s_estadoMotor == MOTOR_PARADO)
     {
         return;
     }
     if (s_aguardaPrimeiroPulso)
     {
-        s_aguardaPrimeiroPulso = false;
+        s_aguardaPrimeiroPulso = false;     // Primeiro pulso apenas marca t0 da partida
         s_msUltPulso = s_ms;
         return;
     }
@@ -204,6 +152,8 @@ static void Mov_SincronizarEncoder(void)
     s_acumDtMs = (uint16_t)(s_acumDtMs + (uint16_t)(s_ms - s_msUltPulso));
     s_msUltPulso = s_ms;
     s_acumN = (uint8_t)(s_acumN + n);
+    
+    /* Fecha um bloco de medicao ao atingir o minimo de bordas configurado */
     if (s_acumN >= MOV_VEL_PULSOS_BLOCO)
     {
         s_blocoN     = (s_acumN > MOV_VEL_N_MAX) ? (uint8_t)MOV_VEL_N_MAX : s_acumN;
@@ -214,10 +164,9 @@ static void Mov_SincronizarEncoder(void)
     }
 }
 
-/**
- * @brief Reinicia a medição de velocidade (partida/parada do motor).
- * @note Chamar com GIE = 0.
- */
+/* Zera os acumuladores do bloco de velocidade na partida ou parada do motor.
+ * Marca s_aguardaPrimeiroPulso para que o atraso mecanico inicial antes do
+ * primeiro pulso nao distorca a primeira leitura de velocidade. Chamar com GIE = 0 */
 static void Mov_ReiniciarMedicaoVelocidade(void)
 {
     s_aguardaPrimeiroPulso = true;
@@ -227,13 +176,10 @@ static void Mov_ReiniciarMedicaoVelocidade(void)
     s_msUltPulso  = s_ms;
 }
 
-/**
- * @brief Corta o PWM e marca o motor como parado.
- * @details Com Dir inalterado (IN1 != IN2) e PWM = 0 o TB6612FNG entra em freio curto.
- * @details O instante do corte só é registrado na transição ligado -> parado, para que chamadas
- *          repetidas de Parar() não reabram a janela de inércia.
- * @note Chamar com GIE = 0 ou de dentro de uma ISR.
- */
+/* Zera o ciclo util do PWM3 e coloca o motor em estado parado.
+ * Como o pino Dir permanece inalterado (IN1 != IN2) enquanto PWM = 0, o driver
+ * TB6612FNG entra em short brake. A janela de inercia de 50 ms so
+ * e aberta na transicao ligado -> parado, evitando reaberturas em chamadas repetidas */
 static void Mov_CortarPWM(void)
 {
     PWM3_LoadDutyValue(0U);
@@ -245,12 +191,11 @@ static void Mov_CortarPWM(void)
     s_estadoMotor = MOTOR_PARADO;
 }
 
-/**
- * @brief Implementação comum de acionamento (valida, aplica Dir e duty).
- * @param subir true = ascendente.
- * @param duty  Duty de 10 bits; 0 => parar; demais valores são limitados a [PWM_DUTY_MIN, PWM_DUTY_MAX].
- * @return true se aceito.
- */
+/* Nucleo comum de acionamento do motor com intertravamentos de seguranca.
+ * Dentro de secao critica (GIE = 0), sincroniza o encoder no sentido anterior e
+ * aplica as regras: duty == 0 executa parada imediata; reversao direta com o motor
+ * girando ou partida contra fim de curso ja ativo (S4 subindo / S1 descendo) sao
+ * recusadas. Na partida a partir do repouso, garante PWM = 0 antes de comutar Dir */
 static bool Mov_Acionar(bool subir, uint16_t duty)
 {
     bool    aceito = false;
@@ -267,28 +212,29 @@ static bool Mov_Acionar(bool subir, uint16_t duty)
     }
     else
     {
+        /* Satura o ciclo util dentro da faixa operacional segura da ponte H */
         if (duty < PWM_DUTY_MIN) { duty = PWM_DUTY_MIN; }
         if (duty > PWM_DUTY_MAX) { duty = PWM_DUTY_MAX; }
 
-        Mov_SincronizarEncoder();   /* fecha a contagem no sentido anterior */
+        Mov_SincronizarEncoder();   // Fecha contagem antes de eventual troca de sentido
 
         if ((s_estadoMotor != MOTOR_PARADO) && (s_subindo != subir))
         {
-            aceito = false;         /* reversão com o motor girando: recusada */
+            aceito = false;         // Recusa inversao sem parada previa
         }
         else if (subir && S4_ATIVO())
         {
-            aceito = false;         /* já no fim de curso superior */
+            aceito = false;         // Bloqueia subida no fim de curso S4
         }
         else if ((!subir) && S1_ATIVO())
         {
-            aceito = false;         /* já no fim de curso inferior */
+            aceito = false;         // Bloqueia descida no fim de curso S1
         }
         else
         {
             if (s_estadoMotor == MOTOR_PARADO)
             {
-                /* partida: PWM em 0 enquanto troca Dir, evita pico/inversão com carga */
+                /* Zera PWM antes de alterar Dir para evitar transitorio de corrente */
                 PWM3_LoadDutyValue(0U);
                 if (subir) { DIR_SUBIR(); } else { DIR_DESCER(); }
                 s_subindo = subir;
@@ -306,56 +252,43 @@ static bool Mov_Acionar(bool subir, uint16_t duty)
     return aceito;
 }
 
-/* ----------------------------------------------------------------------------
- * Callbacks das interrupções dos sensores (contexto de ISR)
- * ---------------------------------------------------------------------------- */
+/* ============================================================================
+ * CALLBACKS DAS INTERRUPCOES DOS SENSORES HALL (CONTEXTO DE ISR)
+ * ============================================================================ */
 
-/**
- * @brief Callback do IOCBF0 (S1, RB0). A IOC dispara nas duas bordas; só a ativação interessa.
- */
+/* Handlers registrados no MCC (IOC e Comparadores). Como tanto IOC quanto CMPx
+ * interrompem nas duas bordas do sinal, cada callback filtra apenas a transicao
+ * de ativacao (aproximacao do ima) antes de notificar o tratamento unificado */
+
+/** Callback da interrupcao IOCBF0 (sensor S1 / terreo em RB0). */
 static void Mov_ISR_S1(void)
 {
     if (S1_ATIVO()) { SENSORES_NotificarAndarISR(0U); }
 }
 
-/**
- * @brief Callback do IOCBF3 (S2, RB3).
- */
+/** Callback da interrupcao IOCBF3 (sensor S2 / andar 1 em RB3). */
 static void Mov_ISR_S2(void)
 {
     if (S2_ATIVO()) { SENSORES_NotificarAndarISR(1U); }
 }
 
-/**
- * @brief Callback do CMP1 (S3, RA0). O comparador interrompe nas duas bordas.
- */
+/** Callback da interrupcao do comparador CMP1 (sensor S3 / andar 2 em RA0). */
 static void Mov_ISR_S3(void)
 {
     if (S3_ATIVO()) { SENSORES_NotificarAndarISR(2U); }
 }
 
-/**
- * @brief Callback do CMP2 (S4, RA1).
- */
+/** Callback da interrupcao do comparador CMP2 (sensor S4 / topo em RA1). */
 static void Mov_ISR_S4(void)
 {
     if (S4_ATIVO()) { SENSORES_NotificarAndarISR(3U); }
 }
 
-/* ============================================================================
- * CONTRATO COM projeto_config.h
- * ============================================================================ */
-
-/**
- * @brief Atendimento comum à ativação de um sensor de andar (ISR ou rede de segurança).
- * @details Ordem das ações (a parada vem antes de qualquer contabilidade):
- *  1. decide se deve parar (fim de curso ou andar-alvo) e corta o PWM;
- *  2. fecha a contagem de pulsos com o sentido corrente;
- *  3. atualiza o último andar; em S1 zera pulsos e posição (homing);
- *  4. levanta as flags de chegada / proteção e @c g_eventoSensorAndar.
- * @param andarDetectado Índice do andar (0 = S1 ... 3 = S4).
- * @note Executa com GIE = 0 (ISR ou seção crítica); não faz divisões nem laços.
- */
+/* Rotina central de atendimento a deteccao de andar (chamada pelas ISRs dos
+ * sensores ou pela rede de seguranca por polling). Executa com GIE = 0 em ordem
+ * estrita de prioridade: (1) corta o PWM imediatamente se houver fim de curso ou
+ * chegada no alvo; (2) fecha a contagem do encoder; (3) recalibra o zero fisico
+ * (homing) ao atingir S1; (4) atualiza flags de chegada, protecao e evento */
 void SENSORES_NotificarAndarISR(uint8_t andarDetectado)
 {
     bool fimDeCurso = false;
@@ -373,17 +306,18 @@ void SENSORES_NotificarAndarISR(uint8_t andarDetectado)
         noAlvo     = (andarDetectado == s_andarAlvo);
         if (fimDeCurso || noAlvo)
         {
-            Mov_CortarPWM();                    /* parada imediata */
+            Mov_CortarPWM();                    // Prioridade maxima: frenagem imediata
             Mov_ReiniciarMedicaoVelocidade();
         }
     }
 
-    Mov_SincronizarEncoder();                   /* contagem fechada antes de recalibrar */
+    Mov_SincronizarEncoder();                   // Fecha pulsos antes de zerar em S1
 
     s_ultimoAndar = andarDetectado;
     g_elevador.ultimoAndar = andarDetectado;
 
-    if (andarDetectado == ANDAR_TERREO)         /* homing: zero em S1 */
+    /* Homing automatico: ao tocar S1 (terreo), zera odometria e valida referencia */
+    if (andarDetectado == ANDAR_TERREO)
     {
         s_pulsos = 0U;
         s_posicaoMm = 0U;
@@ -395,61 +329,49 @@ void SENSORES_NotificarAndarISR(uint8_t andarDetectado)
     if (noAlvo)
     {
         s_chegouDestino = true;
-        s_andarAlvo = ANDAR_INVALIDO;           /* alvo de uso único: não re-dispara */
+        s_andarAlvo = ANDAR_INVALIDO;           // Alvo de uso unico (nao re-dispara)
     }
     if (fimDeCurso)  { s_paradaProtecao = true; }
 
     g_eventoSensorAndar = true;
 }
 
-/**
- * @brief Contrato projeto_config.h: inicializa o hardware (equivale a Movimentacao_Init()).
- */
+/** Contrato projeto_config.h: inicializa o hardware (equivale a Movimentacao_Init()) */
 void HARDWARE_Inicializar(void)
 {
     Movimentacao_Init();
 }
 
-/**
- * @brief Contrato projeto_config.h: aciona o motor.
- * @param subir true = ascendente.
- * @param duty10Bits Duty de 10 bits (0 = parar; demais valores limitados a 40..50 %).
- * @note Comandos recusados por segurança (ver Movimentacao_Mover()) são ignorados aqui;
- *       use Movimentacao_Mover() se precisar do resultado.
- */
+/** Contrato projeto_config.h para acionamento do motor (ignora retorno booleano) */
 void MOTOR_Acionar(bool subir, uint16_t duty10Bits)
 {
     (void)Mov_Acionar(subir, duty10Bits);
 }
 
-/**
- * @brief Contrato projeto_config.h: para o motor.
- */
+/** Contrato projeto_config.h para parada imediata do motor */
 void MOTOR_Parar(void)
 {
     Movimentacao_Parar();
 }
 
-/**
- * @brief Contrato projeto_config.h: atualização periódica de posição e velocidade.
- */
+/** Contrato projeto_config.h para atualizacao periodica de posicao e velocidade */
 void SENSORES_AtualizarPosicaoVelocidade(void)
 {
     Movimentacao_Atualizar();
 }
 
-/* ============================================================================
- * API PÚBLICA (movimentacao.h)
- * ============================================================================ */
-
+/* Inicializa o modulo de movimentacao apos SYSTEM_Initialize().
+ * Aguarda o assentamento da referencia interna FVR para garantir leitura
+ * estavel nos comparadores CMP1/CMP2, coloca PWM3 e Dir em repouso, vincula os
+ * handlers de interrupcao dos sensores, limpa flags pendentes geradas no boot e
+ * detecta se a cabine ja inicia posicionada sobre algum andar */
 void Movimentacao_Init(void)
 {
     uint8_t gie;
     uint8_t andar;
     uint8_t tentativas;
 
-    /* A FVR é habilitada em SYSTEM_Initialize() e os comparadores dependem dela. No
-       PIC16F1827 FVRRDY é sempre 1 (LDO), então o atraso fixo é a proteção real. */
+    /* Aguarda estabilizacao da FVR (2,048 V) que alimenta CMP1 e CMP2 */
     for (tentativas = 0U; (tentativas < 20U) && (!FVR_IsOutputReady()); tentativas++)
     {
         __delay_us(10);
@@ -458,7 +380,7 @@ void Movimentacao_Init(void)
 
     MOV_ENTRAR_CRITICA(gie);
 
-    /* --- estado inicial: motor parado, Dir = 0, PWM = 0 --- */
+   /* Coloca atuadores e variaveis internas em estado seguro de repouso */
     PWM3_LoadDutyValue(0U);
     DIR_DESCER();
     s_subindo       = false;
@@ -472,14 +394,14 @@ void Movimentacao_Init(void)
     s_velocidadeDeciMmS = 0U;
     s_ms            = 0U;
     s_msParada      = 0U;
-    s_janelaInercia = false;                /* nenhuma janela aberta */
+    s_janelaInercia = false;
     s_blocoN        = 0U;
     s_blocoDtMs     = 0U;
     Mov_ReiniciarMedicaoVelocidade();
     s_tmr0Ant       = TMR0_ReadTimer();
     g_elevador.direcaoAtual = 0U;
 
-    /* --- callbacks dos sensores (MCC) --- */
+    /* Registra os callbacks das ISRs dos quatro sensores de andar */
     IOCBF0_SetInterruptHandler(Mov_ISR_S1);
     IOCBF3_SetInterruptHandler(Mov_ISR_S2);
     CMP1_SetInterruptHandler(Mov_ISR_S3);
@@ -489,29 +411,29 @@ void Movimentacao_Init(void)
     TMR4_SetInterruptHandler(Movimentacao_Tick1ms);
 #endif
 
-    /* --- descarta eventos gerados durante a inicialização dos periféricos --- */
+    /* Limpa flags residuais disparadas durante a configuracao dos perifericos */
     IOCBFbits.IOCBF0 = 0;
     IOCBFbits.IOCBF3 = 0;
     PIR2bits.C1IF = 0;
     PIR2bits.C2IF = 0;
 
-    /* --- leitura inicial dos sensores --- */
+    /* Leitura inicial dos sensores para identificar andar de partida */
     andar = Movimentacao_AndarPeloSensor();
     if (andar == ANDAR_TERREO)
     {
-        s_ultimoAndar  = ANDAR_TERREO;       /* S1 ativo: zero calibrado */
+        s_ultimoAndar  = ANDAR_TERREO;       // Em S1: zero calibrado com precisao
         s_pulsos       = 0U;
         s_referenciado = true;
     }
     else if (andar != ANDAR_INVALIDO)
     {
-        /* andar conhecido, posição só estimada (nominal) até passar por S1 */
+        /* Em andar intermediario/topo: estima pulsos nominais ate passar por S1 */
         s_ultimoAndar = andar;
         s_pulsos = (uint16_t)(((uint16_t)andar * PULSOS_PERCURSO_TOTAL) / (TOTAL_ANDARES - 1U));
     }
     else
     {
-        s_ultimoAndar = ANDAR_TERREO;        /* entre andares: desconhecido; ver Referenciado() */
+        s_ultimoAndar = ANDAR_TERREO;        // Entre andares: aguarda homing em S1
     }
     g_elevador.ultimoAndar       = s_ultimoAndar;
     g_elevador.pulsosEncoder     = s_pulsos;
@@ -521,12 +443,22 @@ void Movimentacao_Init(void)
     MOV_SAIR_CRITICA(gie);
 }
 
+/* Gancho de 1 ms executado na ISR do TMR4.
+ * Incrementa o contador de tempo interno e sincroniza o TMR0 periodicamente para
+ * impedir que o contador de 8 bits estoure antes de ser lido pelo loop principal */
 void Movimentacao_Tick1ms(void)
 {
     s_ms++;
     Mov_SincronizarEncoder();
 }
 
+/* Tarefa periodica nao-bloqueante do loop principal, estruturada em tres fases:
+ *  1. Secao critica curta: executa rede de seguranca por polling (caso uma borda
+ *     de ISR tenha sido perdida por ruido) e captura dos contadores;
+ *  2. Calculo livre (GIE ativo): executa multiplicacoes e divisoes de 16 bits
+ *     para obter altura (mm) e velocidade (0,1 mm/s) sem bloquear interrupcoes;
+ *  3. Publicacao: atualiza g_elevador, preservando eventual recalibracao
+ *     ocorrida em S1 durante a etapa 2 */
 void Movimentacao_Atualizar(void)
 {
     uint8_t  gie;
@@ -540,13 +472,11 @@ void Movimentacao_Atualizar(void)
     uint8_t  posMm;
     uint16_t vel;
 
-    /* --- 1) fotografia atômica do estado compartilhado + rede de segurança --- */
+    /* Fase 1: rede de seguranca por polling e captura atomica das variaveis da ISR */
     MOV_ENTRAR_CRITICA(gie);
 
     if (s_estadoMotor != MOTOR_PARADO)
     {
-        /* Polling dos fins de curso/alvo caso uma borda tenha sido perdida (ex.: sensor já
-           ativo ao partir ou ruído). Reaproveita exatamente a mesma rotina da ISR. */
         if (s_subindo && S4_ATIVO())
         {
             SENSORES_NotificarAndarISR(ANDAR_TOPO);
@@ -561,7 +491,7 @@ void Movimentacao_Atualizar(void)
         }
         else
         {
-            /* nada a fazer */
+            // Nenhum fim de curso ou alvo atingido neste ciclo
         }
     }
 
@@ -580,8 +510,8 @@ void Movimentacao_Atualizar(void)
 
     MOV_SAIR_CRITICA(gie);
 
-    /* --- 2) contas pesadas fora da seção crítica (GIE ativo) --- */
-    /* mm = round(pulsos * 180 / 215); pulsos <= 215 => produto <= 38700 cabe em 16 bits */
+    /* Fase 2: conversoes matematicas fora da secao critica (GIE habilitado).
+     * Altura arredondada: mm = (pulsos * 180 + 107) / 215 (max 38700 -> cabe em 16 bits) */
     posMm = (uint8_t)(((uint16_t)(pulsos * PERCURSO_TOTAL_MM) + (PULSOS_PERCURSO_TOTAL / 2U))
                       / PULSOS_PERCURSO_TOTAL);
     if (posMm > PERCURSO_TOTAL_MM)
@@ -606,15 +536,15 @@ void Movimentacao_Atualizar(void)
         }
         if ((uint16_t)(msAgora - msUltimo) > MOV_TIMEOUT_VEL_MS)
         {
-            vel = 0U;                       /* sem pulsos: parado/travado */
+            vel = 0U;                       // Timeout sem pulsos: eixo travado
         }
     }
 
-    /* --- 3) publica (espelho em g_elevador) --- */
+    /* Fase 3: publicacao dos resultados no projeto_config.h g_elevador */
     MOV_ENTRAR_CRITICA(gie);
     s_posicaoMm = posMm;
     s_velocidadeDeciMmS = vel;
-    if (s_pulsos == pulsos)                 /* se uma ISR recalibrou no meio, publica no próximo ciclo */
+    if (s_pulsos == pulsos)                 // Evita sobrescrever homing recente em S1
     {
         g_elevador.pulsosEncoder = pulsos;
         g_elevador.posicaoMm     = posMm;
@@ -624,16 +554,21 @@ void Movimentacao_Atualizar(void)
     MOV_SAIR_CRITICA(gie);
 }
 
+/** Aciona o motor no sentido pedido com o ciclo util padrao (PWM_DUTY_PADRAO). */
 bool Movimentacao_Mover(bool subir)
 {
     return Mov_Acionar(subir, PWM_DUTY_PADRAO);
 }
 
+/** Interrompe o movimento aplicando freio curto (duty = 0). */
 void Movimentacao_Parar(void)
 {
     (void)Mov_Acionar(s_subindo, 0U);
 }
 
+/* Programa o andar-alvo para parada automatica via interrupcao do sensor Hall.
+ * Limpa flags anteriores de chegada/protecao; se a cabine ja estiver sobre o sensor
+ * do andar pedido, corta o motor imediatamente e retorna true sem iniciar viagem */
 bool Movimentacao_DefinirAndarAlvo(uint8_t andar)
 {
     bool    jaNoAndar = false;
@@ -659,7 +594,7 @@ bool Movimentacao_DefinirAndarAlvo(uint8_t andar)
                 Mov_ReiniciarMedicaoVelocidade();
             }
             s_chegouDestino = true;
-            s_andarAlvo = ANDAR_INVALIDO;       /* alvo de uso único */
+            s_andarAlvo = ANDAR_INVALIDO;       // Alvo consumido imediatamente
             jaNoAndar = true;
         }
     }
@@ -668,16 +603,19 @@ bool Movimentacao_DefinirAndarAlvo(uint8_t andar)
     return jaNoAndar;
 }
 
+/** Remove qualquer alvo pendente; o motor so para nos fins de curso ou por comando. */
 void Movimentacao_LimparAndarAlvo(void)
 {
-    s_andarAlvo = ANDAR_INVALIDO;           /* escrita de 8 bits: atômica */
+    s_andarAlvo = ANDAR_INVALIDO;           // Escrita de 8 bits: atomica no PIC16
 }
 
+/** Retorna o andar-alvo ativo ou ANDAR_INVALIDO caso nenhum esteja configurado. */
 uint8_t Movimentacao_GetAndarAlvo(void)
 {
     return s_andarAlvo;
 }
 
+/** Le e limpa atomicamente a flag de chegada ao destino (consumo unico). */
 bool Movimentacao_ConsumirChegada(void)
 {
     bool    r;
@@ -690,6 +628,7 @@ bool Movimentacao_ConsumirChegada(void)
     return r;
 }
 
+/** Le e limpa atomicamente a flag de parada por protecao de fim de curso. */
 bool Movimentacao_ConsumirParadaProtecao(void)
 {
     bool    r;
@@ -702,6 +641,7 @@ bool Movimentacao_ConsumirParadaProtecao(void)
     return r;
 }
 
+/** Consulta o estado instantaneo do sensor Hall correspondente ao indice (0..3). */
 bool Movimentacao_SensorAtivo(uint8_t andar)
 {
     bool ativo = false;
@@ -717,11 +657,13 @@ bool Movimentacao_SensorAtivo(uint8_t andar)
     return ativo;
 }
 
+/** Verifica diretamente se o sensor do terreo (S1) esta ativo. */
 bool Movimentacao_S1Ativo(void)
 {
     return S1_ATIVO();
 }
 
+/** Varre os quatro sensores e retorna o andar ativo ou ANDAR_INVALIDO se entre andares. */
 uint8_t Movimentacao_AndarPeloSensor(void)
 {
     uint8_t a;
@@ -736,26 +678,31 @@ uint8_t Movimentacao_AndarPeloSensor(void)
     return ANDAR_INVALIDO;
 }
 
+/** Retorna true se o motor estiver energizado (subindo ou descendo). */
 bool Movimentacao_EmMovimento(void)
 {
     return (s_estadoMotor != MOTOR_PARADO);
 }
 
+/** Retorna true se o zero fisico de posicao ja foi calibrado por S1. */
 bool Movimentacao_Referenciado(void)
 {
     return s_referenciado;
 }
 
+/** Retorna o ultimo andar detectado pelos sensores Hall (0..3). */
 uint8_t Movimentacao_GetUltimoAndar(void)
 {
     return s_ultimoAndar;
 }
 
+/** Retorna a altura calculada da cabine em milimetros (0..180). */
 uint8_t Movimentacao_GetPosicaoMm(void)
 {
     return s_posicaoMm;
 }
 
+/** Retorna de forma atomica (16 bits) a velocidade atual em decimos de mm/s. */
 uint16_t Movimentacao_GetVelocidadeDeciMmS(void)
 {
     uint16_t v;
@@ -767,6 +714,7 @@ uint16_t Movimentacao_GetVelocidadeDeciMmS(void)
     return v;
 }
 
+/** Retorna (16 bits) a contagem de bordas do encoder (0..215). */
 uint16_t Movimentacao_GetPulsos(void)
 {
     uint16_t p;
@@ -778,16 +726,21 @@ uint16_t Movimentacao_GetPulsos(void)
     return p;
 }
 
+/** Retorna o estado atual do motor codificado para telemetria (0, 2 ou 3). */
 EstadoMotorSerial_t Movimentacao_GetEstadoMotorSerial(void)
 {
     return (EstadoMotorSerial_t)s_estadoMotor;
 }
 
+/** Retorna o sentido do ultimo comando de movimento (true = subindo). */
 bool Movimentacao_GetDirecaoSubindo(void)
 {
     return s_subindo;
 }
 
+/* Preenche uma estrutura MovimentacaoSnapshot_t com todos os dados de odometria
+ * e estado dentro de uma unica secao critica, garantindo consistencia temporal
+ * entre os campos durante a montagem dos pacotes de telemetria */
 void Movimentacao_GetSnapshot(MovimentacaoSnapshot_t *destino)
 {
     uint8_t gie;

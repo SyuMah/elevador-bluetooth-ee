@@ -147,16 +147,20 @@ bool CMP1_GetOutputStatus(void);
 */
 void CMP1_ISR(void);
 
-/**
-  [PATCH-MOVIMENTACAO] Registra o callback chamado dentro de CMP1_ISR().
-  @Param InterruptHandler ponteiro de funcao (executa em contexto de ISR!)
-*/
+/* ============================================================================
+ * [PATCH-MOVIMENTACAO] EXTENSAO DE CALLBACK DINAMICO PARA CMP1
+ * Adicionado manualmente porque o MCC desta versao nao gera hooks de ISR
+ * para comparadores. Reaplicar este bloco caso o codigo do MCC seja regenerado.
+ * ============================================================================ */
+
+/* Registra a funcao chamada automaticamente dentro de CMP1_ISR().
+ * Recebe o ponteiro da rotina da aplicacao (executa em contexto de interrupcao) */
 void CMP1_SetInterruptHandler(void (* InterruptHandler)(void));
 
-/** [PATCH-MOVIMENTACAO] Ponteiro do callback atual. */
+/** Ponteiro global que guarda o endereco do callback ativo do CMP1. */
 extern void (*CMP1_InterruptHandler)(void);
 
-/** [PATCH-MOVIMENTACAO] Callback default (vazio). */
+/** Handler padrao vazio atribuido na inicializacao para evitar ponteiro nulo. */
 void CMP1_DefaultInterruptHandler(void);
 
 

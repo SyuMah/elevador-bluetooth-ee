@@ -52,7 +52,10 @@
 #include <xc.h>
 #include "cmp1.h"
 
-/* [PATCH-MOVIMENTACAO] Hook de callback para a ISR do CMP1 (mesmo padrao do TMR4/IOC do MCC). */
+/* [PATCH-MOVIMENTACAO] Ponteiro de funcao para callback dinamico da ISR do CMP1.
+ * Esta versao do MCC nao gera suporte nativo a callbacks para comparadores.
+ * Armazena o endereco da rotina da aplicacao (ex.: Mov_ISR_S3) registrada em
+ * tempo de execucao, replicando o mesmo padrao usado pelos drivers TMR4 e IOC */
 void (*CMP1_InterruptHandler)(void);
 /**
   Section: CMP1 APIs
@@ -76,7 +79,9 @@ void CMP1_Initialize(void)
     // Clearing IF flag before enabling the interrupt.
     PIR2bits.C1IF = 0;
 
-    // [PATCH-MOVIMENTACAO] handler default (nunca nulo)
+    /* [PATCH-MOVIMENTACAO] Vincula o handler padrao vazio antes de habilitar C1IE.
+     * Garante que o ponteiro nunca esteja nulo caso ocorra uma interrupcao
+     * imediatamente apos PIE2bits.C1IE = 1, evitando desvio para o vetor de reset */
     CMP1_SetInterruptHandler(CMP1_DefaultInterruptHandler);
 
     // Enabling CMP1 interrupt.
@@ -93,19 +98,26 @@ void CMP1_ISR(void)
     // clear the CMP1 interrupt flag
     PIR2bits.C1IF = 0;
 
-    // [PATCH-MOVIMENTACAO] chama o callback registrado em tempo de execucao
+    /* [PATCH-MOVIMENTACAO] Despacha o callback da aplicacao em contexto de ISR.
+     * A flag PIR2bits.C1IF ja foi limpa acima; verifica se o ponteiro e valido
+     * antes da chamada indireta para tratar a deteccao do sensor S3 (RA0) */
     if(CMP1_InterruptHandler)
     {
         CMP1_InterruptHandler();
     }
 }
 
-/** [PATCH-MOVIMENTACAO] Seleciona o handler da interrupcao do CMP1 em tempo de execucao. */
+/* [PATCH-MOVIMENTACAO] Registra a rotina de atendimento da interrupcao do CMP1.
+ * Permite que o modulo movimentacao.c associe Mov_ISR_S3() durante o Init()
+ * sem precisar acoplar logica da aplicacao dentro do driver do MCC.
+ * Atencao: a funcao registrada executa dentro da ISR (deve ser curta e nao-bloqueante) */
 void CMP1_SetInterruptHandler(void (* InterruptHandler)(void)){
     CMP1_InterruptHandler = InterruptHandler;
 }
 
-/** [PATCH-MOVIMENTACAO] Handler default (nao faz nada). */
+/* [PATCH-MOVIMENTACAO] Rotina padrao de seguranca (no-op) para o CMP1.
+ * Mantem o ponteiro de interrupcao valido enquanto nenhum callback da aplicacao
+ * for registrado ou caso se deseje desativar o tratamento de borda */
 void CMP1_DefaultInterruptHandler(void){
     // add your CMP1 interrupt custom code
     // or set custom function using CMP1_SetInterruptHandler()
