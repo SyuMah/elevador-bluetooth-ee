@@ -8,7 +8,7 @@ Projeto Final da disciplina **Eletrônica Embarcada (FGA0096)** — Universidade
 | :--- | :---: | :--- |
 | **Nome do Integrante 1** | `XX/XXXXXXX` | Módulo de Controle, Máquina de Estados e Algoritmo SCAN (`controle.c/.h`) |
 | **Nome do Integrante 2** | `XX/XXXXXXX` | Módulo de Acionamento (PWM/Dir), Sensores Hall (`S1`–`S4`) e Encoder (`movimentacao.c/.h`) |
-| Gabriel Araujo | `202063248` | Comunicação Bluetooth (`HC-06`), ADC (`LM35`), Matriz (`MAX7219`) e Documentação (`comunicacao_interface.c/.h`) |
+| Gabriel Vitor Alves de Araujo | `202063248` | Comunicação Bluetooth (`HC-06`), ADC (`LM35`), Matriz (`MAX7219`) e Documentação (`comunicacao_interface.c/.h`) |
 
 ---
 
