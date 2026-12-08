@@ -125,12 +125,12 @@ O sistema opera com base em **5 estados** principais:
 ## Estrutura do Repositório
 
 ```text
-elevador-bluetooth-ee-parte-b/
+elevador-bluetooth-/
 ├── .gitignore
 ├── README.md
-└── parte_b.X/
+└── elevador_grupo1.X/
     ├── Makefile
-    ├── parte_b.mc3                     # Configuração do MPLAB Code Configurator (MCC)
+    ├── elevador_grupo1.mc3                     # Configuração do MPLAB Code Configurator (MCC)
     ├── projeto_config.h                # Definições globais, constantes, tipos e interface compartilhada
     ├── main.c                          # Inicialização do sistema e superloop cooperativo
     ├── controle.h                      # Interface pública da máquina de estados e escalonador SCAN
@@ -193,7 +193,7 @@ flowchart TD
 ## Como Compilar, Simular e Operar
 
 ### 1. Compilação e Simulação no MPLAB X IDE
-1. Abra o projeto `parte_b.X` no **MPLAB X IDE** (compilador **XC8**).
+1. Abra o projeto `elevador_grupo1.X` no **MPLAB X IDE** (compilador **XC8**).
 2. Configure **Simulator** nas propriedades do projeto e utilize a aba **Stimulus** junto com **Variables / Watches** para validar:
    * **Recepção UART (`$OD\r`):** inserção de bytes na fila circular `rxFila` (`0x24`, `'0'..'3'`, `'0'..'3'`, `0x0D`) e validação de `SERIAL_ProcessarRecepcao()`.
    * **Temperatura (`AN2`):** aplicação de tensão em `mV` no pino `AN2` (`10 mV/°C`) e verificação de `g_elevador.temperaturaDeciC`.
