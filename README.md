@@ -1,6 +1,6 @@
 # Elevador Inteligente de 4 Andares via Bluetooth (PIC16F1827)
 
-Projeto Final (Parte B) da disciplina **Eletrônica Embarcada (FGA0096)** — Universidade de Brasília (UnB / FGA).
+Projeto Final da disciplina **Eletrônica Embarcada (FGA0096)** — Universidade de Brasília (UnB / FGA).
 
 ## Arquitetura Modular e Responsabilidades
 
@@ -48,19 +48,6 @@ elevador-bluetooth-ee-parte-b/
     └── nbproject/                  # Metadados e configurações do projeto MPLAB X IDE
 ```
 
----
-
-## Como Abrir, Compilar e Simular (MPLAB X IDE)
-
-1. Abra o **MPLAB X IDE** e selecione **File -> Open Project...**.
-2. Navegue até a pasta `elevador-bluetooth-ee-parte-b/parte_b.X` e abra o projeto `parte_b.X`.
-3. Para compilar com o **XC8**, execute **Clean and Build Main Project** (`Shift+F11`).
-4. Para validar no **Simulator**:
-   * **Recepção Serial (`$OD\r`):** injete bytes ASCII (`0x24`, `'0'..'3'`, `'0'..'3'`, `0x0D`) via `RCREG` / `rxFila` para validar a sincronização do parser e o enfileiramento em `CONTROLE_AdicionarSolicitacao()`.
-   * **Temperatura (`AN2`):** aplique tensão em milivolts no pino `AN2` na aba **Stimulus** (ex.: `250 mV` $\approx 25{,}0\,^\circ\text{C}$) e acompanhe `g_elevador.temperaturaDeciC` (saturado em `999` / `99,9 °C`).
-   * **Telemetria (`300 ms`):** observe o quadro `$A,D,M,HHH,VV.V,TTT.T\r` transmitido pela `EUSART` (`TXREG`).
-
----
 
 ## Fluxo de Trabalho no Git
 
