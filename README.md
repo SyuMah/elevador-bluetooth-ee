@@ -47,7 +47,7 @@ Sistema embarcado baseado no microcontrolador **PIC16F1827** (`5 V`) para contro
 | **RA3** | Saída | `CCP3 / PWM3` | Sinal PWM de velocidade para a Ponte H `TB6612FNG` |
 | **RA4** | Entrada | `T0CKI` (`TMR0`) | Entrada de pulsos do `Encoder` óptico |
 | **RA5** | Entrada | `MCLR` | Pino de Reset / `MCLR` |
-| **RA6** | Saída | `SDO1` (remapeado `APFCON0`) | Dados seriais (`DIN`) para a matriz de LEDs `MAX7219` |
+| **RA6** | Saída | `SDO1`| Dados seriais (`DIN`) para a matriz de LEDs `MAX7219` |
 | **RA7** | Saída | GPIO Digital | Sinal `DIR` da Ponte H (`1` = Subindo, `0` = Descendo) |
 | **RB0** | Entrada | `IOC` (`IOCBF0`) | Sensor 1º Andar (`S1` / Térreo) — Referência `0 mm` e fim de curso inferior |
 | **RB1** | Saída | GPIO Digital (`IO_RB1`) | Chip Select / `LOAD` (`CS`) da matriz de LEDs `MAX7219` |
