@@ -1,4 +1,4 @@
-<config configName="default" projectName="parte_b" configVersion="1.3" device="PIC16F1827" deviceLibraryClass="com.microchip.mcc.mcu8.Mcu8PeripheralLibrary" coreVersion="5.8.4">
+<config configName="default" projectName="elevador_grupo1" configVersion="1.3" device="PIC16F1827" deviceLibraryClass="com.microchip.mcc.mcu8.Mcu8PeripheralLibrary" coreVersion="5.8.4">
    <usedPackages class="java.util.ArrayList"/>
    <usedClasses class="java.util.TreeMap">
       <entry>
