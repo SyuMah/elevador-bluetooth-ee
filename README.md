@@ -24,7 +24,7 @@ Projeto Final da disciplina **Eletrônica Embarcada (FGA0096)** — Universidade
 
 ## Pinagem do Hardware (PIC16F1827)
 
-Mapeamento exato dos pinos do microcontrolador **PIC16F1827** configurado no projeto (`parte_b.mc3` / `pin_manager.h`):
+Mapeamento exato dos pinos do microcontrolador **PIC16F1827** configurado no projeto (`elevador_grupo1.mc3` / `pin_manager.h`):
 
 | Pino PIC | Função | Descrição | Periférico / Detalhe no Firmware | 
 | ----- | ----- | ----- | ----- | 
@@ -108,9 +108,9 @@ O sistema opera com base em 5 estados:
 elevador-bluetooth-ee-parte-b/
 ├── .gitignore
 ├── README.md
-└── parte_b.X/
+└── elevador_grupo1.X/
     ├── Makefile                    # Regras de compilação geradas pelo MPLAB X
-    ├── parte_b.mc3                 # Configuração do MPLAB Code Configurator (MCC)
+    ├── elevador_grupo1.mc3                 # Configuração do MPLAB Code Configurator (MCC)
     ├── main.c                      # Inicialização do sistema e superloop cooperativo
     ├── projeto_config.h            # Estruturas globais (g_elevador), flags e protótipos
     ├── controle.c                  # Máquina de estados, fila de solicitações e algoritmo SCAN
@@ -128,7 +128,7 @@ elevador-bluetooth-ee-parte-b/
 
 1. **Arquivos compartilhados:** `projeto_config.h`, `main.c` e `mcc_generated_files/` são mantidos sincronizados entre os integrantes.
 2. **Branches por módulo:** cada integrante desenvolve na sua branch (`feat/controle-scan`, `feat/motor-sensores`, `feat/comunicacao-display`) editando prioritariamente seu próprio par `.c`/`.h`.
-3. **Integração:** validar a compilação limpa no `parte_b.X` antes de abrir *Pull Request* para a `main`.
+3. **Integração:** validar a compilação limpa no `elevador_grupo1.X` antes de abrir *Pull Request* para a `main`.
 
 ## Fluxograma do Sistema
 
