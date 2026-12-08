@@ -37,7 +37,6 @@ Mapeamento dos pinos do microcontrolador **PIC16F1827** conforme configurado no 
 | **17** | `RA0` | `C1IN0-` | Divisor / Sensor Hall **S3** | Referência/entrada negativa do comparador `CMP1` (Andar 2) |
 | **18** | `RA1` | `C2IN1-` | Divisor / Sensor Hall **S4** | Referência/entrada negativa do comparador `CMP2` (Andar 3 / Topo) |
 
-> **Nota:** Caso algum pino auxiliar de `IOC` ou comparador tenha sido ajustado na montagem física final, confira a correspondência exata em `parte_b.X/mcc_generated_files/pin_manager.h`.
 
 ---
 
