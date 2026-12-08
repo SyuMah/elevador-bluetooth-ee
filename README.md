@@ -51,11 +51,11 @@ Sistema embarcado baseado no microcontrolador **PIC16F1827** (`5 V`) para contro
 | **RA7** | Saída | GPIO Digital | Sinal `DIR` da Ponte H (`1` = Subindo, `0` = Descendo) |
 | **RB0** | Entrada | `IOC` (`IOCBF0`) | Sensor 1º Andar (`S1` / Térreo) — Referência `0 mm` e fim de curso inferior |
 | **RB1** | Saída | GPIO Digital (`IO_RB1`) | Chip Select / `LOAD` (`CS`) da matriz de LEDs `MAX7219` |
-| **RB2** | Entrada | `EUSART RX` (remapeado `APFCON0`) | Recepção serial (`Rx`) vinda do `TX` do módulo Bluetooth `HC-06` |
+| **RB2** | Entrada | `EUSART RX` | Recepção serial (`Rx`) vinda do `TX` do módulo Bluetooth `HC-06` |
 | **RB3** | Entrada | `IOC` (`IOCBF3`) | Sensor 2º Andar (`S2`) — Interrupção individual por mudança de estado |
 | **RB4** | Saída | `SCK1` (SPI Modo 0, `1 MHz`) | Clock serial (`SCK`) para a matriz de LEDs `MAX7219` |
-| **RB5** | Saída | `EUSART TX` (remapeado `APFCON0`) | Transmissão serial (`Tx`) para o `RX` do módulo Bluetooth `HC-06` |
-| **RB6** | Entrada | `ICSPCLK` (`PGC`) | Clock de programação e depuração (`MPLAB Snap`) |
+| **RB5** | Saída | `EUSART TX` | Transmissão serial (`Tx`) para o `RX` do módulo Bluetooth `HC-06` |
+| **RB6** | Entrada | `CSPCLK` (`PGC`) | Clock de programação e depuração (`MPLAB Snap`) |
 | **RB7** | Entrada/Saída | `ICSPDAT` (`PGD`) | Dados de programação e depuração (`MPLAB Snap`) |
 
 ---
