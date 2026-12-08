@@ -10,35 +10,89 @@ Projeto Final da disciplina **Eletrônica Embarcada (FGA0096)** — Universidade
 | **Nome do Integrante 2** | `XX/XXXXXXX` | Módulo de Acionamento (PWM/Dir), Sensores Hall (`S1`–`S4`) e Encoder (`movimentacao.c/.h`) |
 | Gabriel Vitor Alves de Araujo | `202063248` | Comunicação Bluetooth (`HC-06`), ADC (`LM35`), Matriz (`MAX7219`) e Documentação (`comunicacao_interface.c/.h`) |
 
----
+
+## Hardware Utilizado
+
+* Bluetooth HC-06
+* PIC16F1827 ($5\text{ V}$)
+* Motor CC com engrenagem
+* Ponte H TB6612FNG
+* Sensores de Efeito Hall A3144
+* Encoder óptico + disco
+* Matriz de LEDs 8x8 com MAX7219
+* Sensor LM35
 
 ## Pinagem do Hardware (PIC16F1827)
 
-Mapeamento dos pinos do microcontrolador **PIC16F1827** conforme configurado no MCC (`parte_b.mc3` / `pin_manager.h`):
+Mapeamento exato dos pinos do microcontrolador **PIC16F1827** configurado no projeto (`parte_b.mc3` / `pin_manager.h`):
 
-| Pino | Porta | Periférico / Função | Componente Conectado | Descrição |
-| :---: | :---: | :--- | :--- | :--- |
-| **1** | `RA2` | `AN2` (ADC 10 bits) | Sensor **LM35** | Leitura analógica de temperatura da ponte H ($10\text{ mV}/^\circ\text{C}$) |
-| **2** | `RA3` | `C1IN+` / `C2IN+` | Sensores Hall **S3 / S4** | Entrada analógica dos comparadores (`CMP1` / `CMP2`) para andares superiores |
-| **3** | `RA4` | Saída Digital (`Dir`) | Ponte H **TB6612FNG** | Sentido de rotação do motor (`1` = subindo, `0` = descendo) |
-| **4** | `RA5` | `MCLR` / `VPP` | Circuito de Reset / PICkit | Reset mestre e gravação ICSP |
-| **5** | `VSS` | Alimentação | GND | Referência de terra ($0\text{ V}$) |
-| **6** | `RB0` | Entrada Digital (`IOC`) | **Encoder Óptico** | Contagem de pulsos de deslocamento ($215\text{ pulsos} / 180\text{ mm}$) |
-| **7** | `RB1` | Saída Digital (`CS/LOAD`) | Controlador **MAX7219** | Seleção de chip (*Chip Select* / *Load*) da matriz de LEDs 8x8 |
-| **8** | `RB2` | `RX` (`EUSART`) | Módulo Bluetooth **HC-06** | Recepção serial UART (`19200 bps`, 8N1) |
-| **9** | `RB3` | `CCP3` (`PWM3`) | Ponte H **TB6612FNG** | Sinal PWM de velocidade do motor ($40\%$ a $50\%$ de ciclo útil) |
-| **10** | `RB4` | `SDI1` (`SPI1`) | — | Entrada de dados SPI (não utilizada pelo MAX7219) |
-| **11** | `RB5` | `TX` (`EUSART`) | Módulo Bluetooth **HC-06** | Transmissão de telemetria UART (`19200 bps`, 8N1) |
-| **12** | `RB6` | `SCK1` (`SPI1`) / `PGC` | Controlador **MAX7219** | Clock do barramento SPI Modo 0 ($1\text{ MHz}$) e ICSP |
-| **13** | `RB7` | `SDO1` (`SPI1`) / `PGD` | Controlador **MAX7219** | Envio serial de dados (`DIN`) para a matriz 8x8 e ICSP |
-| **14** | `VDD` | Alimentação | $+5\text{ V}$ | Tensão de alimentação do sistema ($V_{\text{DD}} = V_{\text{REF}} = 5{,}0\text{ V}$) |
-| **15** | `RA6` | Entrada Digital (`IOC`) | Sensor Hall **S1** (Andar 0) | Fim de curso inferior e referência de calibração ($0\text{ mm}$) |
-| **16** | `RA7` | Entrada Digital (`IOC`) | Sensor Hall **S2** (Andar 1) | Detecção de passagem/parada no 1º andar |
-| **17** | `RA0` | `C1IN0-` | Divisor / Sensor Hall **S3** | Referência/entrada negativa do comparador `CMP1` (Andar 2) |
-| **18** | `RA1` | `C2IN1-` | Divisor / Sensor Hall **S4** | Referência/entrada negativa do comparador `CMP2` (Andar 3 / Topo) |
+| Pino PIC | Função | Descrição | Periférico / Detalhe no Firmware | 
+| ----- | ----- | ----- | ----- | 
+| **RA0** | Entrada | Sensor 3º Andar (`S3`) | Comparador analógico `CMP1` (`C1IN0-` vs `FVR` $2{,}048\text{ V}$) | 
+| **RA1** | Entrada | Sensor 4º Andar (`S4`) | Comparador analógico `CMP2` (`C2IN1-` vs `FVR` $2{,}048\text{ V}$) | 
+| **RA2** | Entrada | `ADC` | Canal analógico `AN2` — leitura do sensor `LM35` ($10\text{ mV}/^\circ\text{C}$) | 
+| **RA3** | Saída | `PWM` | `CCP3` (`PWM3` + `TMR2`) — controle de velocidade da ponte H `TB6612FNG` | 
+| **RA4** | Entrada | `Encoder` | `T0CKI` (`TMR0`) — contagem de pulsos ópticos ($215\text{ pulsos} / 180\text{ mm}$) | 
+| **RA5** | Entrada | `MCLR` | Pino de reset mestre (`MCLR`) / gravação ICSP | 
+| **RA6** | Saída | `SDO` | `SDO1` remapeado (`APFCON0`) — saída de dados SPI (`DIN`) para o `MAX7219` | 
+| **RA7** | Saída | `DIR` | Saída digital de direção da ponte H (`1` = subindo, `0` = descendo) | 
+| **RB0** | Entrada | Sensor 1º Andar (`S1`) | Interrupção `IOC` (`IOCBF0`) — térreo ($0\text{ mm}$) e fim de curso inferior | 
+| **RB1** | Saída | `CS` | Saída digital `IO_RB1` — *Chip Select / Load* do `MAX7219` | 
+| **RB2** | Entrada | `Rx` | `EUSART RX` remapeado (`APFCON0`) — recepção serial do módulo `HC-06` | 
+| **RB3** | Entrada | Sensor 2º Andar (`S2`) | Interrupção `IOC` (`IOCBF3`) — detecção do 2º andar | 
+| **RB4** | Saída | `SCK` | `SCK1` (`SPI1` Modo 0 a $1\text{ MHz}$) — clock SPI para o `MAX7219` | 
+| **RB5** | Saída | `Tx` | `EUSART TX` remapeado (`APFCON0`) — transmissão de telemetria ao `HC-06` | 
+| **RB6** | Entrada | `CSPCLK` | Clock de gravação e depuração `ICSPCLK` (`PGC`) | 
+| **RB7** | Entrada/Saída | `ICSDAT` | Dados de gravação e depuração `ICSPDAT` (`PGD`) | 
 
+## Protocolo de Entrada de Dados
 
----
+O sistema processa até 5 solicitações simultâneas, utilizando o seguinte formato ASCII (drenado a cada $1\text{ ms}$ pela ISR do `TMR1` para uma fila circular SPSC de 32 bytes):
+
+```text
+$OD<CR>
+```
+
+* **`$`**: Cabeçalho (início de quadro).
+* **`O`**: Origem do elevador (`0`–`3`).
+* **`D`**: Andar Destino (`0`–`3`, com `O != D`).
+* **`<CR>`**: *Carriage Return* (`\r`, fim de linha).
+
+## Protocolo de Saída de Dados
+
+O sistema envia pacotes periódicos de telemetria a cada $300\text{ ms}$ via UART (`19200 bps`, `8N1`), no seguinte formato CSV:
+
+```text
+$A,D,M,HHH,VV.V,TTT.T<CR>
+```
+
+* **`$`**: Cabeçalho (início de quadro).
+* **`A`**: Andar Atual (`0`–`3`).
+* **`D`**: Andar Destino (`0`–`3`).
+* **`M`**: Estado do Motor (`0` = Parado, `1` = Subindo, `2` = Descendo).
+* **`HHH`**: Posição em $\text{mm}$ (ex.: `180`).
+* **`VV.V`**: Velocidade em $\text{mm/s}$ (ex.: `12.5`).
+* **`TTT.T`**: Temperatura em $^\circ\text{C}$ (ex.: `045.0`, saturada em `99.9`).
+* **`<CR>`**: *Carriage Return* (`\r`, fim de linha).
+
+## Interface na Matriz de LEDs (MAX7219)
+
+Comunicação via `SPI1` (Modo 0 a $1\text{ MHz}$), com inversão de endereçamento (`8 - col`) para compensar o espelhamento físico da placa:
+
+* **Colunas 1 a 4 (índices `0..3` no firmware / colunas `5..8` físicas após espelhamento):** Algarismo do último andar atingido (`0` a `3`).
+* **Colunas 6 a 8 (índices `5..7` no firmware / colunas `1..3` físicas após espelhamento):**
+  * **Bits superiores:** Indicador de movimento — seta para cima ($\uparrow$) subindo, seta para baixo ($\downarrow$) descendo, ou traço horizontal (`-`) parado / em espera.
+  * **Coluna 8 (bits `3..0`):** Andares pendentes presentes na fila de solicitações (`mascaraParadas`).
+
+## Máquina de Estados
+
+O sistema opera com base em 5 estados:
+
+1. **`ESTADO_PARADO`**: Aguardando chamadas (ou retornando ao térreo / Andar 0 se ocioso).
+2. **`ESTADO_SUBINDO`**: Motor ativo (`DIR = 1`), monitorando sensores acima e posição do encoder.
+3. **`ESTADO_DESCENDO`**: Motor ativo (`DIR = 0`), monitorando sensores abaixo e posição do encoder.
+4. **`ESTADO_ESPERA_PORTA`**: Temporização de $2\text{ s}$ ($2000\text{ ms}$) no andar atingido para embarque/desembarque.
+5. **`ESTADO_REVERSAO`**: Tempo de segurança de $0{,}5\text{ s}$ ($500\text{ ms}$) com motor parado antes de inverter o sentido de rotação.
 
 ## Arquitetura Modular e Responsabilidades
 
@@ -47,23 +101,6 @@ Mapeamento dos pinos do microcontrolador **PIC16F1827** conforme configurado no 
 * **`comunicacao_interface.c` / `comunicacao_interface.h`** — Comunicação Bluetooth (`EUSART` / `HC-06`), leitura de temperatura (`ADC` / `LM35` em `AN2`) e controle da matriz de LEDs 8x8 (`SPI1` / `MAX7219`).
 * **`projeto_config.h`** — Tipos compartilhados, estrutura global de estado (`g_elevador`), flags de temporização e constantes do projeto.
 * **`main.c`** — Inicialização dos periféricos (`SYSTEM_Initialize()`) e superloop cooperativo.
-
----
-
-## Visão Geral do Sistema
-
-Sistema embarcado baseado no microcontrolador **PIC16F1827** para controle e telemetria de uma maquete de elevador de 4 andares (`0` a `3`):
-
-* **Acionamento:** Ponte H `TB6612FNG` com PWM de 10 bits (`PWM3` + `TMR2`, 40% a 50% de ciclo útil), sinal digital `Dir` (`1` = subindo, `0` = descendo) e proteção de fim de curso em `S1` e `S4`.
-* **Sensores de Andar:** 4 sensores de efeito Hall `A3144` (`S1` e `S2` por interrupção IOC individual; `S3` e `S4` por interrupção dos comparadores analógicos `CMP1` e `CMP2` com referência `FVR`).
-* **Posição e Velocidade:** Encoder óptico (`215` pulsos no percurso útil de `180 mm`, zerado em `S1`) para cálculo de altura (`mm`) e velocidade (`mm/s`).
-* **Temperatura:** Sensor `LM35` ($10\text{ mV}/^\circ\text{C}$) lido via ADC de 10 bits no canal `AN2` (`RA2`) usando aritmética inteira `(ADC * 39) >> 3` para monitorar a ponte H.
-* **Indicação Visual:** Matriz de LEDs 8x8 controlada pelo `MAX7219` via `SPI1` (Modo 0 a $1\text{ MHz}$), exibindo o último andar atingido (colunas 1–4), sentido de deslocamento ou repouso (colunas 6–8) e andares pendentes na fila (base da coluna 8), com correção de espelhamento físico (`8 - col`).
-* **Comunicação Bluetooth:** Módulo `HC-06` via `EUSART` em `19200 bps` (8N1), protocolo ASCII:
-  * **Recepção (`App -> Elevador`):** `$OD\r` (onde `O` e `D` $\in \{0..3\}$ e `O != D`), drenado a cada $1\text{ ms}$ pela ISR do `TMR1` para uma fila circular SPSC de 32 bytes (`rxFila`).
-  * **Transmissão (`Elevador -> App`, a cada $300\text{ ms}$):** `$A,D,M,HHH,VV.V,TTT.T\r` (22 bytes formatados sem `stdio`).
-
----
 
 ## Estrutura de Pastas e Arquivos
 
@@ -87,15 +124,11 @@ elevador-bluetooth-ee-parte-b/
 ```
 
 
----
-
 ## Fluxo de Trabalho no Git
 
 1. **Arquivos compartilhados:** `projeto_config.h`, `main.c` e `mcc_generated_files/` são mantidos sincronizados entre os integrantes.
 2. **Branches por módulo:** cada integrante desenvolve na sua branch (`feat/controle-scan`, `feat/motor-sensores`, `feat/comunicacao-display`) editando prioritariamente seu próprio par `.c`/`.h`.
 3. **Integração:** validar a compilação limpa no `parte_b.X` antes de abrir *Pull Request* para a `main`.
-
----
 
 ## Fluxograma do Sistema
 
