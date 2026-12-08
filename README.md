@@ -11,138 +11,153 @@ Projeto Final da disciplina **Eletrônica Embarcada (FGA0096)** — Universidade
 | Gabriel Vitor Alves de Araujo | `202063248` | Comunicação Bluetooth (`HC-06`), ADC (`LM35`), Matriz (`MAX7219`) e Documentação (`comunicacao_interface.c/.h`) |
 
 
+## Visão Geral do Sistema
+
+Sistema embarcado baseado no microcontrolador **PIC16F1827** (`5 V`) para controle e telemetria de uma maquete de elevador de 4 andares (indexados internamente de `0` a `3`, correspondendo aos sensores `S1` a `S4` da maquete):
+
+* **Acionamento e Proteção:** Ponte H **TB6612FNG** controlada por PWM de 10 bits (`40%` a `50%` de ciclo útil; deslocamento completo de 0 a 3 em ~`9 s` a `40%`) e sinal digital `Dir` (`1` = subindo, `0` = descendo). Conta ainda com proteção física de fim de curso nos sensores inferior (`S1`) e superior (`S4`) atuando sobre a ponte H (`D1`/`D2`/`Q1`) conforme o estado de `Dir`.
+* **Sensores de Andar:** 4 sensores magnéticos de efeito Hall **A3144** em coletor aberto (`S1` e `S2` atendidos por interrupção *Interrupt-on-Change* individual sem *Single ISR per interrupt*; `S3` e `S4` atendidos por interrupção dos comparadores analógicos `CMP1`/`CMP2` com referência interna `FVR`).
+* **Posição e Velocidade:** Encoder óptico acoplado ao eixo da engrenagem do motor (`215` pulsos no percurso útil de `180 mm`, zerado no sensor inferior `S1`) lido pelo contador `TMR0` (`T0CKI`) para cálculo de altura (`mm`) e velocidade (`mm/s`).
+* **Monitoramento Térmico:** Sensor analógico **LM35** (`10 mV/°C`) posicionado sob a ponte H, lido pelo conversor ADC de 10 bits (`AN2`) sem aritmética de ponto flutuante (`(ADC * 39) >> 3`).
+* **Indicação Visual:** Matriz de LEDs 8x8 controlada pelo CI **MAX7219** via SPI Modo 0 a `1 MHz`, exibindo o último andar atingido, o sentido de deslocamento (seta para cima/baixo ou barra de repouso) e os andares pendentes no percurso.
+* **Comunicação Bluetooth:** Módulo **HC-06** operando via EUSART em `19200 bps` (`8N1`), recebendo solicitações `$OD<cr>` (até 5 chamadas simultâneas otimizadas pelo algoritmo SCAN sem inversão de origem/destino) e transmitindo telemetria periódica `$A,D,M,HHH,VV.V,TTT.T<cr>` a cada `300 ms`.
+
+---
+
 ## Hardware Utilizado
 
-* Bluetooth HC-06
-* PIC16F1827 ($5\text{ V}$)
-* Motor CC com engrenagem
-* Ponte H TB6612FNG
-* Sensores de Efeito Hall A3144
-* Encoder óptico + disco
-* Matriz de LEDs 8x8 com MAX7219
-* Sensor LM35
+* Bluetooth **HC-06**
+* Microcontrolador **PIC16F1827 (5V)**
+* **Motor CC** com caixa de redução/engrenagem (`3–6 V`)
+* **Ponte H TB6612FNG**
+* **Sensores de Efeito Hall A3144** (`S1` a `S4`)
+* **Encoder óptico + disco** perfurado
+* **Matriz de LEDs 8x8 com MAX7219**
+* **Sensor de temperatura LM35**
 
-## Pinagem do Hardware (PIC16F1827)
+---
 
-Mapeamento exato dos pinos do microcontrolador **PIC16F1827** configurado no projeto (`elevador_grupo1.mc3` / `pin_manager.h`):
+## Pinagem do PIC16F1827
 
-| Pino PIC | Função | Descrição | Periférico / Detalhe no Firmware | 
-| ----- | ----- | ----- | ----- | 
-| **RA0** | Entrada | Sensor 3º Andar (`S3`) | Comparador analógico `CMP1` (`C1IN0-` vs `FVR` $2{,}048\text{ V}$) | 
-| **RA1** | Entrada | Sensor 4º Andar (`S4`) | Comparador analógico `CMP2` (`C2IN1-` vs `FVR` $2{,}048\text{ V}$) | 
-| **RA2** | Entrada | `ADC` | Canal analógico `AN2` — leitura do sensor `LM35` ($10\text{ mV}/^\circ\text{C}$) | 
-| **RA3** | Saída | `PWM` | `CCP3` (`PWM3` + `TMR2`) — controle de velocidade da ponte H `TB6612FNG` | 
-| **RA4** | Entrada | `Encoder` | `T0CKI` (`TMR0`) — contagem de pulsos ópticos ($215\text{ pulsos} / 180\text{ mm}$) | 
-| **RA5** | Entrada | `MCLR` | Pino de reset mestre (`MCLR`) / gravação ICSP | 
-| **RA6** | Saída | `SDO` | `SDO1` remapeado (`APFCON0`) — saída de dados SPI (`DIN`) para o `MAX7219` | 
-| **RA7** | Saída | `DIR` | Saída digital de direção da ponte H (`1` = subindo, `0` = descendo) | 
-| **RB0** | Entrada | Sensor 1º Andar (`S1`) | Interrupção `IOC` (`IOCBF0`) — térreo ($0\text{ mm}$) e fim de curso inferior | 
-| **RB1** | Saída | `CS` | Saída digital `IO_RB1` — *Chip Select / Load* do `MAX7219` | 
-| **RB2** | Entrada | `Rx` | `EUSART RX` remapeado (`APFCON0`) — recepção serial do módulo `HC-06` | 
-| **RB3** | Entrada | Sensor 2º Andar (`S2`) | Interrupção `IOC` (`IOCBF3`) — detecção do 2º andar | 
-| **RB4** | Saída | `SCK` | `SCK1` (`SPI1` Modo 0 a $1\text{ MHz}$) — clock SPI para o `MAX7219` | 
-| **RB5** | Saída | `Tx` | `EUSART TX` remapeado (`APFCON0`) — transmissão de telemetria ao `HC-06` | 
-| **RB6** | Entrada | `CSPCLK` | Clock de gravação e depuração `ICSPCLK` (`PGC`) | 
-| **RB7** | Entrada/Saída | `ICSDAT` | Dados de gravação e depuração `ICSPDAT` (`PGD`) | 
+| Pino PIC | Função | Periférico / Firmware | Descrição |
+| :--- | :--- | :--- | :--- |
+| **RA0** | Entrada | `CMP1` (`C1IN0-`) | Sensor 3º Andar (`S3`) — Interrupção de comparador |
+| **RA1** | Entrada | `CMP2` (`C2IN1-`) | Sensor 4º Andar (`S4`) — Interrupção de comparador / Fim de curso superior |
+| **RA2** | Entrada | `ADC` (`AN2`) | Sensor de temperatura `LM35` (`0–100 °C`, `10 mV/°C`) |
+| **RA3** | Saída | `CCP3 / PWM3` | Sinal PWM de velocidade para a Ponte H `TB6612FNG` |
+| **RA4** | Entrada | `T0CKI` (`TMR0`) | Entrada de pulsos do `Encoder` óptico |
+| **RA5** | Entrada | `MCLR` | Pino de Reset / `MCLR` |
+| **RA6** | Saída | `SDO1` (remapeado `APFCON0`) | Dados seriais (`DIN`) para a matriz de LEDs `MAX7219` |
+| **RA7** | Saída | GPIO Digital | Sinal `DIR` da Ponte H (`1` = Subindo, `0` = Descendo) |
+| **RB0** | Entrada | `IOC` (`IOCBF0`) | Sensor 1º Andar (`S1` / Térreo) — Referência `0 mm` e fim de curso inferior |
+| **RB1** | Saída | GPIO Digital (`IO_RB1`) | Chip Select / `LOAD` (`CS`) da matriz de LEDs `MAX7219` |
+| **RB2** | Entrada | `EUSART RX` (remapeado `APFCON0`) | Recepção serial (`Rx`) vinda do `TX` do módulo Bluetooth `HC-06` |
+| **RB3** | Entrada | `IOC` (`IOCBF3`) | Sensor 2º Andar (`S2`) — Interrupção individual por mudança de estado |
+| **RB4** | Saída | `SCK1` (SPI Modo 0, `1 MHz`) | Clock serial (`SCK`) para a matriz de LEDs `MAX7219` |
+| **RB5** | Saída | `EUSART TX` (remapeado `APFCON0`) | Transmissão serial (`Tx`) para o `RX` do módulo Bluetooth `HC-06` |
+| **RB6** | Entrada | `ICSPCLK` (`PGC`) | Clock de programação e depuração (`MPLAB Snap`) |
+| **RB7** | Entrada/Saída | `ICSPDAT` (`PGD`) | Dados de programação e depuração (`MPLAB Snap`) |
 
-## Protocolo de Entrada de Dados
+---
 
-O sistema processa até 5 solicitações simultâneas, utilizando o seguinte formato ASCII (drenado a cada $1\text{ ms}$ pela ISR do `TMR1` para uma fila circular SPSC de 32 bytes):
+## Protocolo de Comunicação Serial (UART / Bluetooth)
+
+* **Configuração física:** `19200 bps`, 1 bit de início, 8 bits de dados, sem paridade, 1 bit de parada (`8N1`), codificação **ASCII**.
+* **Terminador de linha:** Carriage Return (`<CR>` = `0x0D` = `'\r'`).
+
+### Protocolo de Entrada de Dados (`App / PC -> Elevador`)
+
+O sistema processa até **5 solicitações simultâneas**, utilizando o seguinte formato ASCII delimitado por `$` e `<CR>`:
 
 ```text
 $OD<CR>
 ```
 
-* **`$`**: Cabeçalho (início de quadro).
-* **`O`**: Origem do elevador (`0`–`3`).
-* **`D`**: Andar Destino (`0`–`3`, com `O != D`).
-* **`<CR>`**: *Carriage Return* (`\r`, fim de linha).
+* `$`: Cabeçalho de início de quadro.
+* `O`: Origem do elevador (`0`–`3`).
+* `D`: Andar Destino (`0`–`3`).
+* `<CR>`: Carriage Return (`0x0D` — fim de linha).
 
-## Protocolo de Saída de Dados
+### Protocolo de Saída de Dados (`Elevador -> App / PC`)
 
-O sistema envia pacotes periódicos de telemetria a cada $300\text{ ms}$ via UART (`19200 bps`, `8N1`), no seguinte formato CSV:
+O sistema envia pacotes de telemetria via UART a cada **300 ms** com baud rate de **19200 bps**, no seguinte formato CSV:
 
 ```text
 $A,D,M,HHH,VV.V,TTT.T<CR>
 ```
 
-* **`$`**: Cabeçalho (início de quadro).
-* **`A`**: Andar Atual (`0`–`3`).
-* **`D`**: Andar Destino (`0`–`3`).
-* **`M`**: Estado do Motor (`0` = Parado, `1` = Subindo, `2` = Descendo).
-* **`HHH`**: Posição em $\text{mm}$ (ex.: `180`).
-* **`VV.V`**: Velocidade em $\text{mm/s}$ (ex.: `12.5`).
-* **`TTT.T`**: Temperatura em $^\circ\text{C}$ (ex.: `045.0`, saturada em `99.9`).
-* **`<CR>`**: *Carriage Return* (`\r`, fim de linha).
+* `$`: Cabeçalho de início de quadro.
+* `A`: Andar Atual / último andar atingido (`0`–`3`).
+* `D`: Andar Destino atual (`0`–`3`).
+* `M`: Estado do Motor (`0` = Parado, `1` = Subindo, `2` = Descendo).
+* `HHH`: Posição em `mm` (`000`–`180`, ex.: `035`).
+* `VV.V`: Velocidade em `mm/s` (`00.0`–`51.1`, ex.: `20.3`).
+* `TTT.T`: Temperatura da ponte H em `°C` (`000.0`–`099.9`, ex.: `035.1`).
+* `<CR>`: Carriage Return (`0x0D` — fim de linha).
+
+---
 
 ## Interface na Matriz de LEDs (MAX7219)
 
-Comunicação via `SPI1` (Modo 0 a $1\text{ MHz}$), com inversão de endereçamento (`8 - col`) para compensar o espelhamento físico da placa:
+A comunicação ocorre via **SPI Modo 0 a 1 MHz**, com compensação de espelhamento horizontal na transmissão (`8 - col`):
 
-* **Colunas 1 a 4 (índices `0..3` no firmware / colunas `5..8` físicas após espelhamento):** Algarismo do último andar atingido (`0` a `3`).
-* **Colunas 6 a 8 (índices `5..7` no firmware / colunas `1..3` físicas após espelhamento):**
-  * **Bits superiores:** Indicador de movimento — seta para cima ($\uparrow$) subindo, seta para baixo ($\downarrow$) descendo, ou traço horizontal (`-`) parado / em espera.
-  * **Coluna 8 (bits `3..0`):** Andares pendentes presentes na fila de solicitações (`mascaraParadas`).
+* **Colunas 1 a 4:** Algarismo correspondente ao último andar atingido (`0` a `3`).
+* **Colunas 6 a 8 (parte superior, bits `7..5`):** Indicador de estado/sentido do elevador:
+  * **Seta para cima (`↑`):** Elevador subindo.
+  * **Seta para baixo (`↓`):** Elevador descendo.
+  * **Barra horizontal (`-`):** Elevador parado / aguardando embarque ou desembarque.
+* **Coluna 8 (parte inferior, bits `3..0`):** Marcadores individuais dos andares pendentes que estão no percurso atual e ainda não foram atendidos.
+
+---
 
 ## Máquina de Estados
 
-O sistema opera com base em 5 estados:
+O sistema opera com base em **5 estados** principais:
 
-1. **`ESTADO_PARADO`**: Aguardando chamadas (ou retornando ao térreo / Andar 0 se ocioso).
-2. **`ESTADO_SUBINDO`**: Motor ativo (`DIR = 1`), monitorando sensores acima e posição do encoder.
-3. **`ESTADO_DESCENDO`**: Motor ativo (`DIR = 0`), monitorando sensores abaixo e posição do encoder.
-4. **`ESTADO_ESPERA_PORTA`**: Temporização de $2\text{ s}$ ($2000\text{ ms}$) no andar atingido para embarque/desembarque.
-5. **`ESTADO_REVERSAO`**: Tempo de segurança de $0{,}5\text{ s}$ ($500\text{ ms}$) com motor parado antes de inverter o sentido de rotação.
+1. **`ESTADO_PARADO`:** Aguardando chamadas no andar 0 (posição de repouso) ou retornando ao andar 0 quando não há solicitações pendentes.
+2. **`ESTADO_SUBINDO`:** Motor ativo em sentido ascendente (`Dir = 1`, PWM `40%`–`50%`), monitorando sensores Hall acima e posição do encoder.
+3. **`ESTADO_DESCENDO`:** Motor ativo em sentido descendente (`Dir = 0`, PWM `40%`–`50%`), monitorando sensores Hall abaixo e posição do encoder.
+4. **`ESTADO_ESPERA_PORTA`:** Temporização de **2 segundos** (`2000 ms`) com o motor parado ao atingir um destino para embarque/desembarque de passageiros.
+5. **`ESTADO_REVERSAO`:** Tempo de segurança de **0,5 segundos** (`500 ms`) com o motor parado antes de inverter o sentido de rotação (`Dir`), protegendo o motor e as engrenagens.
 
-## Arquitetura Modular e Responsabilidades
+---
 
-* **`controle.c` / `controle.h`** — Máquina de estados do elevador, fila de solicitações e algoritmo SCAN.
-* **`movimentacao.c` / `movimentacao.h`** — Acionamento da ponte H (`PWM3` / `Dir`), leitura do encoder óptico e sensores de efeito Hall (`S1`–`S4` via IOC e comparadores `CMP1`/`CMP2`).
-* **`comunicacao_interface.c` / `comunicacao_interface.h`** — Comunicação Bluetooth (`EUSART` / `HC-06`), leitura de temperatura (`ADC` / `LM35` em `AN2`) e controle da matriz de LEDs 8x8 (`SPI1` / `MAX7219`).
-* **`projeto_config.h`** — Tipos compartilhados, estrutura global de estado (`g_elevador`), flags de temporização e constantes do projeto.
-* **`main.c`** — Inicialização dos periféricos (`SYSTEM_Initialize()`) e superloop cooperativo.
-
-## Estrutura de Pastas e Arquivos
+## Estrutura do Repositório
 
 ```text
 elevador-bluetooth-ee-parte-b/
 ├── .gitignore
 ├── README.md
-└── elevador_grupo1.X/
-    ├── Makefile                    # Regras de compilação geradas pelo MPLAB X
-    ├── elevador_grupo1.mc3                 # Configuração do MPLAB Code Configurator (MCC)
-    ├── main.c                      # Inicialização do sistema e superloop cooperativo
-    ├── projeto_config.h            # Estruturas globais (g_elevador), flags e protótipos
-    ├── controle.c                  # Máquina de estados, fila de solicitações e algoritmo SCAN
-    ├── controle.h                  # Interface pública do módulo de controle
-    ├── movimentacao.c              # Controle PWM/Dir, encoder e sensores Hall S1..S4
-    ├── movimentacao.h              # Interface pública do módulo de movimentação
-    ├── comunicacao_interface.c     # EUSART (HC-06), ADC (LM35) e matriz 8x8 SPI (MAX7219)
-    ├── comunicacao_interface.h     # Interface pública do módulo de comunicação e display
-    ├── mcc_generated_files/        # Drivers MCC (adc, cmp1, cmp2, eusart, fvr, pwm3, spi1, tmr0/1/2/4)
-    └── nbproject/                  # Metadados e configurações do projeto MPLAB X IDE
+└── parte_b.X/
+    ├── Makefile
+    ├── parte_b.mc3                     # Configuração do MPLAB Code Configurator (MCC)
+    ├── projeto_config.h                # Definições globais, constantes, tipos e interface compartilhada
+    ├── main.c                          # Inicialização do sistema e superloop cooperativo
+    ├── controle.h                      # Interface pública da máquina de estados e escalonador SCAN
+    ├── controle.c                      # Implementação da máquina de estados e otimização de percurso
+    ├── movimentacao.h                  # Interface pública do motor (PWM/Dir), encoder e sensores Hall
+    ├── movimentacao.c                  # Controle de PWM, leitura de encoder (TMR0) e ISRs de S1..S4
+    ├── comunicacao_interface.h         # Interface pública de UART (HC-06), ADC (LM35) e SPI (MAX7219)
+    ├── comunicacao_interface.c         # Fila circular UART, parser $OD\r, telemetria, ADC e matriz LED
+    ├── mcc_generated_files/            # Drivers periféricos gerados pelo MCC (ADC, CMP1/2, EUSART, PWM3, SPI1, TMR0/1/2/4)
+    └── nbproject/                      # Arquivos de configuração do projeto MPLAB X IDE
 ```
 
-
-## Fluxo de Trabalho no Git
-
-1. **Arquivos compartilhados:** `projeto_config.h`, `main.c` e `mcc_generated_files/` são mantidos sincronizados entre os integrantes.
-2. **Branches por módulo:** cada integrante desenvolve na sua branch (`feat/controle-scan`, `feat/motor-sensores`, `feat/comunicacao-display`) editando prioritariamente seu próprio par `.c`/`.h`.
-3. **Integração:** validar a compilação limpa no `elevador_grupo1.X` antes de abrir *Pull Request* para a `main`.
+---
 
 ## Fluxograma do Sistema
 
 ```mermaid
 flowchart TD
-    A([Início: SYSTEM_Initialize - EUSART 19200, SPI1 1 MHz, ADC, CMP1/2, IOC e Timers]) --> B[Calibrar referência inicial em S1 / Posição = 0 mm]
-    B --> C{Chegou quadro $OD\r na UART/BT?}
-    C -- Sim --> D[Validar O e D em 0..3 e inserir na fila SCAN]
+    A([Início: Inicializar MCC, UART 19200, SPI 1 MHz, ADC, Comparadores, IOC e Timers]) --> B[Calibrar referência inicial em S1 / Posição = 0 mm]
+    B --> C{Chegou quadro $OD<cr> na UART/BT?}
+    C -- Sim --> D[Validar O e D em 0..3 e inserir na fila SCAN até 5 solic.]
     C -- Não --> E[Atualizar encoder: posição mm e velocidade mm/s]
     D --> E
-    E --> F[Ler ADC 10 bits LM35 em AN2: temperatura da ponte H]
+    E --> F[Ler ADC 10 bits LM35: temperatura da ponte H]
     F --> G{Completou 300 ms?}
-    G -- Sim --> H[Transmitir $A,D,M,HHH,VV.V,TTT.T\r em ASCII 8N1]
-    G -- Não --> I[Atualizar matriz MAX7219 via SPI1 1 MHz]
+    G -- Sim --> H[Transmitir $A,D,M,HHH,VV.V,TTT.T<cr> em ASCII 8N1]
+    G -- Não --> I[Atualizar matriz MAX7219 via SPI 1 MHz]
     H --> I
     I --> J{Estado atual?}
 
@@ -172,3 +187,27 @@ flowchart TD
     Q --> C
     V --> C
 ```
+
+---
+
+## Como Compilar, Simular e Operar
+
+### 1. Compilação e Simulação no MPLAB X IDE
+1. Abra o projeto `parte_b.X` no **MPLAB X IDE** (compilador **XC8**).
+2. Configure **Simulator** nas propriedades do projeto e utilize a aba **Stimulus** junto com **Variables / Watches** para validar:
+   * **Recepção UART (`$OD\r`):** inserção de bytes na fila circular `rxFila` (`0x24`, `'0'..'3'`, `'0'..'3'`, `0x0D`) e validação de `SERIAL_ProcessarRecepcao()`.
+   * **Temperatura (`AN2`):** aplicação de tensão em `mV` no pino `AN2` (`10 mV/°C`) e verificação de `g_elevador.temperaturaDeciC`.
+   * **Telemetria (`300 ms`):** ativação de `g_flagTelemetria300ms` e inspeção da saída formatada em `TXREG`.
+   * **Sensores e Encoder:** pulsos em `RA4` (`T0CKI`) e bordas nos sensores `S1` (`RB0`), `S2` (`RB3`), `S3` (`RA0`) e `S4` (`RA1`).
+
+### 2. Conexão Bluetooth e Aplicativo Supervisor
+1. Pareie o dispositivo **Elevador** (MAC `00:22:09:01:A6:3D`, senha `1234`) no celular ou computador (apenas um cliente conectado por vez).
+2. No aplicativo **Serial Bluetooth Terminal** (Android) ou **HTerm** (PC), configure a porta a `19200 bps` (`8N1`) e o terminador de linha (`Newline` / `Send on enter`) como **`CR`**.
+3. Opcionalmente, utilize o software supervisor para computador disponível em [`UnB-Embedded-Lab/elevator1x4`](https://github.com/UnB-Embedded-Lab/elevator1x4) para envio de comandos e visualização gráfica em tempo real de posição, velocidade e temperatura.
+
+### 3. Depuração em Bancada com Analisadores Lógicos (Saleae Logic 2)
+Ao testar na maquete física com o **MPLAB Snap** e os dois analisadores lógicos conectados, carregue os respectivos *presets* no software **Logic 2**:
+* **Analisador de Comunicação** (Série `A448875BC25A7C58`, sinais `Tx, Rx, CS, SCK, SDO`): carregar o preset **`EE_PF_Elevador_Com`**.
+* **Analisador de Movimentação** (Série `A12C9BA34F81F038`, sinais `PWM, Dir, Enc, S1, S2, S3, S4`): carregar o preset **`EE_PF_Elevador_Mov`**.
+
+
