@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['max7219_5freg_5fdecode_5fmode_0',['MAX7219_REG_DECODE_MODE',['../comunicacao__interface_8c.html#a0d8d76517c16f90abe4d6528d1912eeb',1,'comunicacao_interface.c']]],
+  ['max7219_5freg_5fdisplaytest_1',['MAX7219_REG_DISPLAYTEST',['../comunicacao__interface_8c.html#aa652fa6b6a853ccde3feb8c1a8b7b272',1,'comunicacao_interface.c']]],
+  ['max7219_5freg_5fintensity_2',['MAX7219_REG_INTENSITY',['../comunicacao__interface_8c.html#a00367f4e17d1b6a4bd8415214dcdaa05',1,'comunicacao_interface.c']]],
+  ['max7219_5freg_5fnoop_3',['MAX7219_REG_NOOP',['../comunicacao__interface_8c.html#ab4bd184138f9af2c46c33b671f090c58',1,'comunicacao_interface.c']]],
+  ['max7219_5freg_5fscan_5flimit_4',['MAX7219_REG_SCAN_LIMIT',['../comunicacao__interface_8c.html#a4ab017589426a0cd9127731c0e7a50f6',1,'comunicacao_interface.c']]],
+  ['max7219_5freg_5fshutdown_5',['MAX7219_REG_SHUTDOWN',['../comunicacao__interface_8c.html#a48bd4ee5fe3a9d823fdd40300059649d',1,'comunicacao_interface.c']]],
+  ['max_5fsolicitacoes_6',['MAX_SOLICITACOES',['../projeto__config_8h.html#ab8fc57fc3c2de309281f6bb4ff636c68',1,'projeto_config.h']]],
+  ['mov_5fentrar_5fcritica_7',['MOV_ENTRAR_CRITICA',['../movimentacao_8c.html#a5550f1a18eb47883902bd3502755ef4b',1,'movimentacao.c']]],
+  ['mov_5ffvr_5festabilizacao_5fus_8',['MOV_FVR_ESTABILIZACAO_US',['../movimentacao_8c.html#a15ef32b0453ba1cba4bf99976d97638a',1,'movimentacao.c']]],
+  ['mov_5fjanela_5finercia_5fms_9',['MOV_JANELA_INERCIA_MS',['../movimentacao_8c.html#ae658bd58db0cb49155074b8769005e6b',1,'movimentacao.c']]],
+  ['mov_5fregistrar_5ftmr4_5fproprio_10',['MOV_REGISTRAR_TMR4_PROPRIO',['../movimentacao_8h.html#a7034ddd1ef600ede98030511472ecb03',1,'movimentacao.h']]],
+  ['mov_5fsair_5fcritica_11',['MOV_SAIR_CRITICA',['../movimentacao_8c.html#a5de11ed9fba85d4f3d6264ee4ed33664',1,'movimentacao.c']]],
+  ['mov_5ftimeout_5fvel_5fms_12',['MOV_TIMEOUT_VEL_MS',['../movimentacao_8c.html#aa91569300cdc5c401786285aa5c3755b',1,'movimentacao.c']]],
+  ['mov_5fvel_5fk_13',['MOV_VEL_K',['../movimentacao_8c.html#ae78563f1cdebadbb4d85f9a566139e5f',1,'movimentacao.c']]],
+  ['mov_5fvel_5fn_5fmax_14',['MOV_VEL_N_MAX',['../movimentacao_8c.html#abe4733af83bfdcf5b214e429ddcedc66',1,'movimentacao.c']]],
+  ['mov_5fvel_5fpulsos_5fbloco_15',['MOV_VEL_PULSOS_BLOCO',['../movimentacao_8c.html#a67e9b2bd54a9ed8f8daa8879e4cdf65c',1,'movimentacao.c']]]
+];

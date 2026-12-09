@@ -1,18 +1,18 @@
 /**
  * @file controle.h
- * @brief Interface complementar de temporização e base de tempo do módulo de controle
+ * @brief Interface complementar de temporizaÃ§Ã£o e base de tempo do mÃ³dulo de controle
  *        e escalonamento (algoritmo SCAN) do elevador para o PIC16F1827.
- * @details Expõe as rotinas de relógio interno e sincronização temporal de 1 ms do
- *          módulo @c controle.c, atuando em conjunto com as funções principais da máquina
+ * @details ExpÃµe as rotinas de relÃ³gio interno e sincronizaÃ§Ã£o temporal de 1 ms do
+ *          mÃ³dulo @c controle.c, atuando em conjunto com as funÃ§Ãµes principais da mÃ¡quina
  *          de estados declaradas em @c projeto_config.h (CONTROLE_Inicializar(),
  *          CONTROLE_AtualizarMaquinaEstados() e CONTROLE_AdicionarSolicitacao()):
  *          - **Base de tempo de 1 ms (TMR1):** alimenta o contador livre de milissegundos,
- *            controla as temporizações não-bloqueantes de porta aberta
- *            (@c TEMPO_ESPERA_PORTA_MS) e tempo morto de reversão do motor
- *            (@c TEMPO_REVERSAO_MS = 500 ms), além de gerar o disparo periódico de
+ *            controla as temporizaÃ§Ãµes nÃ£o-bloqueantes de porta aberta
+ *            (@c TEMPO_ESPERA_PORTA_MS) e tempo morto de reversÃ£o do motor
+ *            (@c TEMPO_REVERSAO_MS = 500 ms), alÃ©m de gerar o disparo periÃ³dico de
  *            300 ms para envio da telemetria serial;
- *          - **Leitura atômica de tempo:** fornece acesso seguro a variáveis de 16 bits
- *            incrementadas em contexto de interrupção, evitando inconsistência entre
+ *          - **Leitura atÃ´mica de tempo:** fornece acesso seguro a variÃ¡veis de 16 bits
+ *            incrementadas em contexto de interrupÃ§Ã£o, evitando inconsistÃªncia entre
  *            bytes durante leituras no loop principal.
  */
 
@@ -26,19 +26,19 @@
  * ============================================================================ */
 
 /**
- * @brief Gancho de 1 ms executado em contexto de interrupção (registrado no TMR1).
+ * @brief Gancho de 1 ms executado em contexto de interrupÃ§Ã£o (registrado no TMR1).
  * @details Incrementa o contador livre de milissegundos (@c tickMs), decrementa o
  *          temporizador global @c g_contadorEsperaMs utilizado pelos estados de espera
- *          de porta e reversão de sentido, e levanta a flag @c g_flagTelemetria300ms a
+ *          de porta e reversÃ£o de sentido, e levanta a flag @c g_flagTelemetria300ms a
  *          cada 300 ms (@c TEMPO_TELEMETRIA_MS) para sincronizar o envio serial.
  */
 void CONTROLE_Tick1ms(void);
 
 /**
- * @brief Lê e retorna o contador interno de milissegundos de forma atômica (16 bits).
- * @details Salva o estado de @c GIE, desabilita interrupções brevemente para ler os dois
- *          bytes de @c tickMs sem preempção pela ISR do TMR1 e restaura @c GIE ao sair.
- *          O contador opera em módulo 65536 (reinicia a cada 65,536 segundos).
+ * @brief LÃª e retorna o contador interno de milissegundos de forma atÃ´mica (16 bits).
+ * @details Salva o estado de @c GIE, desabilita interrupÃ§Ãµes brevemente para ler os dois
+ *          bytes de @c tickMs sem preempÃ§Ã£o pela ISR do TMR1 e restaura @c GIE ao sair.
+ *          O contador opera em mÃ³dulo 65536 (reinicia a cada 65,536 segundos).
  * @return Tempo atual decorrido em milissegundos (0..65535).
  */
 uint16_t CONTROLE_TempoMs(void);

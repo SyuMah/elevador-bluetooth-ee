@@ -1,0 +1,274 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elevador Bluetooth - Grupo 1: Código-Fonte de elevador_grupo1.X/projeto_config.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Elevador Bluetooth - Grupo 1
+   </div>
+   <div id="projectbrief">Firmware de controle do elevador (MPLAB X / MCC)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('projeto__config_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">projeto_config.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="projeto__config_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#ifndef PROJETO_CONFIG_H</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#define PROJETO_CONFIG_H</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> * CONSTANTES DO SISTEMA (DIMENSOES FISICAS, TEMPOS E LIMITES DE PWM)</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#ab8fc57fc3c2de309281f6bb4ff636c68">   34</a></span><span class="preprocessor">#define MAX_SOLICITACOES        5U      </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#a572df24df81885a94138492f80b7b7c5">   35</a></span><span class="preprocessor">#define TOTAL_ANDARES           4U      </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#ab0fe2574adf591a0158c598e7b6e5367">   36</a></span><span class="preprocessor">#define ANDAR_TERREO            0U      </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#a171c6402eeeb5ff08153d701c1a60a85">   37</a></span><span class="preprocessor">#define ANDAR_TOPO              3U      </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#a33f8fad7e2c5534237243fd1a4ced761">   38</a></span><span class="preprocessor">#define ANDAR_INVALIDO          0xFFU   </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#a7cef963253500fe68371734cbebfa882">   39</a></span><span class="preprocessor">#define PERCURSO_TOTAL_MM       180U    </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#aef12551c76f76d75a98ca2745f538aab">   40</a></span><span class="preprocessor">#define PULSOS_PERCURSO_TOTAL   215U    </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#a79a50caa69460987ae2b1cbdc2b0e5d5">   42</a></span><span class="preprocessor">#define TEMPO_TELEMETRIA_MS     300U    </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#ab0610c6dec60f4334bf70372af61782b">   43</a></span><span class="preprocessor">#define TEMPO_ESPERA_PORTA_MS   2000U   </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#a827f24d826db93991938e1271bf8fa01">   44</a></span><span class="preprocessor">#define TEMPO_REVERSAO_MS       500U    </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#a33802f035bc5c771d1b713fd8de43519">   46</a></span><span class="preprocessor">#define PWM_DUTY_PADRAO         450U    </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#adfb65ecdeb6967cb8a97514034d7edb7">   47</a></span><span class="preprocessor">#define PWM_DUTY_MIN            410U    </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#a2831df0aa8b292da039c902373faa384">   48</a></span><span class="preprocessor">#define PWM_DUTY_MAX            512U    </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#a7302187078187f77b69c31cdba0d0ef4">   49</a></span><span class="preprocessor">#define VELOCIDADE_MAX_DECIMM_S 511U    </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment"> * TIPOS E ESTRUTURAS DE DADOS (TYPEDEFS)</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="};">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86">   60</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span> {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86ad085165c80754a828e055f4155fb604e">   61</a></span>    <a class="code hl_enumvalue" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86ad085165c80754a828e055f4155fb604e">ESTADO_PARADO</a> = 0,       </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86a108fd91f7e7c58cf0b7f31b081917a62">   62</a></span>    <a class="code hl_enumvalue" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86a108fd91f7e7c58cf0b7f31b081917a62">ESTADO_SUBINDO</a>,          </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86a3b4420afef515c83b56ccef92c8bac7f">   63</a></span>    <a class="code hl_enumvalue" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86a3b4420afef515c83b56ccef92c8bac7f">ESTADO_DESCENDO</a>,         </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86acea7f5f8fe73675b6d7c32f2dfff559d">   64</a></span>    <a class="code hl_enumvalue" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86acea7f5f8fe73675b6d7c32f2dfff559d">ESTADO_ESPERA_PORTA</a>,     </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86a128565a77c30327a9e2b385fca1ad67f">   65</a></span>    <a class="code hl_enumvalue" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86a128565a77c30327a9e2b385fca1ad67f">ESTADO_REVERSAO</a>          </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>} <a class="code hl_enumeration" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86">EstadoElevador_t</a>;</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="foldopen" id="foldopen00072" data-start="{" data-end="};">
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076">   72</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span> {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076aaaf8a2628a672be55fc10bf3ea40f34b">   73</a></span>    <a class="code hl_enumvalue" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076aaaf8a2628a672be55fc10bf3ea40f34b">MOTOR_PARADO</a>   = 0,      </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076a2ac89e262574887d03cbb54044448461">   74</a></span>    <a class="code hl_enumvalue" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076a2ac89e262574887d03cbb54044448461">MOTOR_DESCENDO</a> = 2,      </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076a0dc6de150d40040b99fe60c18af25cdc">   75</a></span>    <a class="code hl_enumvalue" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076a0dc6de150d40040b99fe60c18af25cdc">MOTOR_SUBINDO</a>  = 3       </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>} <a class="code hl_enumeration" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076">EstadoMotorSerial_t</a>;</div>
+</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="foldopen" id="foldopen00083" data-start="{" data-end="};">
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="structSolicitacao__t.html">   83</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="structSolicitacao__t.html#a0771b4669963f7cf902e650981c031be">   84</a></span>    uint8_t <a class="code hl_variable" href="structSolicitacao__t.html#a0771b4669963f7cf902e650981c031be">origem</a>;          </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="structSolicitacao__t.html#a6207023b115f48b4da90253d08a873af">   85</a></span>    uint8_t <a class="code hl_variable" href="structSolicitacao__t.html#a6207023b115f48b4da90253d08a873af">destino</a>;         </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="structSolicitacao__t.html#afa40fb26ed4827f757096d014c5736c0">   86</a></span>    <span class="keywordtype">bool</span>    <a class="code hl_variable" href="structSolicitacao__t.html#afa40fb26ed4827f757096d014c5736c0">ativa</a>;           </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="structSolicitacao__t.html#a41787292f365fe97c1decbcc27d8d43d">   87</a></span>    <span class="keywordtype">bool</span>    <a class="code hl_variable" href="structSolicitacao__t.html#a41787292f365fe97c1decbcc27d8d43d">embarcado</a>;       </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>} <a class="code hl_struct" href="structSolicitacao__t.html">Solicitacao_t</a>;</div>
+</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="foldopen" id="foldopen00096" data-start="{" data-end="};">
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="structDadosElevador__t.html">   96</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="structDadosElevador__t.html#a3e63d39d00f8dfff3ba97d5f2d8f6820">   97</a></span>    <a class="code hl_enumeration" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86">EstadoElevador_t</a> <a class="code hl_variable" href="structDadosElevador__t.html#a3e63d39d00f8dfff3ba97d5f2d8f6820">estadoAtual</a>;       </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="structDadosElevador__t.html#a0424fdf1f68830378e824553e9b589d0">   98</a></span>    uint8_t          <a class="code hl_variable" href="structDadosElevador__t.html#a0424fdf1f68830378e824553e9b589d0">direcaoAtual</a>;      </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="structDadosElevador__t.html#ab5518605a7eb6d8bfd1a62a529266bbd">   99</a></span>    uint8_t          <a class="code hl_variable" href="structDadosElevador__t.html#ab5518605a7eb6d8bfd1a62a529266bbd">ultimoAndar</a>;       </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="structDadosElevador__t.html#a2e1a47b2294d874dbe1f00916357b611">  100</a></span>    uint8_t          <a class="code hl_variable" href="structDadosElevador__t.html#a2e1a47b2294d874dbe1f00916357b611">andarDestinoAtual</a>; </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="structDadosElevador__t.html#a6c86f8fddb659672a7c86176cd62ccfd">  101</a></span>    uint8_t          <a class="code hl_variable" href="structDadosElevador__t.html#a6c86f8fddb659672a7c86176cd62ccfd">mascaraParadas</a>;    </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="structDadosElevador__t.html#ae1efa30d45d332f43ab6d04ebecac590">  102</a></span>    uint16_t         <a class="code hl_variable" href="structDadosElevador__t.html#ae1efa30d45d332f43ab6d04ebecac590">pulsosEncoder</a>;     </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="structDadosElevador__t.html#a8d38738c5ced58ca4b7ac0e96dd253a2">  103</a></span>    uint8_t          <a class="code hl_variable" href="structDadosElevador__t.html#a8d38738c5ced58ca4b7ac0e96dd253a2">posicaoMm</a>;         </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno"><a class="line" href="structDadosElevador__t.html#ac4f664b696d4e839de4056fa3386ded0">  104</a></span>    uint16_t         <a class="code hl_variable" href="structDadosElevador__t.html#ac4f664b696d4e839de4056fa3386ded0">velocidadeDeciMmS</a>; </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="structDadosElevador__t.html#a52b74cb75e7c378afbe7ebc64872b516">  105</a></span>    uint16_t         <a class="code hl_variable" href="structDadosElevador__t.html#a52b74cb75e7c378afbe7ebc64872b516">temperaturaDeciC</a>;  </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>} <a class="code hl_struct" href="structDadosElevador__t.html">DadosElevador_t</a>;</div>
+</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span><span class="comment"> * VARIÁVEIS GLOBAIS COMPARTILHADAS (ALOCADAS NO main.c)</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="keyword">extern</span> <span class="keyword">volatile</span> <a class="code hl_struct" href="structDadosElevador__t.html">DadosElevador_t</a> <a class="code hl_variable" href="main_8c.html#ae7f3246c92945f2e366ef61813ea7ebf">g_elevador</a>; </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="keyword">extern</span> <a class="code hl_struct" href="structSolicitacao__t.html">Solicitacao_t</a>            <a class="code hl_variable" href="main_8c.html#a8618732cccb683f8e08ae65577d2c004">g_filaSolicitacoes</a>[<a class="code hl_define" href="projeto__config_8h.html#ab8fc57fc3c2de309281f6bb4ff636c68">MAX_SOLICITACOES</a>]; </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="keyword">extern</span> <span class="keyword">volatile</span> <span class="keywordtype">bool</span>            <a class="code hl_variable" href="main_8c.html#a1d2c30ae6fc0a1ab7fd767e4003ff909">g_flagTelemetria300ms</a>; </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="keyword">extern</span> <span class="keyword">volatile</span> uint16_t        <a class="code hl_variable" href="main_8c.html#ae298c89e0d576dec84fef0f1502833f1">g_contadorEsperaMs</a>; </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="keyword">extern</span> <span class="keyword">volatile</span> <span class="keywordtype">bool</span>            <a class="code hl_variable" href="main_8c.html#a3c56578e3a62cf73bd19d0cd172dd323">g_eventoSensorAndar</a>; </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="comment"> * ASSINATURAS DE FUNÇÕES — MÓDULO 1: CONTROLE E ALGORITMO SCAN</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#a19d9347fa5137f2cf1c1f4de2f373daa">CONTROLE_Inicializar</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="keywordtype">bool</span> <a class="code hl_function" href="projeto__config_8h.html#ab34a27648d622b31084bca4161a56b22">CONTROLE_AdicionarSolicitacao</a>(uint8_t origem, uint8_t destino);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#a31a55d08a7a761cebde7659c52ccbbb5">CONTROLE_AtualizarMaquinaEstados</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="comment"> * ASSINATURAS DE FUNÇÕES — MÓDULO 2: MOTOR, SENSORES, ENCODER E TEMPERATURA</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#a59256c3eb504a3d669b9bc5546ad36d4">HARDWARE_Inicializar</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#af9728533648e961c825210ad7e95de1d">MOTOR_Acionar</a>(<span class="keywordtype">bool</span> subir, uint16_t duty10Bits);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#ad380fcc7057720ea004c4c0242d923ca">MOTOR_Parar</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#a9edc113b29d99fddde641814fff1a040">SENSORES_AtualizarPosicaoVelocidade</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#af3e9f0d2b8c8f2f571206cdc4857b8c4">SENSORES_AtualizarTemperatura</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#a87946c9d6905bf86a955526b6d5298b2">SENSORES_NotificarAndarISR</a>(uint8_t andarDetectado);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span> </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span><span class="comment"> * ASSINATURAS DE FUNÇÕES — MÓDULO 3: BLUETOOTH (UART) E MATRIZ DE LEDS (SPI)</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#ab17788f7fd7186ff60ba750c18ed9e69">INTERFACE_Inicializar</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span></div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#a31638cce55ae9f482cb885775faa968f">SERIAL_ProcessarRecepcao</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span></div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#aed1b60a5db9b2ebbbd88d98899462e8c">SERIAL_EnviarTelemetria</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span><span class="keywordtype">void</span> <a class="code hl_function" href="projeto__config_8h.html#a71af216b08554ae483a433e065157a32">MATRIZ_AtualizarDisplay</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span> </div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span><span class="preprocessor">#endif </span><span class="comment">/* PROJETO_CONFIG_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="amain_8c_html_a1d2c30ae6fc0a1ab7fd767e4003ff909"><div class="ttname"><a href="main_8c.html#a1d2c30ae6fc0a1ab7fd767e4003ff909">g_flagTelemetria300ms</a></div><div class="ttdeci">volatile bool g_flagTelemetria300ms</div><div class="ttdef"><b>Definição</b> main.c:73</div></div>
+<div class="ttc" id="amain_8c_html_a3c56578e3a62cf73bd19d0cd172dd323"><div class="ttname"><a href="main_8c.html#a3c56578e3a62cf73bd19d0cd172dd323">g_eventoSensorAndar</a></div><div class="ttdeci">volatile bool g_eventoSensorAndar</div><div class="ttdef"><b>Definição</b> main.c:75</div></div>
+<div class="ttc" id="amain_8c_html_a8618732cccb683f8e08ae65577d2c004"><div class="ttname"><a href="main_8c.html#a8618732cccb683f8e08ae65577d2c004">g_filaSolicitacoes</a></div><div class="ttdeci">Solicitacao_t g_filaSolicitacoes[MAX_SOLICITACOES]</div><div class="ttdef"><b>Definição</b> main.c:71</div></div>
+<div class="ttc" id="amain_8c_html_ae298c89e0d576dec84fef0f1502833f1"><div class="ttname"><a href="main_8c.html#ae298c89e0d576dec84fef0f1502833f1">g_contadorEsperaMs</a></div><div class="ttdeci">volatile uint16_t g_contadorEsperaMs</div><div class="ttdef"><b>Definição</b> main.c:74</div></div>
+<div class="ttc" id="amain_8c_html_ae7f3246c92945f2e366ef61813ea7ebf"><div class="ttname"><a href="main_8c.html#ae7f3246c92945f2e366ef61813ea7ebf">g_elevador</a></div><div class="ttdeci">volatile DadosElevador_t g_elevador</div><div class="ttdoc">Instância única da estrutura de estado global (blackboard) declarada como extern em projeto_config....</div><div class="ttdef"><b>Definição</b> main.c:59</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_a19d9347fa5137f2cf1c1f4de2f373daa"><div class="ttname"><a href="projeto__config_8h.html#a19d9347fa5137f2cf1c1f4de2f373daa">CONTROLE_Inicializar</a></div><div class="ttdeci">void CONTROLE_Inicializar(void)</div><div class="ttdoc">Inicializa a fila de solicitações, limpa indicadores e posiciona a máquina de estados em repouso.</div><div class="ttdef"><b>Definição</b> controle.c:445</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_a31638cce55ae9f482cb885775faa968f"><div class="ttname"><a href="projeto__config_8h.html#a31638cce55ae9f482cb885775faa968f">SERIAL_ProcessarRecepcao</a></div><div class="ttdeci">void SERIAL_ProcessarRecepcao(void)</div><div class="ttdoc">Consome os bytes drenados da EUSART pela ISR de 1 ms e interpreta comandos.</div><div class="ttdef"><b>Definição</b> comunicacao_interface.c:155</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_a31a55d08a7a761cebde7659c52ccbbb5"><div class="ttname"><a href="projeto__config_8h.html#a31a55d08a7a761cebde7659c52ccbbb5">CONTROLE_AtualizarMaquinaEstados</a></div><div class="ttdeci">void CONTROLE_AtualizarMaquinaEstados(void)</div><div class="ttdoc">Executa um passo não-bloqueante da máquina de estados e do algoritmo SCAN.</div><div class="ttdef"><b>Definição</b> controle.c:467</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_a59256c3eb504a3d669b9bc5546ad36d4"><div class="ttname"><a href="projeto__config_8h.html#a59256c3eb504a3d669b9bc5546ad36d4">HARDWARE_Inicializar</a></div><div class="ttdeci">void HARDWARE_Inicializar(void)</div><div class="ttdoc">Configura estado seguro inicial da ponte H (PWM = 0) e registra handlers das ISRs.</div><div class="ttdef"><b>Definição</b> movimentacao.c:375</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_a71af216b08554ae483a433e065157a32"><div class="ttname"><a href="projeto__config_8h.html#a71af216b08554ae483a433e065157a32">MATRIZ_AtualizarDisplay</a></div><div class="ttdeci">void MATRIZ_AtualizarDisplay(void)</div><div class="ttdoc">Atualiza o conteúdo visual da matriz de LEDs 8x8 (MAX7219).</div><div class="ttdef"><b>Definição</b> comunicacao_interface.c:282</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_a87946c9d6905bf86a955526b6d5298b2"><div class="ttname"><a href="projeto__config_8h.html#a87946c9d6905bf86a955526b6d5298b2">SENSORES_NotificarAndarISR</a></div><div class="ttdeci">void SENSORES_NotificarAndarISR(uint8_t andarDetectado)</div><div class="ttdoc">Tratamento unificado da ativação dos sensores Hall S1..S4 (0..3).</div><div class="ttdef"><b>Definição</b> movimentacao.c:321</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_a9edc113b29d99fddde641814fff1a040"><div class="ttname"><a href="projeto__config_8h.html#a9edc113b29d99fddde641814fff1a040">SENSORES_AtualizarPosicaoVelocidade</a></div><div class="ttdeci">void SENSORES_AtualizarPosicaoVelocidade(void)</div><div class="ttdoc">Rotina periódica não-bloqueante que sincroniza o encoder e atualiza odometria.</div><div class="ttdef"><b>Definição</b> movimentacao.c:404</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_ab17788f7fd7186ff60ba750c18ed9e69"><div class="ttname"><a href="projeto__config_8h.html#ab17788f7fd7186ff60ba750c18ed9e69">INTERFACE_Inicializar</a></div><div class="ttdeci">void INTERFACE_Inicializar(void)</div><div class="ttdoc">Inicializa o periférico SPI (MSSP1) e a interface com o controlador MAX7219.</div><div class="ttdef"><b>Definição</b> comunicacao_interface.c:115</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_ab34a27648d622b31084bca4161a56b22"><div class="ttname"><a href="projeto__config_8h.html#ab34a27648d622b31084bca4161a56b22">CONTROLE_AdicionarSolicitacao</a></div><div class="ttdeci">bool CONTROLE_AdicionarSolicitacao(uint8_t origem, uint8_t destino)</div><div class="ttdoc">Valida e insere uma nova chamada (&quot;$OD&quot;) na fila compactada de solicitações.</div><div class="ttdef"><b>Definição</b> controle.c:177</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_ab8fc57fc3c2de309281f6bb4ff636c68"><div class="ttname"><a href="projeto__config_8h.html#ab8fc57fc3c2de309281f6bb4ff636c68">MAX_SOLICITACOES</a></div><div class="ttdeci">#define MAX_SOLICITACOES</div><div class="ttdef"><b>Definição</b> projeto_config.h:34</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_ac0c94370a74f3edfa68258ebbc0d2076"><div class="ttname"><a href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076">EstadoMotorSerial_t</a></div><div class="ttdeci">EstadoMotorSerial_t</div><div class="ttdoc">Codificação do estado do motor transmitida no campo M da telemetria serial.</div><div class="ttdef"><b>Definição</b> projeto_config.h:72</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_ac0c94370a74f3edfa68258ebbc0d2076a0dc6de150d40040b99fe60c18af25cdc"><div class="ttname"><a href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076a0dc6de150d40040b99fe60c18af25cdc">MOTOR_SUBINDO</a></div><div class="ttdeci">@ MOTOR_SUBINDO</div><div class="ttdef"><b>Definição</b> projeto_config.h:75</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_ac0c94370a74f3edfa68258ebbc0d2076a2ac89e262574887d03cbb54044448461"><div class="ttname"><a href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076a2ac89e262574887d03cbb54044448461">MOTOR_DESCENDO</a></div><div class="ttdeci">@ MOTOR_DESCENDO</div><div class="ttdef"><b>Definição</b> projeto_config.h:74</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_ac0c94370a74f3edfa68258ebbc0d2076aaaf8a2628a672be55fc10bf3ea40f34b"><div class="ttname"><a href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076aaaf8a2628a672be55fc10bf3ea40f34b">MOTOR_PARADO</a></div><div class="ttdeci">@ MOTOR_PARADO</div><div class="ttdef"><b>Definição</b> projeto_config.h:73</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_ad380fcc7057720ea004c4c0242d923ca"><div class="ttname"><a href="projeto__config_8h.html#ad380fcc7057720ea004c4c0242d923ca">MOTOR_Parar</a></div><div class="ttdeci">void MOTOR_Parar(void)</div><div class="ttdoc">Corta imediatamente o PWM3 (duty = 0) parando o motor.</div><div class="ttdef"><b>Definição</b> movimentacao.c:395</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_aed1b60a5db9b2ebbbd88d98899462e8c"><div class="ttname"><a href="projeto__config_8h.html#aed1b60a5db9b2ebbbd88d98899462e8c">SERIAL_EnviarTelemetria</a></div><div class="ttdeci">void SERIAL_EnviarTelemetria(void)</div><div class="ttdoc">Captura fotografia atômica de g_elevador e transmite telemetria serial.</div><div class="ttdef"><b>Definição</b> comunicacao_interface.c:196</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_af3e9f0d2b8c8f2f571206cdc4857b8c4"><div class="ttname"><a href="projeto__config_8h.html#af3e9f0d2b8c8f2f571206cdc4857b8c4">SENSORES_AtualizarTemperatura</a></div><div class="ttdeci">void SENSORES_AtualizarTemperatura(void)</div><div class="ttdoc">Realiza leitura ADC (10 bits) do sensor LM35 em RA2/AN2 e atualiza a temperatura.</div><div class="ttdef"><b>Definição</b> comunicacao_interface.c:256</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_af6ed0d160533ada4760b04267d418e86"><div class="ttname"><a href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86">EstadoElevador_t</a></div><div class="ttdeci">EstadoElevador_t</div><div class="ttdoc">Estados da máquina de estados finitos (FSM) do módulo de controle.</div><div class="ttdef"><b>Definição</b> projeto_config.h:60</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_af6ed0d160533ada4760b04267d418e86a108fd91f7e7c58cf0b7f31b081917a62"><div class="ttname"><a href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86a108fd91f7e7c58cf0b7f31b081917a62">ESTADO_SUBINDO</a></div><div class="ttdeci">@ ESTADO_SUBINDO</div><div class="ttdef"><b>Definição</b> projeto_config.h:62</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_af6ed0d160533ada4760b04267d418e86a128565a77c30327a9e2b385fca1ad67f"><div class="ttname"><a href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86a128565a77c30327a9e2b385fca1ad67f">ESTADO_REVERSAO</a></div><div class="ttdeci">@ ESTADO_REVERSAO</div><div class="ttdef"><b>Definição</b> projeto_config.h:65</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_af6ed0d160533ada4760b04267d418e86a3b4420afef515c83b56ccef92c8bac7f"><div class="ttname"><a href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86a3b4420afef515c83b56ccef92c8bac7f">ESTADO_DESCENDO</a></div><div class="ttdeci">@ ESTADO_DESCENDO</div><div class="ttdef"><b>Definição</b> projeto_config.h:63</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_af6ed0d160533ada4760b04267d418e86acea7f5f8fe73675b6d7c32f2dfff559d"><div class="ttname"><a href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86acea7f5f8fe73675b6d7c32f2dfff559d">ESTADO_ESPERA_PORTA</a></div><div class="ttdeci">@ ESTADO_ESPERA_PORTA</div><div class="ttdef"><b>Definição</b> projeto_config.h:64</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_af6ed0d160533ada4760b04267d418e86ad085165c80754a828e055f4155fb604e"><div class="ttname"><a href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86ad085165c80754a828e055f4155fb604e">ESTADO_PARADO</a></div><div class="ttdeci">@ ESTADO_PARADO</div><div class="ttdef"><b>Definição</b> projeto_config.h:61</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_af9728533648e961c825210ad7e95de1d"><div class="ttname"><a href="projeto__config_8h.html#af9728533648e961c825210ad7e95de1d">MOTOR_Acionar</a></div><div class="ttdeci">void MOTOR_Acionar(bool subir, uint16_t duty10Bits)</div><div class="ttdoc">Energiza o motor no sentido desejado aplicando o ciclo útil de 10 bits informado.</div><div class="ttdef"><b>Definição</b> movimentacao.c:386</div></div>
+<div class="ttc" id="astructDadosElevador__t_html"><div class="ttname"><a href="structDadosElevador__t.html">DadosElevador_t</a></div><div class="ttdoc">Estrutura central de estado compartilhado (blackboard) do elevador.</div><div class="ttdef"><b>Definição</b> projeto_config.h:96</div></div>
+<div class="ttc" id="astructDadosElevador__t_html_a0424fdf1f68830378e824553e9b589d0"><div class="ttname"><a href="structDadosElevador__t.html#a0424fdf1f68830378e824553e9b589d0">DadosElevador_t::direcaoAtual</a></div><div class="ttdeci">uint8_t direcaoAtual</div><div class="ttdef"><b>Definição</b> projeto_config.h:98</div></div>
+<div class="ttc" id="astructDadosElevador__t_html_a2e1a47b2294d874dbe1f00916357b611"><div class="ttname"><a href="structDadosElevador__t.html#a2e1a47b2294d874dbe1f00916357b611">DadosElevador_t::andarDestinoAtual</a></div><div class="ttdeci">uint8_t andarDestinoAtual</div><div class="ttdef"><b>Definição</b> projeto_config.h:100</div></div>
+<div class="ttc" id="astructDadosElevador__t_html_a3e63d39d00f8dfff3ba97d5f2d8f6820"><div class="ttname"><a href="structDadosElevador__t.html#a3e63d39d00f8dfff3ba97d5f2d8f6820">DadosElevador_t::estadoAtual</a></div><div class="ttdeci">EstadoElevador_t estadoAtual</div><div class="ttdef"><b>Definição</b> projeto_config.h:97</div></div>
+<div class="ttc" id="astructDadosElevador__t_html_a52b74cb75e7c378afbe7ebc64872b516"><div class="ttname"><a href="structDadosElevador__t.html#a52b74cb75e7c378afbe7ebc64872b516">DadosElevador_t::temperaturaDeciC</a></div><div class="ttdeci">uint16_t temperaturaDeciC</div><div class="ttdef"><b>Definição</b> projeto_config.h:105</div></div>
+<div class="ttc" id="astructDadosElevador__t_html_a6c86f8fddb659672a7c86176cd62ccfd"><div class="ttname"><a href="structDadosElevador__t.html#a6c86f8fddb659672a7c86176cd62ccfd">DadosElevador_t::mascaraParadas</a></div><div class="ttdeci">uint8_t mascaraParadas</div><div class="ttdef"><b>Definição</b> projeto_config.h:101</div></div>
+<div class="ttc" id="astructDadosElevador__t_html_a8d38738c5ced58ca4b7ac0e96dd253a2"><div class="ttname"><a href="structDadosElevador__t.html#a8d38738c5ced58ca4b7ac0e96dd253a2">DadosElevador_t::posicaoMm</a></div><div class="ttdeci">uint8_t posicaoMm</div><div class="ttdef"><b>Definição</b> projeto_config.h:103</div></div>
+<div class="ttc" id="astructDadosElevador__t_html_ab5518605a7eb6d8bfd1a62a529266bbd"><div class="ttname"><a href="structDadosElevador__t.html#ab5518605a7eb6d8bfd1a62a529266bbd">DadosElevador_t::ultimoAndar</a></div><div class="ttdeci">uint8_t ultimoAndar</div><div class="ttdef"><b>Definição</b> projeto_config.h:99</div></div>
+<div class="ttc" id="astructDadosElevador__t_html_ac4f664b696d4e839de4056fa3386ded0"><div class="ttname"><a href="structDadosElevador__t.html#ac4f664b696d4e839de4056fa3386ded0">DadosElevador_t::velocidadeDeciMmS</a></div><div class="ttdeci">uint16_t velocidadeDeciMmS</div><div class="ttdef"><b>Definição</b> projeto_config.h:104</div></div>
+<div class="ttc" id="astructDadosElevador__t_html_ae1efa30d45d332f43ab6d04ebecac590"><div class="ttname"><a href="structDadosElevador__t.html#ae1efa30d45d332f43ab6d04ebecac590">DadosElevador_t::pulsosEncoder</a></div><div class="ttdeci">uint16_t pulsosEncoder</div><div class="ttdef"><b>Definição</b> projeto_config.h:102</div></div>
+<div class="ttc" id="astructSolicitacao__t_html"><div class="ttname"><a href="structSolicitacao__t.html">Solicitacao_t</a></div><div class="ttdoc">Representa uma solicitação de viagem (&quot;$OD&quot;) armazenada na fila do controle.</div><div class="ttdef"><b>Definição</b> projeto_config.h:83</div></div>
+<div class="ttc" id="astructSolicitacao__t_html_a0771b4669963f7cf902e650981c031be"><div class="ttname"><a href="structSolicitacao__t.html#a0771b4669963f7cf902e650981c031be">Solicitacao_t::origem</a></div><div class="ttdeci">uint8_t origem</div><div class="ttdef"><b>Definição</b> projeto_config.h:84</div></div>
+<div class="ttc" id="astructSolicitacao__t_html_a41787292f365fe97c1decbcc27d8d43d"><div class="ttname"><a href="structSolicitacao__t.html#a41787292f365fe97c1decbcc27d8d43d">Solicitacao_t::embarcado</a></div><div class="ttdeci">bool embarcado</div><div class="ttdef"><b>Definição</b> projeto_config.h:87</div></div>
+<div class="ttc" id="astructSolicitacao__t_html_a6207023b115f48b4da90253d08a873af"><div class="ttname"><a href="structSolicitacao__t.html#a6207023b115f48b4da90253d08a873af">Solicitacao_t::destino</a></div><div class="ttdeci">uint8_t destino</div><div class="ttdef"><b>Definição</b> projeto_config.h:85</div></div>
+<div class="ttc" id="astructSolicitacao__t_html_afa40fb26ed4827f757096d014c5736c0"><div class="ttname"><a href="structSolicitacao__t.html#afa40fb26ed4827f757096d014c5736c0">Solicitacao_t::ativa</a></div><div class="ttdeci">bool ativa</div><div class="ttdef"><b>Definição</b> projeto_config.h:86</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_6286491e856e3205d098fb0ccfb9532f.html">elevador_grupo1.X</a></li><li class="navelem"><a href="projeto__config_8h.html">projeto_config.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<map id="EUSART_is_rx_ready" name="EUSART_is_rx_ready">
+<area shape="rect" id="Node000001" title=" " alt="" coords="395,5,545,30"/>
+<area shape="rect" id="Node000002" href="$comunicacao__interface_8c.html#a2aa42cea2b16638a71fb365ed4a20f2d" title="Gancho de 1 ms chamado pela ISR do TMR1 para drenar o hardware da EUSART." alt="" coords="222,5,347,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="377,18,348,20,348,15,382,18"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#af20077ec7575198be5f974a6c0d9b0ec" title="Multiplexador da interrupção periódica de 1 ms do Timer 1 (TMR1)." alt="" coords="103,5,174,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="204,18,175,20,174,15,209,18"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,5,55,30"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="85,18,55,20,55,15,90,17"/>
+</map>

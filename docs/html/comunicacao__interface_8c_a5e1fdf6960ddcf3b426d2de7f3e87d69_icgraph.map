@@ -1,0 +1,12 @@
+<map id="SPI_TransferirByte" name="SPI_TransferirByte">
+<area shape="rect" id="Node000001" title="Transfere 1 byte full&#45;duplex pelo periférico MSSP1 (SPI Modo 0 a 1 MHz)." alt="" coords="505,31,636,55"/>
+<area shape="rect" id="Node000002" href="$comunicacao__interface_8c.html#aed5197e05ac80a3815c169113fe2953d" title="Envia um comando de 16 bits (endereço de registrador + dado) ao MAX7219." alt="" coords="321,31,457,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="487,43,458,46,458,40,493,43"/>
+<area shape="rect" id="Node000003" href="$comunicacao__interface_8c.html#ab17788f7fd7186ff60ba750c18ed9e69" title="Inicializa a interface SPI e configura os registradores do controlador MAX7219." alt="" coords="110,5,266,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="303,33,267,30,267,25,308,32"/>
+<area shape="rect" id="Node000005" href="$comunicacao__interface_8c.html#a71af216b08554ae483a433e065157a32" title="Atualiza o mapa de bits da matriz de LEDs 8x8 (MAX7219)." alt="" coords="103,55,273,79"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="308,53,274,59,273,54,303,53"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,31,55,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="93,34,56,42,54,37,97,31"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="85,53,55,49,55,44,90,50"/>
+</map>

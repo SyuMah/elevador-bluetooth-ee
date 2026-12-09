@@ -1,0 +1,5 @@
+<map id="SERIAL_EscreverNumero" name="SERIAL_EscreverNumero">
+<area shape="rect" id="Node000001" title="Converte um inteiro sem sinal em caracteres ASCII com zeros à esquerda e transmite pela EUSART." alt="" coords="5,5,178,30"/>
+<area shape="rect" id="Node000002" href="$eusart_8c.html#a69df9acb664d598e88c04f43b6fe01d2" title=" " alt="" coords="226,5,337,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,15,213,18,207,18,178,20"/>
+</map>

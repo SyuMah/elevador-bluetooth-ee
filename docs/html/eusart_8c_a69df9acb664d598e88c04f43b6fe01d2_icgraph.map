@@ -1,0 +1,10 @@
+<map id="EUSART_Write" name="EUSART_Write">
+<area shape="rect" id="Node000001" title=" " alt="" coords="543,5,655,30"/>
+<area shape="rect" id="Node000002" href="$comunicacao__interface_8c.html#aed1b60a5db9b2ebbbd88d98899462e8c" title="Transmite o quadro periódico de telemetria &quot;$A,D,M,HHH,VV.V,TTT.T\r&quot; a cada 300 ms." alt="" coords="103,5,275,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="525,19,275,20,275,15,530,16"/>
+<area shape="rect" id="Node000004" href="$comunicacao__interface_8c.html#ace42e3aafc99e72655f9dc296d82e1ca" title="Converte um inteiro sem sinal em caracteres ASCII com zeros à esquerda e transmite pela EUSART." alt="" coords="323,29,495,54"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="531,26,496,33,496,28,525,27"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,5,55,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,19,55,20,55,15,89,16"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="305,31,275,30,275,24,310,31"/>
+</map>

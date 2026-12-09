@@ -1,0 +1,7 @@
+<map id="MAX7219_Escrever" name="MAX7219_Escrever">
+<area shape="rect" id="Node000001" title="Envia um comando de 16 bits (endereço de registrador + dado) ao MAX7219." alt="" coords="5,5,142,30"/>
+<area shape="rect" id="Node000002" href="$comunicacao__interface_8c.html#a5e1fdf6960ddcf3b426d2de7f3e87d69" title="Transfere 1 byte full&#45;duplex pelo periférico MSSP1 (SPI Modo 0 a 1 MHz)." alt="" coords="190,5,320,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,15,177,18,171,18,142,20"/>
+<area shape="rect" id="Node000003" href="$spi1_8c.html#ae07af4d41776972ec7a7691cec4ca0c4" title=" " alt="" coords="368,5,508,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="320,15,355,18,350,18,320,20"/>
+</map>

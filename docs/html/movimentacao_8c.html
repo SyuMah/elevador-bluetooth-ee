@@ -1,0 +1,2021 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elevador Bluetooth - Grupo 1: Referência do Arquivo elevador_grupo1.X/movimentacao.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Elevador Bluetooth - Grupo 1
+   </div>
+   <div id="projectbrief">Firmware de controle do elevador (MPLAB X / MCC)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('movimentacao_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo movimentacao.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementação do controle da ponte H (TB6612FNG), leitura dos sensores Hall (A3144), contagem do encoder óptico (TMR0) e cálculo de posição e velocidade.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="movimentacao_8h_source.html">movimentacao.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="mcc_8h_source.html">mcc_generated_files/mcc.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para movimentacao.c:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c__incl.svg" width="1752" height="268"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:a67e9b2bd54a9ed8f8daa8879e4cdf65c" id="r_a67e9b2bd54a9ed8f8daa8879e4cdf65c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a67e9b2bd54a9ed8f8daa8879e4cdf65c">MOV_VEL_PULSOS_BLOCO</a>&#160;&#160;&#160;4U</td></tr>
+<tr class="memitem:abe4733af83bfdcf5b214e429ddcedc66" id="r_abe4733af83bfdcf5b214e429ddcedc66"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abe4733af83bfdcf5b214e429ddcedc66">MOV_VEL_N_MAX</a>&#160;&#160;&#160;7U</td></tr>
+<tr class="memitem:ae78563f1cdebadbb4d85f9a566139e5f" id="r_ae78563f1cdebadbb4d85f9a566139e5f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae78563f1cdebadbb4d85f9a566139e5f">MOV_VEL_K</a>&#160;&#160;&#160;((uint16_t)((<a class="el" href="projeto__config_8h.html#a7cef963253500fe68371734cbebfa882">PERCURSO_TOTAL_MM</a> * 10000UL) / <a class="el" href="projeto__config_8h.html#aef12551c76f76d75a98ca2745f538aab">PULSOS_PERCURSO_TOTAL</a>))</td></tr>
+<tr class="memitem:aa91569300cdc5c401786285aa5c3755b" id="r_aa91569300cdc5c401786285aa5c3755b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa91569300cdc5c401786285aa5c3755b">MOV_TIMEOUT_VEL_MS</a>&#160;&#160;&#160;400U</td></tr>
+<tr class="memitem:ae658bd58db0cb49155074b8769005e6b" id="r_ae658bd58db0cb49155074b8769005e6b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae658bd58db0cb49155074b8769005e6b">MOV_JANELA_INERCIA_MS</a>&#160;&#160;&#160;50U</td></tr>
+<tr class="memitem:a15ef32b0453ba1cba4bf99976d97638a" id="r_a15ef32b0453ba1cba4bf99976d97638a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a15ef32b0453ba1cba4bf99976d97638a">MOV_FVR_ESTABILIZACAO_US</a>&#160;&#160;&#160;100U</td></tr>
+<tr class="memitem:a6ac32fd1b01463483836f10bac992019" id="r_a6ac32fd1b01463483836f10bac992019"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6ac32fd1b01463483836f10bac992019">DIR_SUBIR</a>()</td></tr>
+<tr class="memitem:a6baaacb28511104f8cf4dc8d0a04c36b" id="r_a6baaacb28511104f8cf4dc8d0a04c36b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6baaacb28511104f8cf4dc8d0a04c36b">DIR_DESCER</a>()</td></tr>
+<tr class="memitem:a352eb52d28f62989c61d12c104d65f60" id="r_a352eb52d28f62989c61d12c104d65f60"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a352eb52d28f62989c61d12c104d65f60">S1_ATIVO</a>()</td></tr>
+<tr class="memitem:adc0c0b3ec73081cef1741cdfb0e7de14" id="r_adc0c0b3ec73081cef1741cdfb0e7de14"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#adc0c0b3ec73081cef1741cdfb0e7de14">S2_ATIVO</a>()</td></tr>
+<tr class="memitem:a7abd78232f6563d7e069610615c5fbc0" id="r_a7abd78232f6563d7e069610615c5fbc0"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7abd78232f6563d7e069610615c5fbc0">S3_ATIVO</a>()</td></tr>
+<tr class="memitem:a6a37f4864eef3c22f95b47da502fc661" id="r_a6a37f4864eef3c22f95b47da502fc661"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6a37f4864eef3c22f95b47da502fc661">S4_ATIVO</a>()</td></tr>
+<tr class="memitem:a5550f1a18eb47883902bd3502755ef4b" id="r_a5550f1a18eb47883902bd3502755ef4b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5550f1a18eb47883902bd3502755ef4b">MOV_ENTRAR_CRITICA</a>(v)</td></tr>
+<tr class="memitem:a5de11ed9fba85d4f3d6264ee4ed33664" id="r_a5de11ed9fba85d4f3d6264ee4ed33664"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5de11ed9fba85d4f3d6264ee4ed33664">MOV_SAIR_CRITICA</a>(v)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a9cf2880de68c577fff79e1c4cf914a27" id="r_a9cf2880de68c577fff79e1c4cf914a27"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a9cf2880de68c577fff79e1c4cf914a27">Mov_SincronizarEncoder</a> (void)</td></tr>
+<tr class="memdesc:a9cf2880de68c577fff79e1c4cf914a27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Incorpora ao contador <code>s_pulsos</code> os pulsos acumulados no TMR0 desde a última leitura.  <br /></td></tr>
+<tr class="memitem:a3bf1dee4d790fa11123c4905b4059bb3" id="r_a3bf1dee4d790fa11123c4905b4059bb3"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a3bf1dee4d790fa11123c4905b4059bb3">Mov_ReiniciarMedicaoVelocidade</a> (void)</td></tr>
+<tr class="memdesc:a3bf1dee4d790fa11123c4905b4059bb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zera os acumuladores do bloco de velocidade na partida ou parada do motor.  <br /></td></tr>
+<tr class="memitem:ae386c2c42a230543a1c13f91594f55c8" id="r_ae386c2c42a230543a1c13f91594f55c8"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ae386c2c42a230543a1c13f91594f55c8">Mov_CortarPWM</a> (void)</td></tr>
+<tr class="memdesc:ae386c2c42a230543a1c13f91594f55c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zera o ciclo útil do PWM3 e coloca o motor em estado parado.  <br /></td></tr>
+<tr class="memitem:a33e104ecfe5054ab48e137dd258dd264" id="r_a33e104ecfe5054ab48e137dd258dd264"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a33e104ecfe5054ab48e137dd258dd264">Mov_Acionar</a> (bool subir, uint16_t duty)</td></tr>
+<tr class="memdesc:a33e104ecfe5054ab48e137dd258dd264"><td class="mdescLeft">&#160;</td><td class="mdescRight">Núcleo comum de acionamento do motor com intertravamentos de segurança.  <br /></td></tr>
+<tr class="memitem:a9174f3a795b2d318442d7bddaf765a4d" id="r_a9174f3a795b2d318442d7bddaf765a4d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a9174f3a795b2d318442d7bddaf765a4d">Mov_ISR_S1</a> (void)</td></tr>
+<tr class="memdesc:a9174f3a795b2d318442d7bddaf765a4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback da interrupção IOCBF0 (sensor Hall S1 / térreo em RB0).  <br /></td></tr>
+<tr class="memitem:a6293bdaf54fe845bbb707b566b1c5cc3" id="r_a6293bdaf54fe845bbb707b566b1c5cc3"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a6293bdaf54fe845bbb707b566b1c5cc3">Mov_ISR_S2</a> (void)</td></tr>
+<tr class="memdesc:a6293bdaf54fe845bbb707b566b1c5cc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback da interrupção IOCBF3 (sensor Hall S2 / andar 1 em RB3).  <br /></td></tr>
+<tr class="memitem:a5ac840e3e5b7c8795b5a903fc8cfc534" id="r_a5ac840e3e5b7c8795b5a903fc8cfc534"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a5ac840e3e5b7c8795b5a903fc8cfc534">Mov_ISR_S3</a> (void)</td></tr>
+<tr class="memdesc:a5ac840e3e5b7c8795b5a903fc8cfc534"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback da interrupção do comparador CMP1 (sensor Hall S3 / andar 2 em RA0).  <br /></td></tr>
+<tr class="memitem:a8e32f87e231ddbb6a960db04bfbffd5b" id="r_a8e32f87e231ddbb6a960db04bfbffd5b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8e32f87e231ddbb6a960db04bfbffd5b">Mov_ISR_S4</a> (void)</td></tr>
+<tr class="memdesc:a8e32f87e231ddbb6a960db04bfbffd5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback da interrupção do comparador CMP2 (sensor Hall S4 / topo em RA1).  <br /></td></tr>
+<tr class="memitem:a87946c9d6905bf86a955526b6d5298b2" id="r_a87946c9d6905bf86a955526b6d5298b2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a87946c9d6905bf86a955526b6d5298b2">SENSORES_NotificarAndarISR</a> (uint8_t andarDetectado)</td></tr>
+<tr class="memdesc:a87946c9d6905bf86a955526b6d5298b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotina central de atendimento à detecção de andar.  <br /></td></tr>
+<tr class="memitem:a59256c3eb504a3d669b9bc5546ad36d4" id="r_a59256c3eb504a3d669b9bc5546ad36d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a59256c3eb504a3d669b9bc5546ad36d4">HARDWARE_Inicializar</a> (void)</td></tr>
+<tr class="memdesc:a59256c3eb504a3d669b9bc5546ad36d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapper do contrato global para inicialização do hardware de movimentação.  <br /></td></tr>
+<tr class="memitem:af9728533648e961c825210ad7e95de1d" id="r_af9728533648e961c825210ad7e95de1d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af9728533648e961c825210ad7e95de1d">MOTOR_Acionar</a> (bool subir, uint16_t duty10Bits)</td></tr>
+<tr class="memdesc:af9728533648e961c825210ad7e95de1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapper do contrato global para acionamento do motor.  <br /></td></tr>
+<tr class="memitem:ad380fcc7057720ea004c4c0242d923ca" id="r_ad380fcc7057720ea004c4c0242d923ca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad380fcc7057720ea004c4c0242d923ca">MOTOR_Parar</a> (void)</td></tr>
+<tr class="memdesc:ad380fcc7057720ea004c4c0242d923ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapper do contrato global para parada imediata do motor.  <br /></td></tr>
+<tr class="memitem:a9edc113b29d99fddde641814fff1a040" id="r_a9edc113b29d99fddde641814fff1a040"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9edc113b29d99fddde641814fff1a040">SENSORES_AtualizarPosicaoVelocidade</a> (void)</td></tr>
+<tr class="memdesc:a9edc113b29d99fddde641814fff1a040"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapper do contrato global para atualização periódica de posição e velocidade.  <br /></td></tr>
+<tr class="memitem:a1038b58603a1c2c40529a97b716b6e9b" id="r_a1038b58603a1c2c40529a97b716b6e9b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1038b58603a1c2c40529a97b716b6e9b">Movimentacao_Init</a> (void)</td></tr>
+<tr class="memdesc:a1038b58603a1c2c40529a97b716b6e9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa o módulo de movimentação após <a class="el" href="mcc_8c.html#a5e8391114a0cf91ac20002be25e3d352">SYSTEM_Initialize()</a>.  <br /></td></tr>
+<tr class="memitem:a2cb313beeec77fd99742a42642c038ca" id="r_a2cb313beeec77fd99742a42642c038ca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2cb313beeec77fd99742a42642c038ca">Movimentacao_Tick1ms</a> (void)</td></tr>
+<tr class="memdesc:a2cb313beeec77fd99742a42642c038ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gancho de 1 ms executado na ISR do TMR4.  <br /></td></tr>
+<tr class="memitem:a60df6939603bf3526239c858ba90385b" id="r_a60df6939603bf3526239c858ba90385b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a60df6939603bf3526239c858ba90385b">Movimentacao_Atualizar</a> (void)</td></tr>
+<tr class="memdesc:a60df6939603bf3526239c858ba90385b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tarefa periódica não-bloqueante do loop principal.  <br /></td></tr>
+<tr class="memitem:a5a9da4c602007ffe41fcb97cb771aa90" id="r_a5a9da4c602007ffe41fcb97cb771aa90"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5a9da4c602007ffe41fcb97cb771aa90">Movimentacao_Mover</a> (bool subir)</td></tr>
+<tr class="memdesc:a5a9da4c602007ffe41fcb97cb771aa90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aciona o motor no sentido pedido com o ciclo útil padrão (<code>PWM_DUTY_PADRAO</code>).  <br /></td></tr>
+<tr class="memitem:a50a1f2ac603a966ba6b493aefce7a219" id="r_a50a1f2ac603a966ba6b493aefce7a219"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a50a1f2ac603a966ba6b493aefce7a219">Movimentacao_Parar</a> (void)</td></tr>
+<tr class="memdesc:a50a1f2ac603a966ba6b493aefce7a219"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interrompe o movimento aplicando freio curto (duty = 0).  <br /></td></tr>
+<tr class="memitem:aa0243fe738c91fa65c471565d3fb3b37" id="r_aa0243fe738c91fa65c471565d3fb3b37"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa0243fe738c91fa65c471565d3fb3b37">Movimentacao_DefinirAndarAlvo</a> (uint8_t andar)</td></tr>
+<tr class="memdesc:aa0243fe738c91fa65c471565d3fb3b37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Programa o andar-alvo para parada automática via interrupção do sensor Hall.  <br /></td></tr>
+<tr class="memitem:a3699642aea2668e04a047dc4816501ba" id="r_a3699642aea2668e04a047dc4816501ba"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3699642aea2668e04a047dc4816501ba">Movimentacao_LimparAndarAlvo</a> (void)</td></tr>
+<tr class="memdesc:a3699642aea2668e04a047dc4816501ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove qualquer alvo pendente; o motor só para nos fins de curso ou por comando.  <br /></td></tr>
+<tr class="memitem:a215922c5e0c06f41d7067b1ab6bfdd08" id="r_a215922c5e0c06f41d7067b1ab6bfdd08"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a215922c5e0c06f41d7067b1ab6bfdd08">Movimentacao_GetAndarAlvo</a> (void)</td></tr>
+<tr class="memdesc:a215922c5e0c06f41d7067b1ab6bfdd08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o andar-alvo ativo ou <code>ANDAR_INVALIDO</code> caso nenhum esteja configurado.  <br /></td></tr>
+<tr class="memitem:ab104b96914fc4de6cd0920042d77ccab" id="r_ab104b96914fc4de6cd0920042d77ccab"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab104b96914fc4de6cd0920042d77ccab">Movimentacao_ConsumirChegada</a> (void)</td></tr>
+<tr class="memdesc:ab104b96914fc4de6cd0920042d77ccab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê e limpa atomicamente a flag de chegada ao destino (consumo único).  <br /></td></tr>
+<tr class="memitem:aad1530a294099209e96e729127ba0e1a" id="r_aad1530a294099209e96e729127ba0e1a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aad1530a294099209e96e729127ba0e1a">Movimentacao_ConsumirParadaProtecao</a> (void)</td></tr>
+<tr class="memdesc:aad1530a294099209e96e729127ba0e1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê e limpa atomicamente a flag de parada por proteção de fim de curso.  <br /></td></tr>
+<tr class="memitem:a65fac961c8e477df27b8eebd1cc7687b" id="r_a65fac961c8e477df27b8eebd1cc7687b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a65fac961c8e477df27b8eebd1cc7687b">Movimentacao_SensorAtivo</a> (uint8_t andar)</td></tr>
+<tr class="memdesc:a65fac961c8e477df27b8eebd1cc7687b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta o estado instantâneo do sensor Hall correspondente ao índice (0..3).  <br /></td></tr>
+<tr class="memitem:a18187854333c9525c1456abf2da937e2" id="r_a18187854333c9525c1456abf2da937e2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a18187854333c9525c1456abf2da937e2">Movimentacao_S1Ativo</a> (void)</td></tr>
+<tr class="memdesc:a18187854333c9525c1456abf2da937e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica diretamente se o sensor do térreo (S1) está ativo.  <br /></td></tr>
+<tr class="memitem:ae3f59795e24383dfaaed9078b3d49a58" id="r_ae3f59795e24383dfaaed9078b3d49a58"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ae3f59795e24383dfaaed9078b3d49a58">Movimentacao_AndarPeloSensor</a> (void)</td></tr>
+<tr class="memdesc:ae3f59795e24383dfaaed9078b3d49a58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Varre os quatro sensores e retorna o andar ativo ou <code>ANDAR_INVALIDO</code> se entre andares.  <br /></td></tr>
+<tr class="memitem:ae2135f289f2665291326c831a9c21a00" id="r_ae2135f289f2665291326c831a9c21a00"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae2135f289f2665291326c831a9c21a00">Movimentacao_EmMovimento</a> (void)</td></tr>
+<tr class="memdesc:ae2135f289f2665291326c831a9c21a00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se o motor está energizado (subindo ou descendo).  <br /></td></tr>
+<tr class="memitem:aa38cfa3b817eb2d08e0dc916c3441893" id="r_aa38cfa3b817eb2d08e0dc916c3441893"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa38cfa3b817eb2d08e0dc916c3441893">Movimentacao_Referenciado</a> (void)</td></tr>
+<tr class="memdesc:aa38cfa3b817eb2d08e0dc916c3441893"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se o zero físico de posição já foi calibrado por S1.  <br /></td></tr>
+<tr class="memitem:adf885d50ccca8e12fb57a901b2899ea5" id="r_adf885d50ccca8e12fb57a901b2899ea5"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#adf885d50ccca8e12fb57a901b2899ea5">Movimentacao_GetUltimoAndar</a> (void)</td></tr>
+<tr class="memdesc:adf885d50ccca8e12fb57a901b2899ea5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o último andar detectado pelos sensores Hall (0..3).  <br /></td></tr>
+<tr class="memitem:a1d4d2e8a0d17ce62b48b5d04229a12b1" id="r_a1d4d2e8a0d17ce62b48b5d04229a12b1"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a1d4d2e8a0d17ce62b48b5d04229a12b1">Movimentacao_GetPosicaoMm</a> (void)</td></tr>
+<tr class="memdesc:a1d4d2e8a0d17ce62b48b5d04229a12b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a altura calculada da cabine em milímetros (0..180).  <br /></td></tr>
+<tr class="memitem:abfd68bad41ee77217f3d2e9d9a158bf8" id="r_abfd68bad41ee77217f3d2e9d9a158bf8"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#abfd68bad41ee77217f3d2e9d9a158bf8">Movimentacao_GetVelocidadeDeciMmS</a> (void)</td></tr>
+<tr class="memdesc:abfd68bad41ee77217f3d2e9d9a158bf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna de forma atômica (16 bits) a velocidade atual em décimos de mm/s.  <br /></td></tr>
+<tr class="memitem:a06067e724a80c3e3486fa0456a40086f" id="r_a06067e724a80c3e3486fa0456a40086f"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a06067e724a80c3e3486fa0456a40086f">Movimentacao_GetPulsos</a> (void)</td></tr>
+<tr class="memdesc:a06067e724a80c3e3486fa0456a40086f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna de forma atômica (16 bits) a contagem de bordas do encoder (0..215).  <br /></td></tr>
+<tr class="memitem:adedad570b7aa61cfe7cd9d37bd12674e" id="r_adedad570b7aa61cfe7cd9d37bd12674e"><td class="memItemLeft"><a class="el" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076">EstadoMotorSerial_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#adedad570b7aa61cfe7cd9d37bd12674e">Movimentacao_GetEstadoMotorSerial</a> (void)</td></tr>
+<tr class="memdesc:adedad570b7aa61cfe7cd9d37bd12674e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o estado atual do motor codificado para telemetria (0, 2 ou 3).  <br /></td></tr>
+<tr class="memitem:a6dd979b003363febb49eea6e6ce951e3" id="r_a6dd979b003363febb49eea6e6ce951e3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6dd979b003363febb49eea6e6ce951e3">Movimentacao_GetDirecaoSubindo</a> (void)</td></tr>
+<tr class="memdesc:a6dd979b003363febb49eea6e6ce951e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o sentido do último comando de movimento.  <br /></td></tr>
+<tr class="memitem:a3a8e04c513dc222d8b30dd4356530f5f" id="r_a3a8e04c513dc222d8b30dd4356530f5f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3a8e04c513dc222d8b30dd4356530f5f">Movimentacao_GetSnapshot</a> (<a class="el" href="structMovimentacaoSnapshot__t.html">MovimentacaoSnapshot_t</a> *destino)</td></tr>
+<tr class="memdesc:a3a8e04c513dc222d8b30dd4356530f5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche uma estrutura <a class="el" href="structMovimentacaoSnapshot__t.html" title="MovimentacaoSnapshot_t">MovimentacaoSnapshot_t</a> com todos os dados de odometria e estado.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variáveis</h2></td></tr>
+<tr class="memitem:ac93153ef5125312279ba826e08ee7215" id="r_ac93153ef5125312279ba826e08ee7215"><td class="memItemLeft">static volatile uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ac93153ef5125312279ba826e08ee7215">s_tmr0Ant</a></td></tr>
+<tr class="memitem:acd3bd09de508b1db4131e46c4b352154" id="r_acd3bd09de508b1db4131e46c4b352154"><td class="memItemLeft">static volatile uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#acd3bd09de508b1db4131e46c4b352154">s_pulsos</a></td></tr>
+<tr class="memitem:a21dda8b57abbc09d56dfc0341f2e7d25" id="r_a21dda8b57abbc09d56dfc0341f2e7d25"><td class="memItemLeft">static volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#a21dda8b57abbc09d56dfc0341f2e7d25">s_subindo</a></td></tr>
+<tr class="memitem:a4ffb4fa2d312c6e3f3abafcf76774200" id="r_a4ffb4fa2d312c6e3f3abafcf76774200"><td class="memItemLeft">static volatile uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a4ffb4fa2d312c6e3f3abafcf76774200">s_estadoMotor</a></td></tr>
+<tr class="memitem:a37587d0544be04d7c9f85f7ce0fecaca" id="r_a37587d0544be04d7c9f85f7ce0fecaca"><td class="memItemLeft">static volatile uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a37587d0544be04d7c9f85f7ce0fecaca">s_ultimoAndar</a></td></tr>
+<tr class="memitem:a08c6fa3e3ff95f0532fc6eb1dc9428ba" id="r_a08c6fa3e3ff95f0532fc6eb1dc9428ba"><td class="memItemLeft">static volatile uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a08c6fa3e3ff95f0532fc6eb1dc9428ba">s_andarAlvo</a></td></tr>
+<tr class="memitem:acd26eb30bdc3ea6a974323eab387c52d" id="r_acd26eb30bdc3ea6a974323eab387c52d"><td class="memItemLeft">static volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#acd26eb30bdc3ea6a974323eab387c52d">s_chegouDestino</a></td></tr>
+<tr class="memitem:a6b89ccdc25bd93051d3c26642bf762ab" id="r_a6b89ccdc25bd93051d3c26642bf762ab"><td class="memItemLeft">static volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#a6b89ccdc25bd93051d3c26642bf762ab">s_paradaProtecao</a></td></tr>
+<tr class="memitem:acced9b5a5280a56e4caed1c5353389d1" id="r_acced9b5a5280a56e4caed1c5353389d1"><td class="memItemLeft">static volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#acced9b5a5280a56e4caed1c5353389d1">s_referenciado</a></td></tr>
+<tr class="memitem:adb5f3c20dd4b80b76721cd9359d87fa6" id="r_adb5f3c20dd4b80b76721cd9359d87fa6"><td class="memItemLeft">static volatile uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#adb5f3c20dd4b80b76721cd9359d87fa6">s_ms</a></td></tr>
+<tr class="memitem:a3c03a0e6ec0ee9b372f82c8e3de2a85d" id="r_a3c03a0e6ec0ee9b372f82c8e3de2a85d"><td class="memItemLeft">static volatile uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a3c03a0e6ec0ee9b372f82c8e3de2a85d">s_msParada</a></td></tr>
+<tr class="memitem:aebf28e5c3b0cad46b62279110d5d738c" id="r_aebf28e5c3b0cad46b62279110d5d738c"><td class="memItemLeft">static volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#aebf28e5c3b0cad46b62279110d5d738c">s_janelaInercia</a></td></tr>
+<tr class="memitem:a8b1bc3b85dadb87832dfaa9c88427b86" id="r_a8b1bc3b85dadb87832dfaa9c88427b86"><td class="memItemLeft">static volatile uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a8b1bc3b85dadb87832dfaa9c88427b86">s_msUltPulso</a></td></tr>
+<tr class="memitem:a0f1fa0ccc82adbaa106bab7285295236" id="r_a0f1fa0ccc82adbaa106bab7285295236"><td class="memItemLeft">static volatile uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a0f1fa0ccc82adbaa106bab7285295236">s_acumDtMs</a></td></tr>
+<tr class="memitem:ab82c2ab88fad7e02b8f9e54abc964fd7" id="r_ab82c2ab88fad7e02b8f9e54abc964fd7"><td class="memItemLeft">static volatile uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ab82c2ab88fad7e02b8f9e54abc964fd7">s_acumN</a></td></tr>
+<tr class="memitem:acb10dd0f4b3d8df65a2036fc87397c9f" id="r_acb10dd0f4b3d8df65a2036fc87397c9f"><td class="memItemLeft">static volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#acb10dd0f4b3d8df65a2036fc87397c9f">s_aguardaPrimeiroPulso</a></td></tr>
+<tr class="memitem:a609d65b835bdef173100919032a4e0c7" id="r_a609d65b835bdef173100919032a4e0c7"><td class="memItemLeft">static volatile uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a609d65b835bdef173100919032a4e0c7">s_blocoN</a></td></tr>
+<tr class="memitem:ad19bdda131e982f1c7bca09d86748c78" id="r_ad19bdda131e982f1c7bca09d86748c78"><td class="memItemLeft">static volatile uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ad19bdda131e982f1c7bca09d86748c78">s_blocoDtMs</a></td></tr>
+<tr class="memitem:a656b52c7981ad52150860c8ebe3b83e5" id="r_a656b52c7981ad52150860c8ebe3b83e5"><td class="memItemLeft">static volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#a656b52c7981ad52150860c8ebe3b83e5">s_blocoNovo</a></td></tr>
+<tr class="memitem:a40c26f08adb6884086aedb91d224d4d1" id="r_a40c26f08adb6884086aedb91d224d4d1"><td class="memItemLeft">static volatile uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a40c26f08adb6884086aedb91d224d4d1">s_posicaoMm</a></td></tr>
+<tr class="memitem:a7de78e4b89abe3b9187f0a365eaa79c2" id="r_a7de78e4b89abe3b9187f0a365eaa79c2"><td class="memItemLeft">static volatile uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a7de78e4b89abe3b9187f0a365eaa79c2">s_velocidadeDeciMmS</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Implementação do controle da ponte H (TB6612FNG), leitura dos sensores Hall (A3144), contagem do encoder óptico (TMR0) e cálculo de posição e velocidade. </p>
+<p>Decisões de arquitetura e implementação:</p><ul>
+<li><b>Encoder em hardware:</b> o TMR0 conta bordas de descida em RA4 (T0CKI). O módulo acumula a diferença módulo 256 em <code>s_pulsos</code> conforme o sentido atual (Dir), sincronizando antes de qualquer mudança de direção ou leitura de odometria;</li>
+<li><b>ISRs enxutas:</b> interrupções executam apenas comparações, somas de 8/16 bits e escrita em registradores. Divisões de 16 bits para posição (mm) e velocidade (0,1 mm/s) ficam isoladas no loop principal em <a class="el" href="#a60df6939603bf3526239c858ba90385b" title="Tarefa periódica não-bloqueante do loop principal.">Movimentacao_Atualizar()</a>;</li>
+<li><b>Aritmética inteira:</b> dispensa ponto flutuante (<code>float</code> / <code>double</code>), economizando Flash, RAM e ciclos de CPU no PIC16F1827;</li>
+<li><b>Concorrência segura:</b> estados compartilhados com ISRs usam <code>volatile</code> e blocos multi-byte no loop principal são protegidos salvando e restaurando <code>GIE</code>;</li>
+<li><b>Frenagem e proteção:</b> PWM = 0 com Dir inalterado (IN1 != IN2) aplica freio curto (<em>short brake</em>) no TB6612FNG. Uma janela de inércia de 50 ms contabiliza o deslizamento após o corte e descarta vibrações posteriores;</li>
+<li><b>Referência dos comparadores:</b> FVR configurado em 2x (2,048 V) alimenta a entrada não-inversora de CMP1 (S3) e CMP2 (S4). Como o A3144 conduz abaixo de 0,4 V e sobe a ~5 V em repouso, pino &lt; 2,048 V leva CxOUT = 1 (ativo).</li>
+</ul>
+<dl class="section note"><dt>Observação</dt><dd><b>Manutenção (MCC):</b> Os drivers CMP1 e CMP2 gerados pelo MCC não possuem hook nativo de callback. Este módulo utiliza <code><a class="el" href="cmp1_8c.html#af4b0f09791b4f9b46744b1ccec451d8c">CMP1_SetInterruptHandler()</a></code> e <code><a class="el" href="cmp2_8c.html#ac4787f7a18d29277fcb006b0f9c8f568">CMP2_SetInterruptHandler()</a></code>, adicionados via patch manual (<span class="tt">[PATCH-MOVIMENTACAO]</span>) em <code><a class="el" href="cmp1_8c.html">cmp1.c</a>/h</code> e <code><a class="el" href="cmp2_8c.html">cmp2.c</a>/h</code>. </dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Definições e macros</h2>
+<a id="a6baaacb28511104f8cf4dc8d0a04c36b" name="a6baaacb28511104f8cf4dc8d0a04c36b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6baaacb28511104f8cf4dc8d0a04c36b">&#9670;&#160;</a></span>DIR_DESCER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DIR_DESCER</td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line"><a class="code hl_define" href="pin__manager_8h.html#a2325d6499056be21c46fb8e6678ac48c">IO_RA7_SetLow</a>()</div>
+<div class="ttc" id="apin__manager_8h_html_a2325d6499056be21c46fb8e6678ac48c"><div class="ttname"><a href="pin__manager_8h.html#a2325d6499056be21c46fb8e6678ac48c">IO_RA7_SetLow</a></div><div class="ttdeci">#define IO_RA7_SetLow()</div><div class="ttdef"><b>Definição</b> pin_manager.h:135</div></div>
+</div><!-- fragment --><p>Configura o pino Dir (RA7 = 0) da ponte H para o sentido descendente. </p>
+
+</div>
+</div>
+<a id="a6ac32fd1b01463483836f10bac992019" name="a6ac32fd1b01463483836f10bac992019"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ac32fd1b01463483836f10bac992019">&#9670;&#160;</a></span>DIR_SUBIR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DIR_SUBIR</td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line"><a class="code hl_define" href="pin__manager_8h.html#a37ca9c1bbc063db79da1c53070e79272">IO_RA7_SetHigh</a>()</div>
+<div class="ttc" id="apin__manager_8h_html_a37ca9c1bbc063db79da1c53070e79272"><div class="ttname"><a href="pin__manager_8h.html#a37ca9c1bbc063db79da1c53070e79272">IO_RA7_SetHigh</a></div><div class="ttdeci">#define IO_RA7_SetHigh()</div><div class="ttdef"><b>Definição</b> pin_manager.h:134</div></div>
+</div><!-- fragment --><p>Configura o pino Dir (RA7 = 1) da ponte H para o sentido ascendente. </p>
+
+</div>
+</div>
+<a id="a5550f1a18eb47883902bd3502755ef4b" name="a5550f1a18eb47883902bd3502755ef4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5550f1a18eb47883902bd3502755ef4b">&#9670;&#160;</a></span>MOV_ENTRAR_CRITICA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOV_ENTRAR_CRITICA</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> { (v) = (uint8_t)INTCONbits.GIE; INTCONbits.GIE = 0; } <span class="keywordflow">while</span> (0)</div>
+</div><!-- fragment --><p>Salva o estado atual de GIE em <code class="param">v</code> e desabilita interrupções globais (seção crítica reentrante). </p>
+
+</div>
+</div>
+<a id="a15ef32b0453ba1cba4bf99976d97638a" name="a15ef32b0453ba1cba4bf99976d97638a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15ef32b0453ba1cba4bf99976d97638a">&#9670;&#160;</a></span>MOV_FVR_ESTABILIZACAO_US</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOV_FVR_ESTABILIZACAO_US&#160;&#160;&#160;100U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Atraso (us) de assentamento da tensão FVR antes da leitura dos comparadores CMPx. </p>
+
+</div>
+</div>
+<a id="ae658bd58db0cb49155074b8769005e6b" name="ae658bd58db0cb49155074b8769005e6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae658bd58db0cb49155074b8769005e6b">&#9670;&#160;</a></span>MOV_JANELA_INERCIA_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOV_JANELA_INERCIA_MS&#160;&#160;&#160;50U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Janela de tempo (ms) após o corte do PWM para contabilizar pulsos por inércia. </p>
+
+</div>
+</div>
+<a id="a5de11ed9fba85d4f3d6264ee4ed33664" name="a5de11ed9fba85d4f3d6264ee4ed33664"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5de11ed9fba85d4f3d6264ee4ed33664">&#9670;&#160;</a></span>MOV_SAIR_CRITICA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOV_SAIR_CRITICA</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line"><span class="keywordflow">do</span> { <span class="keywordflow">if</span> (v) { INTCONbits.GIE = 1; } } <span class="keywordflow">while</span> (0)</div>
+</div><!-- fragment --><p>Restaura o estado anterior de GIE salvo em <code class="param">v</code> ao sair da seção crítica. </p>
+
+</div>
+</div>
+<a id="aa91569300cdc5c401786285aa5c3755b" name="aa91569300cdc5c401786285aa5c3755b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa91569300cdc5c401786285aa5c3755b">&#9670;&#160;</a></span>MOV_TIMEOUT_VEL_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOV_TIMEOUT_VEL_MS&#160;&#160;&#160;400U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Tempo limite (ms) sem pulsos com o motor ligado para zerar a velocidade. </p>
+
+</div>
+</div>
+<a id="ae78563f1cdebadbb4d85f9a566139e5f" name="ae78563f1cdebadbb4d85f9a566139e5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae78563f1cdebadbb4d85f9a566139e5f">&#9670;&#160;</a></span>MOV_VEL_K</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOV_VEL_K&#160;&#160;&#160;((uint16_t)((<a class="el" href="projeto__config_8h.html#a7cef963253500fe68371734cbebfa882">PERCURSO_TOTAL_MM</a> * 10000UL) / <a class="el" href="projeto__config_8h.html#aef12551c76f76d75a98ca2745f538aab">PULSOS_PERCURSO_TOTAL</a>))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Fator de escala inteiro para cálculo de velocidade em 0,1 mm/s: (180 * 10 * 1000) / 215 = 8372. </p>
+
+</div>
+</div>
+<a id="abe4733af83bfdcf5b214e429ddcedc66" name="abe4733af83bfdcf5b214e429ddcedc66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe4733af83bfdcf5b214e429ddcedc66">&#9670;&#160;</a></span>MOV_VEL_N_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOV_VEL_N_MAX&#160;&#160;&#160;7U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Teto de bordas por bloco (evita overflow de 16 bits no numerador: 7 * 8372 &lt; 65535). </p>
+
+</div>
+</div>
+<a id="a67e9b2bd54a9ed8f8daa8879e4cdf65c" name="a67e9b2bd54a9ed8f8daa8879e4cdf65c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67e9b2bd54a9ed8f8daa8879e4cdf65c">&#9670;&#160;</a></span>MOV_VEL_PULSOS_BLOCO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOV_VEL_PULSOS_BLOCO&#160;&#160;&#160;4U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Número mínimo de bordas para fechar um bloco de medição de velocidade. </p>
+
+</div>
+</div>
+<a id="a352eb52d28f62989c61d12c104d65f60" name="a352eb52d28f62989c61d12c104d65f60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a352eb52d28f62989c61d12c104d65f60">&#9670;&#160;</a></span>S1_ATIVO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define S1_ATIVO</td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line">(<a class="code hl_define" href="pin__manager_8h.html#a52acfe9d6adf164583ff1a1a18fa9fa8">IO_RB0_GetValue</a>() == 0)</div>
+<div class="ttc" id="apin__manager_8h_html_a52acfe9d6adf164583ff1a1a18fa9fa8"><div class="ttname"><a href="pin__manager_8h.html#a52acfe9d6adf164583ff1a1a18fa9fa8">IO_RB0_GetValue</a></div><div class="ttdeci">#define IO_RB0_GetValue()</div><div class="ttdef"><b>Definição</b> pin_manager.h:149</div></div>
+</div><!-- fragment --><p>Leitura instantânea do sensor Hall S1 (térreo, RB0 com pull-up, ativo em nível baixo). </p>
+
+</div>
+</div>
+<a id="adc0c0b3ec73081cef1741cdfb0e7de14" name="adc0c0b3ec73081cef1741cdfb0e7de14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc0c0b3ec73081cef1741cdfb0e7de14">&#9670;&#160;</a></span>S2_ATIVO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define S2_ATIVO</td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line">(<a class="code hl_define" href="pin__manager_8h.html#a3631e7f9238c00ec3128860c58ec9fb4">IO_RB3_GetValue</a>() == 0)</div>
+<div class="ttc" id="apin__manager_8h_html_a3631e7f9238c00ec3128860c58ec9fb4"><div class="ttname"><a href="pin__manager_8h.html#a3631e7f9238c00ec3128860c58ec9fb4">IO_RB3_GetValue</a></div><div class="ttdeci">#define IO_RB3_GetValue()</div><div class="ttdef"><b>Definição</b> pin_manager.h:193</div></div>
+</div><!-- fragment --><p>Leitura instantânea do sensor Hall S2 (andar 1, RB3 com pull-up, ativo em nível baixo). </p>
+
+</div>
+</div>
+<a id="a7abd78232f6563d7e069610615c5fbc0" name="a7abd78232f6563d7e069610615c5fbc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7abd78232f6563d7e069610615c5fbc0">&#9670;&#160;</a></span>S3_ATIVO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define S3_ATIVO</td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line">(<a class="code hl_function" href="cmp1_8c.html#a400e6dde0bde432d870ae16048f44374">CMP1_GetOutputStatus</a>())</div>
+<div class="ttc" id="acmp1_8c_html_a400e6dde0bde432d870ae16048f44374"><div class="ttname"><a href="cmp1_8c.html#a400e6dde0bde432d870ae16048f44374">CMP1_GetOutputStatus</a></div><div class="ttdeci">bool CMP1_GetOutputStatus(void)</div><div class="ttdef"><b>Definição</b> cmp1.c:91</div></div>
+</div><!-- fragment --><p>Leitura instantânea do sensor Hall S3 (andar 2, comparador CMP1 vs FVR 2,048 V, ativo em nível alto). </p>
+
+</div>
+</div>
+<a id="a6a37f4864eef3c22f95b47da502fc661" name="a6a37f4864eef3c22f95b47da502fc661"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a37f4864eef3c22f95b47da502fc661">&#9670;&#160;</a></span>S4_ATIVO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define S4_ATIVO</td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line">(<a class="code hl_function" href="cmp2_8c.html#a6d07b297bdaecac831b6e467baf247f8">CMP2_GetOutputStatus</a>())</div>
+<div class="ttc" id="acmp2_8c_html_a6d07b297bdaecac831b6e467baf247f8"><div class="ttname"><a href="cmp2_8c.html#a6d07b297bdaecac831b6e467baf247f8">CMP2_GetOutputStatus</a></div><div class="ttdeci">bool CMP2_GetOutputStatus(void)</div><div class="ttdef"><b>Definição</b> cmp2.c:92</div></div>
+</div><!-- fragment --><p>Leitura instantânea do sensor Hall S4 (topo, comparador CMP2 vs FVR 2,048 V, ativo em nível alto). </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="a59256c3eb504a3d669b9bc5546ad36d4" name="a59256c3eb504a3d669b9bc5546ad36d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59256c3eb504a3d669b9bc5546ad36d4">&#9670;&#160;</a></span>HARDWARE_Inicializar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HARDWARE_Inicializar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wrapper do contrato global para inicialização do hardware de movimentação. </p>
+<p>Configura estado seguro inicial da ponte H (PWM = 0) e registra handlers das ISRs.</p>
+<p>Delega a inicialização para <a class="el" href="#a1038b58603a1c2c40529a97b716b6e9b" title="Inicializa o módulo de movimentação após SYSTEM_Initialize().">Movimentacao_Init()</a>. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a59256c3eb504a3d669b9bc5546ad36d4_cgraph.svg" width="1332" height="728"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a59256c3eb504a3d669b9bc5546ad36d4_icgraph.svg" width="267" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="af9728533648e961c825210ad7e95de1d" name="af9728533648e961c825210ad7e95de1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9728533648e961c825210ad7e95de1d">&#9670;&#160;</a></span>MOTOR_Acionar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MOTOR_Acionar </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>subir</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>duty10Bits</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wrapper do contrato global para acionamento do motor. </p>
+<p>Energiza o motor no sentido desejado aplicando o ciclo útil de 10 bits informado.</p>
+<p>Delega o acionamento para <a class="el" href="#a33e104ecfe5054ab48e137dd258dd264" title="Núcleo comum de acionamento do motor com intertravamentos de segurança.">Mov_Acionar()</a>, descartando o retorno booleano. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">subir</td><td>Sentido de acionamento (<code>true</code> para subir, <code>false</code> para descer). </td></tr>
+    <tr><td class="paramname">duty10Bits</td><td>Ciclo útil de 10 bits para o PWM3. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_af9728533648e961c825210ad7e95de1d_cgraph.svg" width="744" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_af9728533648e961c825210ad7e95de1d_icgraph.svg" width="840" height="67"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad380fcc7057720ea004c4c0242d923ca" name="ad380fcc7057720ea004c4c0242d923ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad380fcc7057720ea004c4c0242d923ca">&#9670;&#160;</a></span>MOTOR_Parar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MOTOR_Parar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wrapper do contrato global para parada imediata do motor. </p>
+<p>Corta imediatamente o PWM3 (duty = 0) parando o motor.</p>
+<p>Delega a parada para <a class="el" href="#a50a1f2ac603a966ba6b493aefce7a219" title="Interrompe o movimento aplicando freio curto (duty = 0).">Movimentacao_Parar()</a>. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_ad380fcc7057720ea004c4c0242d923ca_cgraph.svg" width="924" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_ad380fcc7057720ea004c4c0242d923ca_icgraph.svg" width="835" height="111"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a33e104ecfe5054ab48e137dd258dd264" name="a33e104ecfe5054ab48e137dd258dd264"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33e104ecfe5054ab48e137dd258dd264">&#9670;&#160;</a></span>Mov_Acionar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Mov_Acionar </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>subir</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>duty</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Núcleo comum de acionamento do motor com intertravamentos de segurança. </p>
+<p>Dentro de seção crítica (<code>GIE</code> = 0), sincroniza o encoder no sentido anterior e aplica as regras: <code class="param">duty</code> == 0 executa parada imediata; reversão direta com o motor girando ou partida contra fim de curso já ativo (S4 subindo / S1 descendo) são recusadas. Na partida a partir do repouso, garante PWM = 0 antes de comutar Dir. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">subir</td><td>Sentido de acionamento (<code>true</code> para subir, <code>false</code> para descer). </td></tr>
+    <tr><td class="paramname">duty</td><td>Ciclo útil de 10 bits a aplicar no PWM3 (0 para parar, ou saturado entre <code>PWM_DUTY_MIN</code> e <code>PWM_DUTY_MAX</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se o comando foi aceito e executado; <code>false</code> se bloqueado por intertravamento. </dd></dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a33e104ecfe5054ab48e137dd258dd264_cgraph.svg" width="575" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a33e104ecfe5054ab48e137dd258dd264_icgraph.svg" width="1176" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ae386c2c42a230543a1c13f91594f55c8" name="ae386c2c42a230543a1c13f91594f55c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae386c2c42a230543a1c13f91594f55c8">&#9670;&#160;</a></span>Mov_CortarPWM()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mov_CortarPWM </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Zera o ciclo útil do PWM3 e coloca o motor em estado parado. </p>
+<p>Como o pino Dir permanece inalterado (IN1 != IN2) enquanto PWM = 0, o driver TB6612FNG entra em freio curto (<em>short brake</em>). A janela de inércia de 50 ms só é aberta na transição ligado -&gt; parado, evitando reaberturas em chamadas repetidas. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_ae386c2c42a230543a1c13f91594f55c8_cgraph.svg" width="336" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_ae386c2c42a230543a1c13f91594f55c8_icgraph.svg" width="1738" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a9174f3a795b2d318442d7bddaf765a4d" name="a9174f3a795b2d318442d7bddaf765a4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9174f3a795b2d318442d7bddaf765a4d">&#9670;&#160;</a></span>Mov_ISR_S1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mov_ISR_S1 </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback da interrupção IOCBF0 (sensor Hall S1 / térreo em RB0). </p>
+<p>Filtra a borda de ativação do sensor (aproximação do ímã) e delega o tratamento para <a class="el" href="#a87946c9d6905bf86a955526b6d5298b2" title="Rotina central de atendimento à detecção de andar.">SENSORES_NotificarAndarISR()</a>. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a9174f3a795b2d318442d7bddaf765a4d_cgraph.svg" width="832" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a9174f3a795b2d318442d7bddaf765a4d_icgraph.svg" width="594" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6293bdaf54fe845bbb707b566b1c5cc3" name="a6293bdaf54fe845bbb707b566b1c5cc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6293bdaf54fe845bbb707b566b1c5cc3">&#9670;&#160;</a></span>Mov_ISR_S2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mov_ISR_S2 </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback da interrupção IOCBF3 (sensor Hall S2 / andar 1 em RB3). </p>
+<p>Filtra a borda de ativação do sensor (aproximação do ímã) e delega o tratamento para <a class="el" href="#a87946c9d6905bf86a955526b6d5298b2" title="Rotina central de atendimento à detecção de andar.">SENSORES_NotificarAndarISR()</a>. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a6293bdaf54fe845bbb707b566b1c5cc3_cgraph.svg" width="832" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a6293bdaf54fe845bbb707b566b1c5cc3_icgraph.svg" width="594" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a5ac840e3e5b7c8795b5a903fc8cfc534" name="a5ac840e3e5b7c8795b5a903fc8cfc534"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ac840e3e5b7c8795b5a903fc8cfc534">&#9670;&#160;</a></span>Mov_ISR_S3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mov_ISR_S3 </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback da interrupção do comparador CMP1 (sensor Hall S3 / andar 2 em RA0). </p>
+<p>Filtra a borda de ativação do comparador e delega o tratamento para <a class="el" href="#a87946c9d6905bf86a955526b6d5298b2" title="Rotina central de atendimento à detecção de andar.">SENSORES_NotificarAndarISR()</a>. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a5ac840e3e5b7c8795b5a903fc8cfc534_cgraph.svg" width="832" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a5ac840e3e5b7c8795b5a903fc8cfc534_icgraph.svg" width="594" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a8e32f87e231ddbb6a960db04bfbffd5b" name="a8e32f87e231ddbb6a960db04bfbffd5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e32f87e231ddbb6a960db04bfbffd5b">&#9670;&#160;</a></span>Mov_ISR_S4()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mov_ISR_S4 </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback da interrupção do comparador CMP2 (sensor Hall S4 / topo em RA1). </p>
+<p>Filtra a borda de ativação do comparador e delega o tratamento para <a class="el" href="#a87946c9d6905bf86a955526b6d5298b2" title="Rotina central de atendimento à detecção de andar.">SENSORES_NotificarAndarISR()</a>. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a8e32f87e231ddbb6a960db04bfbffd5b_cgraph.svg" width="832" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a8e32f87e231ddbb6a960db04bfbffd5b_icgraph.svg" width="594" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a3bf1dee4d790fa11123c4905b4059bb3" name="a3bf1dee4d790fa11123c4905b4059bb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bf1dee4d790fa11123c4905b4059bb3">&#9670;&#160;</a></span>Mov_ReiniciarMedicaoVelocidade()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mov_ReiniciarMedicaoVelocidade </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Zera os acumuladores do bloco de velocidade na partida ou parada do motor. </p>
+<p>Marca <code>s_aguardaPrimeiroPulso</code> para que o atraso mecânico inicial antes do primeiro pulso não distorça a primeira leitura de velocidade. </p><dl class="section pre"><dt>Pré-condição</dt><dd>Deve ser chamada dentro de seção crítica (<code>GIE</code> = 0). </dd></dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a3bf1dee4d790fa11123c4905b4059bb3_icgraph.svg" width="1788" height="431"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a9cf2880de68c577fff79e1c4cf914a27" name="a9cf2880de68c577fff79e1c4cf914a27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cf2880de68c577fff79e1c4cf914a27">&#9670;&#160;</a></span>Mov_SincronizarEncoder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Mov_SincronizarEncoder </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Incorpora ao contador <code>s_pulsos</code> os pulsos acumulados no TMR0 desde a última leitura. </p>
+<p>Alimenta também os acumuladores de tempo e pulsos para o cálculo de velocidade. Deve executar exclusivamente em contexto atômico (ISR ou com <code>GIE</code> = 0). A diferença em <code>uint8_t</code> trata o estouro de 8 bits do TMR0 automaticamente, e o deslocamento (<span class="tt">delta &lt;&lt; 1</span>) converte pulsos de descida em bordas (215 bordas = percurso total). Com o motor parado, pulsos só são aceitos dentro dos 50 ms da janela de inércia. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a9cf2880de68c577fff79e1c4cf914a27_cgraph.svg" width="352" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a9cf2880de68c577fff79e1c4cf914a27_icgraph.svg" width="1736" height="470"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ae3f59795e24383dfaaed9078b3d49a58" name="ae3f59795e24383dfaaed9078b3d49a58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3f59795e24383dfaaed9078b3d49a58">&#9670;&#160;</a></span>Movimentacao_AndarPeloSensor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t Movimentacao_AndarPeloSensor </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Varre os quatro sensores e retorna o andar ativo ou <code>ANDAR_INVALIDO</code> se entre andares. </p>
+<p>Varre os quatro sensores Hall e identifica o andar atual da cabine.</p>
+<dl class="section return"><dt>Retorna</dt><dd>Índice do andar detectado (0..3) ou <code>ANDAR_INVALIDO</code>. </dd></dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_ae3f59795e24383dfaaed9078b3d49a58_cgraph.svg" width="456" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_ae3f59795e24383dfaaed9078b3d49a58_icgraph.svg" width="707" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a60df6939603bf3526239c858ba90385b" name="a60df6939603bf3526239c858ba90385b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60df6939603bf3526239c858ba90385b">&#9670;&#160;</a></span>Movimentacao_Atualizar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Movimentacao_Atualizar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tarefa periódica não-bloqueante do loop principal. </p>
+<p>Tarefa periódica não-bloqueante chamada a cada iteração do loop principal.</p>
+<p>Estruturada em três fases:</p><ol type="1">
+<li><b>Seção crítica curta:</b> executa rede de segurança por polling (caso uma borda de ISR tenha sido perdida por ruído) e captura retrato atômico dos contadores;</li>
+<li><b>Cálculo livre (<code>GIE</code> ativo):</b> executa multiplicações e divisões de 16 bits para obter altura (mm) e velocidade (0,1 mm/s) sem bloquear interrupções;</li>
+<li><b>Publicação atômica:</b> atualiza <code>g_elevador</code>, preservando eventual recalibração ocorrida em S1 durante a etapa 2. </li>
+</ol>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a60df6939603bf3526239c858ba90385b_cgraph.svg" width="898" height="159"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a60df6939603bf3526239c858ba90385b_icgraph.svg" width="520" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ab104b96914fc4de6cd0920042d77ccab" name="ab104b96914fc4de6cd0920042d77ccab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab104b96914fc4de6cd0920042d77ccab">&#9670;&#160;</a></span>Movimentacao_ConsumirChegada()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Movimentacao_ConsumirChegada </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lê e limpa atomicamente a flag de chegada ao destino (consumo único). </p>
+<p>Lê e limpa de forma atômica a flag de chegada ao andar-alvo.</p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se houve chegada confirmada desde a última leitura; <code>false</code> caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="aad1530a294099209e96e729127ba0e1a" name="aad1530a294099209e96e729127ba0e1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad1530a294099209e96e729127ba0e1a">&#9670;&#160;</a></span>Movimentacao_ConsumirParadaProtecao()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Movimentacao_ConsumirParadaProtecao </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lê e limpa atomicamente a flag de parada por proteção de fim de curso. </p>
+<p>Lê e limpa de forma atômica a flag de parada por proteção de fim de curso.</p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se houve parada por fim de curso desde a última leitura; <code>false</code> caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="aa0243fe738c91fa65c471565d3fb3b37" name="aa0243fe738c91fa65c471565d3fb3b37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0243fe738c91fa65c471565d3fb3b37">&#9670;&#160;</a></span>Movimentacao_DefinirAndarAlvo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Movimentacao_DefinirAndarAlvo </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>andar</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Programa o andar-alvo para parada automática via interrupção do sensor Hall. </p>
+<p>Define o andar de destino para parada imediata via interrupção de hardware.</p>
+<p>Limpa flags anteriores de chegada/proteção; se a cabine já estiver sobre o sensor do andar pedido, corta o motor imediatamente e retorna <code>true</code> sem iniciar viagem. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">andar</td><td>Índice do andar de destino (0..<code>TOTAL_ANDARES</code> - 1). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se a cabine já estava posicionada sobre o sensor do andar pedido; <code>false</code> caso contrário. </dd></dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_aa0243fe738c91fa65c471565d3fb3b37_cgraph.svg" width="688" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ae2135f289f2665291326c831a9c21a00" name="ae2135f289f2665291326c831a9c21a00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2135f289f2665291326c831a9c21a00">&#9670;&#160;</a></span>Movimentacao_EmMovimento()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Movimentacao_EmMovimento </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Indica se o motor está energizado (subindo ou descendo). </p>
+<p>Indica se o motor está em movimento.</p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se o motor estiver em movimento; <code>false</code> caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="a215922c5e0c06f41d7067b1ab6bfdd08" name="a215922c5e0c06f41d7067b1ab6bfdd08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a215922c5e0c06f41d7067b1ab6bfdd08">&#9670;&#160;</a></span>Movimentacao_GetAndarAlvo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t Movimentacao_GetAndarAlvo </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o andar-alvo ativo ou <code>ANDAR_INVALIDO</code> caso nenhum esteja configurado. </p>
+<p>Retorna o andar-alvo configurado atualmente.</p>
+<dl class="section return"><dt>Retorna</dt><dd>Índice do andar-alvo configurado (0..3) ou <code>ANDAR_INVALIDO</code>. </dd></dl>
+
+</div>
+</div>
+<a id="a6dd979b003363febb49eea6e6ce951e3" name="a6dd979b003363febb49eea6e6ce951e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dd979b003363febb49eea6e6ce951e3">&#9670;&#160;</a></span>Movimentacao_GetDirecaoSubindo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Movimentacao_GetDirecaoSubindo </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o sentido do último comando de movimento. </p>
+<p>Retorna o último sentido comandado ao motor.</p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se o sentido configurado for subindo; <code>false</code> se descendo. </dd></dl>
+
+</div>
+</div>
+<a id="adedad570b7aa61cfe7cd9d37bd12674e" name="adedad570b7aa61cfe7cd9d37bd12674e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adedad570b7aa61cfe7cd9d37bd12674e">&#9670;&#160;</a></span>Movimentacao_GetEstadoMotorSerial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076">EstadoMotorSerial_t</a> Movimentacao_GetEstadoMotorSerial </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o estado atual do motor codificado para telemetria (0, 2 ou 3). </p>
+<p>Retorna o estado atual do motor codificado para a telemetria.</p>
+<dl class="section return"><dt>Retorna</dt><dd>Estado do motor no tipo <a class="el" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076" title="EstadoMotorSerial_t">EstadoMotorSerial_t</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a1d4d2e8a0d17ce62b48b5d04229a12b1" name="a1d4d2e8a0d17ce62b48b5d04229a12b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d4d2e8a0d17ce62b48b5d04229a12b1">&#9670;&#160;</a></span>Movimentacao_GetPosicaoMm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t Movimentacao_GetPosicaoMm </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna a altura calculada da cabine em milímetros (0..180). </p>
+<p>Retorna a altura calculada da cabine em milímetros.</p>
+<dl class="section return"><dt>Retorna</dt><dd>Posição vertical atual em milímetros (0..180). </dd></dl>
+
+</div>
+</div>
+<a id="a06067e724a80c3e3486fa0456a40086f" name="a06067e724a80c3e3486fa0456a40086f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06067e724a80c3e3486fa0456a40086f">&#9670;&#160;</a></span>Movimentacao_GetPulsos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t Movimentacao_GetPulsos </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna de forma atômica (16 bits) a contagem de bordas do encoder (0..215). </p>
+<p>Lê de forma atômica (16 bits) a contagem acumulada do encoder.</p>
+<dl class="section return"><dt>Retorna</dt><dd>Contagem acumulada de bordas do encoder (0..215). </dd></dl>
+
+</div>
+</div>
+<a id="a3a8e04c513dc222d8b30dd4356530f5f" name="a3a8e04c513dc222d8b30dd4356530f5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a8e04c513dc222d8b30dd4356530f5f">&#9670;&#160;</a></span>Movimentacao_GetSnapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Movimentacao_GetSnapshot </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structMovimentacaoSnapshot__t.html">MovimentacaoSnapshot_t</a> *</td>          <td class="paramname"><span class="paramname"><em>destino</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Preenche uma estrutura <a class="el" href="structMovimentacaoSnapshot__t.html" title="MovimentacaoSnapshot_t">MovimentacaoSnapshot_t</a> com todos os dados de odometria e estado. </p>
+<p>Copia todos os dados de movimentação de uma única vez para a estrutura de destino.</p>
+<p>Executa a cópia dentro de uma única seção crítica, garantindo consistência temporal entre os campos durante a montagem dos pacotes de telemetria. Se <code class="param">destino</code> for nulo, a função retorna sem realizar alterações. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">destino</td><td>Ponteiro para a estrutura <a class="el" href="structMovimentacaoSnapshot__t.html" title="MovimentacaoSnapshot_t">MovimentacaoSnapshot_t</a> de destino. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adf885d50ccca8e12fb57a901b2899ea5" name="adf885d50ccca8e12fb57a901b2899ea5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf885d50ccca8e12fb57a901b2899ea5">&#9670;&#160;</a></span>Movimentacao_GetUltimoAndar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t Movimentacao_GetUltimoAndar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o último andar detectado pelos sensores Hall (0..3). </p>
+<p>Retorna o índice do último andar detectado pelos sensores Hall.</p>
+<dl class="section return"><dt>Retorna</dt><dd>Índice do último andar detectado (0..3). </dd></dl>
+
+</div>
+</div>
+<a id="abfd68bad41ee77217f3d2e9d9a158bf8" name="abfd68bad41ee77217f3d2e9d9a158bf8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfd68bad41ee77217f3d2e9d9a158bf8">&#9670;&#160;</a></span>Movimentacao_GetVelocidadeDeciMmS()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t Movimentacao_GetVelocidadeDeciMmS </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna de forma atômica (16 bits) a velocidade atual em décimos de mm/s. </p>
+<p>Lê de forma atômica (16 bits) a velocidade atual da cabine.</p>
+<dl class="section return"><dt>Retorna</dt><dd>Velocidade atual em 0,1 mm/s (0..511). </dd></dl>
+
+</div>
+</div>
+<a id="a1038b58603a1c2c40529a97b716b6e9b" name="a1038b58603a1c2c40529a97b716b6e9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1038b58603a1c2c40529a97b716b6e9b">&#9670;&#160;</a></span>Movimentacao_Init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Movimentacao_Init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa o módulo de movimentação após <a class="el" href="mcc_8c.html#a5e8391114a0cf91ac20002be25e3d352">SYSTEM_Initialize()</a>. </p>
+<p>Inicializa o hardware de movimentação e vincula os eventos de sensor ao MCC.</p>
+<p>Aguarda o assentamento da referência interna FVR (~100 us) para garantir leitura estável nos comparadores CMP1/CMP2, coloca PWM3 e Dir em repouso, vincula os handlers de interrupção dos sensores, limpa flags pendentes geradas no boot e detecta se a cabine já inicia posicionada sobre algum andar. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a1038b58603a1c2c40529a97b716b6e9b_cgraph.svg" width="1126" height="728"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a1038b58603a1c2c40529a97b716b6e9b_icgraph.svg" width="446" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a3699642aea2668e04a047dc4816501ba" name="a3699642aea2668e04a047dc4816501ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3699642aea2668e04a047dc4816501ba">&#9670;&#160;</a></span>Movimentacao_LimparAndarAlvo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Movimentacao_LimparAndarAlvo </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove qualquer alvo pendente; o motor só para nos fins de curso ou por comando. </p>
+<p>Desativa o alvo atual; a ISR passa a cortar o motor apenas nos fins de curso. </p>
+
+</div>
+</div>
+<a id="a5a9da4c602007ffe41fcb97cb771aa90" name="a5a9da4c602007ffe41fcb97cb771aa90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a9da4c602007ffe41fcb97cb771aa90">&#9670;&#160;</a></span>Movimentacao_Mover()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Movimentacao_Mover </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>subir</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aciona o motor no sentido pedido com o ciclo útil padrão (<code>PWM_DUTY_PADRAO</code>). </p>
+<p>Aciona o motor no sentido solicitado aplicando o ciclo útil PWM_DUTY_PADRAO.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">subir</td><td>Sentido de acionamento (<code>true</code> para subir, <code>false</code> para descer). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se o acionamento foi aceito; <code>false</code> se bloqueado por intertravamento. </dd></dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a5a9da4c602007ffe41fcb97cb771aa90_cgraph.svg" width="771" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a50a1f2ac603a966ba6b493aefce7a219" name="a50a1f2ac603a966ba6b493aefce7a219"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50a1f2ac603a966ba6b493aefce7a219">&#9670;&#160;</a></span>Movimentacao_Parar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Movimentacao_Parar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Interrompe o movimento aplicando freio curto (duty = 0). </p>
+<p>Interrompe o movimento aplicando freio curto (short brake) na ponte H. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a50a1f2ac603a966ba6b493aefce7a219_cgraph.svg" width="767" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a50a1f2ac603a966ba6b493aefce7a219_icgraph.svg" width="1027" height="111"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aa38cfa3b817eb2d08e0dc916c3441893" name="aa38cfa3b817eb2d08e0dc916c3441893"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa38cfa3b817eb2d08e0dc916c3441893">&#9670;&#160;</a></span>Movimentacao_Referenciado()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Movimentacao_Referenciado </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Indica se o zero físico de posição já foi calibrado por S1. </p>
+<p>Indica se o zero de posição já foi calibrado pela passagem em S1.</p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se a posição de referência já foi calibrada; <code>false</code> caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="a18187854333c9525c1456abf2da937e2" name="a18187854333c9525c1456abf2da937e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18187854333c9525c1456abf2da937e2">&#9670;&#160;</a></span>Movimentacao_S1Ativo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Movimentacao_S1Ativo </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica diretamente se o sensor do térreo (S1) está ativo. </p>
+<p>Verifica diretamente se o sensor do térreo (S1 em RB0) está ativo.</p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se S1 estiver ativo; <code>false</code> caso contrário. </dd></dl>
+
+</div>
+</div>
+<a id="a65fac961c8e477df27b8eebd1cc7687b" name="a65fac961c8e477df27b8eebd1cc7687b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65fac961c8e477df27b8eebd1cc7687b">&#9670;&#160;</a></span>Movimentacao_SensorAtivo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Movimentacao_SensorAtivo </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>andar</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta o estado instantâneo do sensor Hall correspondente ao índice (0..3). </p>
+<p>Lê o estado lógico instantâneo do sensor Hall de um andar específico (0..3).</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">andar</td><td>Índice do andar a ser consultado (0..3). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se o sensor do andar estiver ativo; <code>false</code> caso contrário ou índice inválido. </dd></dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a65fac961c8e477df27b8eebd1cc7687b_icgraph.svg" width="980" height="138"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a2cb313beeec77fd99742a42642c038ca" name="a2cb313beeec77fd99742a42642c038ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cb313beeec77fd99742a42642c038ca">&#9670;&#160;</a></span>Movimentacao_Tick1ms()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Movimentacao_Tick1ms </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gancho de 1 ms executado na ISR do TMR4. </p>
+<p>Gancho de 1 ms executado em contexto de interrupção (TMR4).</p>
+<p>Incrementa o contador de tempo interno (<code>s_ms</code>) e sincroniza o TMR0 periodicamente para impedir que o contador de 8 bits estoure antes de ser lido pelo loop principal. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a2cb313beeec77fd99742a42642c038ca_cgraph.svg" width="564" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a2cb313beeec77fd99742a42642c038ca_icgraph.svg" width="658" height="60"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a9edc113b29d99fddde641814fff1a040" name="a9edc113b29d99fddde641814fff1a040"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9edc113b29d99fddde641814fff1a040">&#9670;&#160;</a></span>SENSORES_AtualizarPosicaoVelocidade()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SENSORES_AtualizarPosicaoVelocidade </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wrapper do contrato global para atualização periódica de posição e velocidade. </p>
+<p>Rotina periódica não-bloqueante que sincroniza o encoder e atualiza odometria.</p>
+<p>Delega o processamento periódico para <a class="el" href="#a60df6939603bf3526239c858ba90385b" title="Tarefa periódica não-bloqueante do loop principal.">Movimentacao_Atualizar()</a>. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a9edc113b29d99fddde641814fff1a040_cgraph.svg" width="1144" height="159"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a9edc113b29d99fddde641814fff1a040_icgraph.svg" width="308" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a87946c9d6905bf86a955526b6d5298b2" name="a87946c9d6905bf86a955526b6d5298b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87946c9d6905bf86a955526b6d5298b2">&#9670;&#160;</a></span>SENSORES_NotificarAndarISR()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SENSORES_NotificarAndarISR </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>andarDetectado</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rotina central de atendimento à detecção de andar. </p>
+<p>Tratamento unificado da ativação dos sensores Hall S1..S4 (0..3).</p>
+<p>Chamada pelas ISRs dos sensores ou pela rede de segurança por polling. Executa com <code>GIE</code> = 0 em ordem estrita de prioridade:</p><ol type="1">
+<li>Corta o PWM imediatamente se houver fim de curso ou chegada no alvo;</li>
+<li>Fecha a contagem do encoder;</li>
+<li>Recalibra o zero físico (<em>homing</em>) ao atingir S1;</li>
+<li>Atualiza flags de chegada, proteção e evento (<code>g_eventoSensorAndar</code>). <dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">andarDetectado</td><td>Índice do andar detectado (0..<code>TOTAL_ANDARES</code> - 1). </td></tr>
+  </table>
+  </dd>
+</dl>
+</li>
+</ol>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a87946c9d6905bf86a955526b6d5298b2_cgraph.svg" width="686" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="movimentacao_8c_a87946c9d6905bf86a955526b6d5298b2_icgraph.svg" width="955" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variáveis</h2>
+<a id="a0f1fa0ccc82adbaa106bab7285295236" name="a0f1fa0ccc82adbaa106bab7285295236"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f1fa0ccc82adbaa106bab7285295236">&#9670;&#160;</a></span>s_acumDtMs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t s_acumDtMs</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Tempo acumulado (ms) do bloco de velocidade em formação. </p>
+
+</div>
+</div>
+<a id="ab82c2ab88fad7e02b8f9e54abc964fd7" name="ab82c2ab88fad7e02b8f9e54abc964fd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab82c2ab88fad7e02b8f9e54abc964fd7">&#9670;&#160;</a></span>s_acumN</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t s_acumN</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Pulsos acumulados do bloco de velocidade em formação. </p>
+
+</div>
+</div>
+<a id="acb10dd0f4b3d8df65a2036fc87397c9f" name="acb10dd0f4b3d8df65a2036fc87397c9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb10dd0f4b3d8df65a2036fc87397c9f">&#9670;&#160;</a></span>s_aguardaPrimeiroPulso</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool s_aguardaPrimeiroPulso</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Descarta o intervalo morto mecânico inicial na partida do motor. </p>
+
+</div>
+</div>
+<a id="a08c6fa3e3ff95f0532fc6eb1dc9428ba" name="a08c6fa3e3ff95f0532fc6eb1dc9428ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08c6fa3e3ff95f0532fc6eb1dc9428ba">&#9670;&#160;</a></span>s_andarAlvo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t s_andarAlvo</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Andar-alvo de uso único (<code>ANDAR_INVALIDO</code> = sem alvo). </p>
+
+</div>
+</div>
+<a id="ad19bdda131e982f1c7bca09d86748c78" name="ad19bdda131e982f1c7bca09d86748c78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad19bdda131e982f1c7bca09d86748c78">&#9670;&#160;</a></span>s_blocoDtMs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t s_blocoDtMs</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Duração (ms) do último bloco de velocidade fechado. </p>
+
+</div>
+</div>
+<a id="a609d65b835bdef173100919032a4e0c7" name="a609d65b835bdef173100919032a4e0c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a609d65b835bdef173100919032a4e0c7">&#9670;&#160;</a></span>s_blocoN</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t s_blocoN</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Total de pulsos do último bloco de velocidade fechado. </p>
+
+</div>
+</div>
+<a id="a656b52c7981ad52150860c8ebe3b83e5" name="a656b52c7981ad52150860c8ebe3b83e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a656b52c7981ad52150860c8ebe3b83e5">&#9670;&#160;</a></span>s_blocoNovo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool s_blocoNovo</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Sinaliza bloco de velocidade pronto para cálculo no loop principal. </p>
+
+</div>
+</div>
+<a id="acd26eb30bdc3ea6a974323eab387c52d" name="acd26eb30bdc3ea6a974323eab387c52d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd26eb30bdc3ea6a974323eab387c52d">&#9670;&#160;</a></span>s_chegouDestino</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool s_chegouDestino</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Flag de chegada levantada na ISR do sensor ou na definição de alvo já atingido. </p>
+
+</div>
+</div>
+<a id="a4ffb4fa2d312c6e3f3abafcf76774200" name="a4ffb4fa2d312c6e3f3abafcf76774200"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ffb4fa2d312c6e3f3abafcf76774200">&#9670;&#160;</a></span>s_estadoMotor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t s_estadoMotor</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Estado atual do motor para telemetria (0 = parado, 2 = descendo, 3 = subindo). </p>
+
+</div>
+</div>
+<a id="aebf28e5c3b0cad46b62279110d5d738c" name="aebf28e5c3b0cad46b62279110d5d738c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebf28e5c3b0cad46b62279110d5d738c">&#9670;&#160;</a></span>s_janelaInercia</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool s_janelaInercia</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Indica se pulsos pós-parada ainda são aceitos (<code>true</code>). </p>
+
+</div>
+</div>
+<a id="adb5f3c20dd4b80b76721cd9359d87fa6" name="adb5f3c20dd4b80b76721cd9359d87fa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb5f3c20dd4b80b76721cd9359d87fa6">&#9670;&#160;</a></span>s_ms</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t s_ms</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Relógio livre de 1 ms (wrap natural de 16 bits). </p>
+
+</div>
+</div>
+<a id="a3c03a0e6ec0ee9b372f82c8e3de2a85d" name="a3c03a0e6ec0ee9b372f82c8e3de2a85d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c03a0e6ec0ee9b372f82c8e3de2a85d">&#9670;&#160;</a></span>s_msParada</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t s_msParada</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Instante (ms) do corte de PWM (início da janela de inércia). </p>
+
+</div>
+</div>
+<a id="a8b1bc3b85dadb87832dfaa9c88427b86" name="a8b1bc3b85dadb87832dfaa9c88427b86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b1bc3b85dadb87832dfaa9c88427b86">&#9670;&#160;</a></span>s_msUltPulso</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t s_msUltPulso</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Instante (ms) do último pulso de encoder medido. </p>
+
+</div>
+</div>
+<a id="a6b89ccdc25bd93051d3c26642bf762ab" name="a6b89ccdc25bd93051d3c26642bf762ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b89ccdc25bd93051d3c26642bf762ab">&#9670;&#160;</a></span>s_paradaProtecao</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool s_paradaProtecao</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Flag de corte do motor por proteção de fim de curso (S1 ou S4). </p>
+
+</div>
+</div>
+<a id="a40c26f08adb6884086aedb91d224d4d1" name="a40c26f08adb6884086aedb91d224d4d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40c26f08adb6884086aedb91d224d4d1">&#9670;&#160;</a></span>s_posicaoMm</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t s_posicaoMm</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Altura convertida em milímetros (0..180). </p>
+
+</div>
+</div>
+<a id="acd3bd09de508b1db4131e46c4b352154" name="acd3bd09de508b1db4131e46c4b352154"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd3bd09de508b1db4131e46c4b352154">&#9670;&#160;</a></span>s_pulsos</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t s_pulsos</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Bordas acumuladas do encoder, saturadas em [0, 215]. </p>
+
+</div>
+</div>
+<a id="acced9b5a5280a56e4caed1c5353389d1" name="acced9b5a5280a56e4caed1c5353389d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acced9b5a5280a56e4caed1c5353389d1">&#9670;&#160;</a></span>s_referenciado</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool s_referenciado</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Indica se S1 já calibrou o zero físico em 0 mm (<code>true</code>). </p>
+
+</div>
+</div>
+<a id="a21dda8b57abbc09d56dfc0341f2e7d25" name="a21dda8b57abbc09d56dfc0341f2e7d25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21dda8b57abbc09d56dfc0341f2e7d25">&#9670;&#160;</a></span>s_subindo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool s_subindo</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Espelho lógico do pino Dir (<code>true</code> = subindo, <code>false</code> = descendo). </p>
+
+</div>
+</div>
+<a id="ac93153ef5125312279ba826e08ee7215" name="ac93153ef5125312279ba826e08ee7215"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac93153ef5125312279ba826e08ee7215">&#9670;&#160;</a></span>s_tmr0Ant</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t s_tmr0Ant</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Última leitura do TMR0 para cálculo de delta. </p>
+
+</div>
+</div>
+<a id="a37587d0544be04d7c9f85f7ce0fecaca" name="a37587d0544be04d7c9f85f7ce0fecaca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37587d0544be04d7c9f85f7ce0fecaca">&#9670;&#160;</a></span>s_ultimoAndar</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t s_ultimoAndar</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Último andar detectado pelos sensores Hall (0..3). </p>
+
+</div>
+</div>
+<a id="a7de78e4b89abe3b9187f0a365eaa79c2" name="a7de78e4b89abe3b9187f0a365eaa79c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7de78e4b89abe3b9187f0a365eaa79c2">&#9670;&#160;</a></span>s_velocidadeDeciMmS</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t s_velocidadeDeciMmS</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Velocidade calculada em 0,1 mm/s (0..511). </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_6286491e856e3205d098fb0ccfb9532f.html">elevador_grupo1.X</a></li><li class="navelem"><a href="movimentacao_8c.html">movimentacao.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

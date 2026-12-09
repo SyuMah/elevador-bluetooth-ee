@@ -1,0 +1,7 @@
+<map id="trabalhoAFrente" name="trabalhoAFrente">
+<area shape="rect" id="Node000001" title="Percorre a fila ativa para determinar se existe qualquer ponto de embarque ou desembarque adiante da ..." alt="" coords="5,31,119,55"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#ac2ed54a64bce946eea7c9ce15b0507bc" title="Verifica se andar está estritamente adiante da posição atual pos2 no sentido informado." alt="" coords="167,5,232,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,30,154,26,149,27,120,35"/>
+<area shape="rect" id="Node000003" href="$controle_8c.html#a58272a91d5c21578eb3d5792a87093af" title="Retorna o próximo andar&#45;alvo da solicitação." alt="" coords="177,55,222,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="119,50,164,60,159,61,119,56"/>
+</map>

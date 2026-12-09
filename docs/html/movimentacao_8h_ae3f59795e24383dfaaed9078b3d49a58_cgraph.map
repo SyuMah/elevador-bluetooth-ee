@@ -1,0 +1,5 @@
+<map id="Movimentacao_AndarPeloSensor" name="Movimentacao_AndarPeloSensor">
+<area shape="rect" id="Node000001" title="Varre os quatro sensores Hall e identifica o andar atual da cabine." alt="" coords="5,5,219,30"/>
+<area shape="rect" id="Node000002" href="$movimentacao_8c.html#a65fac961c8e477df27b8eebd1cc7687b" title="Consulta o estado instantâneo do sensor Hall correspondente ao índice (0..3)." alt="" coords="267,5,450,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,15,254,18,248,18,219,20"/>
+</map>

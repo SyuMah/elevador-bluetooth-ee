@@ -1,0 +1,313 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elevador Bluetooth - Grupo 1: Referência do Arquivo elevador_grupo1.X/main.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Elevador Bluetooth - Grupo 1
+   </div>
+   <div id="projectbrief">Firmware de controle do elevador (MPLAB X / MCC)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('main_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo main.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Arquivo principal de inicialização, alocação de estado global e superloop cooperativo do sistema Elevador Inteligente no microcontrolador PIC16F1827.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="mcc_8h_source.html">mcc_generated_files/mcc.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="projeto__config_8h_source.html">projeto_config.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="controle_8h_source.html">controle.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="movimentacao_8h_source.html">movimentacao.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="comunicacao__interface_8h_source.html">comunicacao_interface.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para main.c:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="main_8c__incl.svg" width="1931" height="268"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:af20077ec7575198be5f974a6c0d9b0ec" id="r_af20077ec7575198be5f974a6c0d9b0ec"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#af20077ec7575198be5f974a6c0d9b0ec">Tick1ms</a> (void)</td></tr>
+<tr class="memdesc:af20077ec7575198be5f974a6c0d9b0ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multiplexador da interrupção periódica de 1 ms do Timer 1 (TMR1).  <br /></td></tr>
+<tr class="memitem:a6288eba0f8e8ad3ab1544ad731eb7667" id="r_a6288eba0f8e8ad3ab1544ad731eb7667"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6288eba0f8e8ad3ab1544ad731eb7667">main</a> (void)</td></tr>
+<tr class="memdesc:a6288eba0f8e8ad3ab1544ad731eb7667"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ponto de entrada da aplicação no microcontrolador PIC16F1827.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variáveis</h2></td></tr>
+<tr class="memitem:ae7f3246c92945f2e366ef61813ea7ebf" id="r_ae7f3246c92945f2e366ef61813ea7ebf"><td class="memItemLeft">volatile <a class="el" href="structDadosElevador__t.html">DadosElevador_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae7f3246c92945f2e366ef61813ea7ebf">g_elevador</a></td></tr>
+<tr class="memdesc:ae7f3246c92945f2e366ef61813ea7ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instância única da estrutura de estado global (<em>blackboard</em>) declarada como <code>extern</code> em <code><a class="el" href="projeto__config_8h.html" title="Definições globais, constantes físicas, tipos de dados, variáveis compartilhadas e contrato de interf...">projeto_config.h</a></code>.  <br /></td></tr>
+<tr class="memitem:a8618732cccb683f8e08ae65577d2c004" id="r_a8618732cccb683f8e08ae65577d2c004"><td class="memItemLeft"><a class="el" href="structSolicitacao__t.html">Solicitacao_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8618732cccb683f8e08ae65577d2c004">g_filaSolicitacoes</a> [<a class="el" href="projeto__config_8h.html#ab8fc57fc3c2de309281f6bb4ff636c68">MAX_SOLICITACOES</a>]</td></tr>
+<tr class="memitem:a1d2c30ae6fc0a1ab7fd767e4003ff909" id="r_a1d2c30ae6fc0a1ab7fd767e4003ff909"><td class="memItemLeft">volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#a1d2c30ae6fc0a1ab7fd767e4003ff909">g_flagTelemetria300ms</a> = false</td></tr>
+<tr class="memitem:ae298c89e0d576dec84fef0f1502833f1" id="r_ae298c89e0d576dec84fef0f1502833f1"><td class="memItemLeft">volatile uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ae298c89e0d576dec84fef0f1502833f1">g_contadorEsperaMs</a> = 0U</td></tr>
+<tr class="memitem:a3c56578e3a62cf73bd19d0cd172dd323" id="r_a3c56578e3a62cf73bd19d0cd172dd323"><td class="memItemLeft">volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#a3c56578e3a62cf73bd19d0cd172dd323">g_eventoSensorAndar</a> = false</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Arquivo principal de inicialização, alocação de estado global e superloop cooperativo do sistema Elevador Inteligente no microcontrolador PIC16F1827. </p>
+<p>Gerado originalmente pelo MPLAB Code Configurator (MCC v1.81.8, Driver v2.00) para o dispositivo PIC16F1827 e estruturado como ponto de entrada da aplicação:</p><ul>
+<li>Aloca as instâncias globais compartilhadas (<code>g_elevador</code>, <code>g_filaSolicitacoes</code> e flags de sincronização com ISRs) declaradas em <code><a class="el" href="projeto__config_8h.html" title="Definições globais, constantes físicas, tipos de dados, variáveis compartilhadas e contrato de interf...">projeto_config.h</a></code>;</li>
+<li>Multiplexa a base de tempo de 1 ms do TMR1 entre controle/temporização e drenagem da recepção serial EUSART;</li>
+<li>Configura periféricos, pull-ups internos da PORTB, interrupções e módulos de software, executando em seguida o superloop cooperativo não-bloqueante. </li>
+</ul>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="a6288eba0f8e8ad3ab1544ad731eb7667" name="a6288eba0f8e8ad3ab1544ad731eb7667"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6288eba0f8e8ad3ab1544ad731eb7667">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void main </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ponto de entrada da aplicação no microcontrolador PIC16F1827. </p>
+<p>Executa a configuração determinística de hardware e software antes de habilitar as interrupções globais:</p><ul>
+<li>Inicializa os periféricos configurados pelo MCC via <code><a class="el" href="mcc_8c.html#a5e8391114a0cf91ac20002be25e3d352">SYSTEM_Initialize()</a></code>;</li>
+<li>Habilita os pull-ups internos da PORTB (<span class="tt">nWPUEN = 0</span>) para os sensores Hall de coletor aberto (S1 em RB0 e S2 em RB3);</li>
+<li>Vincula as bases de tempo de 1 ms (TMR1 para controle/UART e TMR4 para encoder/velocidade);</li>
+<li>Inicializa os três módulos da aplicação (<a class="el" href="controle_8c.html#a19d9347fa5137f2cf1c1f4de2f373daa" title="Inicializa a fila de solicitações, limpa flags internas de controle e coloca a máquina de estados em ...">CONTROLE_Inicializar()</a>, <a class="el" href="movimentacao_8c.html#a59256c3eb504a3d669b9bc5546ad36d4" title="Wrapper do contrato global para inicialização do hardware de movimentação.">HARDWARE_Inicializar()</a> e <a class="el" href="comunicacao__interface_8c.html#ab17788f7fd7186ff60ba750c18ed9e69" title="Inicializa a interface SPI e configura os registradores do controlador MAX7219.">INTERFACE_Inicializar()</a>);</li>
+<li>Habilita as interrupções de periféricos e globais, entrando em seguida em um superloop cooperativo totalmente não-bloqueante. </li>
+</ul>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="main_8c_a6288eba0f8e8ad3ab1544ad731eb7667_cgraph.svg" width="1039" height="1814"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="af20077ec7575198be5f974a6c0d9b0ec" name="af20077ec7575198be5f974a6c0d9b0ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af20077ec7575198be5f974a6c0d9b0ec">&#9670;&#160;</a></span>Tick1ms()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Tick1ms </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Multiplexador da interrupção periódica de 1 ms do Timer 1 (TMR1). </p>
+<p>Encadeia duas tarefas críticas de tempo em contexto de ISR:</p><ol type="1">
+<li><a class="el" href="controle_8c.html#a7bb0998b62b733a6bdba9c7e7c47457a" title="Gancho de 1 ms executado em contexto de ISR.">CONTROLE_Tick1ms()</a>: atualiza o relógio livre, decrementa esperas de porta/reversão e dispara o gatilho de 300 ms da telemetria;</li>
+<li><a class="el" href="comunicacao__interface_8c.html#a2aa42cea2b16638a71fb365ed4a20f2d" title="Gancho de 1 ms chamado pela ISR do TMR1 para drenar o hardware da EUSART.">SERIAL_Tick1ms()</a>: drena continuamente o registrador <code>RCREG</code> da EUSART (FIFO de apenas 2 bytes) para o buffer circular em RAM, evitando perda por <em>overrun</em>. </li>
+</ol>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="main_8c_af20077ec7575198be5f974a6c0d9b0ec_cgraph.svg" width="478" height="110"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="main_8c_af20077ec7575198be5f974a6c0d9b0ec_icgraph.svg" width="180" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variáveis</h2>
+<a id="ae298c89e0d576dec84fef0f1502833f1" name="ae298c89e0d576dec84fef0f1502833f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae298c89e0d576dec84fef0f1502833f1">&#9670;&#160;</a></span>g_contadorEsperaMs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t g_contadorEsperaMs = 0U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Temporizador decrescente em milissegundos (porta aberta e reversão), decrementado na ISR do TMR1. </p>
+
+</div>
+</div>
+<a id="ae7f3246c92945f2e366ef61813ea7ebf" name="ae7f3246c92945f2e366ef61813ea7ebf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7f3246c92945f2e366ef61813ea7ebf">&#9670;&#160;</a></span>g_elevador</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile <a class="el" href="structDadosElevador__t.html">DadosElevador_t</a> g_elevador</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                                    = {</div>
+<div class="line">  .estadoAtual       = <a class="code hl_enumvalue" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86ad085165c80754a828e055f4155fb604e">ESTADO_PARADO</a>,</div>
+<div class="line">  .direcaoAtual      = 0U,</div>
+<div class="line">  .ultimoAndar       = 0U,</div>
+<div class="line">  .andarDestinoAtual = 0U,</div>
+<div class="line">  .mascaraParadas    = 0U,</div>
+<div class="line">  .pulsosEncoder     = 0U,</div>
+<div class="line">  .posicaoMm         = 0U,</div>
+<div class="line">  .velocidadeDeciMmS = 0U,</div>
+<div class="line">  .temperaturaDeciC  = 0U</div>
+<div class="line">}</div>
+<div class="ttc" id="aprojeto__config_8h_html_af6ed0d160533ada4760b04267d418e86ad085165c80754a828e055f4155fb604e"><div class="ttname"><a href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86ad085165c80754a828e055f4155fb604e">ESTADO_PARADO</a></div><div class="ttdeci">@ ESTADO_PARADO</div><div class="ttdef"><b>Definição</b> projeto_config.h:61</div></div>
+</div><!-- fragment -->
+<p>Instância única da estrutura de estado global (<em>blackboard</em>) declarada como <code>extern</code> em <code><a class="el" href="projeto__config_8h.html" title="Definições globais, constantes físicas, tipos de dados, variáveis compartilhadas e contrato de interf...">projeto_config.h</a></code>. </p>
+<p>Centraliza os dados de controle, odometria e temperatura trocados entre os módulos; campos de 16 bits e leituras compostas devem ser acessados em seção crítica (<code>GIE</code> = 0) por se tratar de uma arquitetura de 8 bits. </p>
+
+</div>
+</div>
+<a id="a3c56578e3a62cf73bd19d0cd172dd323" name="a3c56578e3a62cf73bd19d0cd172dd323"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c56578e3a62cf73bd19d0cd172dd323">&#9670;&#160;</a></span>g_eventoSensorAndar</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool g_eventoSensorAndar = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Flag levantada pelas ISRs dos sensores Hall (IOC / CMP1 / CMP2) ao detectar cruzamento de andar. </p>
+
+</div>
+</div>
+<a id="a8618732cccb683f8e08ae65577d2c004" name="a8618732cccb683f8e08ae65577d2c004"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8618732cccb683f8e08ae65577d2c004">&#9670;&#160;</a></span>g_filaSolicitacoes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structSolicitacao__t.html">Solicitacao_t</a> g_filaSolicitacoes[<a class="el" href="projeto__config_8h.html#ab8fc57fc3c2de309281f6bb4ff636c68">MAX_SOLICITACOES</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Fila compactada de solicitações de viagem ($OD) gerenciada pelo módulo de controle (acesso exclusivo no loop principal). </p>
+
+</div>
+</div>
+<a id="a1d2c30ae6fc0a1ab7fd767e4003ff909" name="a1d2c30ae6fc0a1ab7fd767e4003ff909"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d2c30ae6fc0a1ab7fd767e4003ff909">&#9670;&#160;</a></span>g_flagTelemetria300ms</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool g_flagTelemetria300ms = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Flag sinalizada pela ISR de 1 ms (TMR1) ao vencer o período de 300 ms da telemetria serial. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_6286491e856e3205d098fb0ccfb9532f.html">elevador_grupo1.X</a></li><li class="navelem"><a href="main_8c.html">main.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

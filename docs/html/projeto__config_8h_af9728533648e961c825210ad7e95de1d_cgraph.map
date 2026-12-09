@@ -1,0 +1,16 @@
+<map id="MOTOR_Acionar" name="MOTOR_Acionar">
+<area shape="rect" id="Node000001" title="Energiza o motor no sentido desejado aplicando o ciclo útil de 10 bits informado." alt="" coords="5,80,127,105"/>
+<area shape="rect" id="Node000002" href="$movimentacao_8c.html#a33e104ecfe5054ab48e137dd258dd264" title="Núcleo comum de acionamento do motor com intertravamentos de segurança." alt="" coords="175,80,272,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,90,162,91,157,93,128,95"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#ae386c2c42a230543a1c13f91594f55c8" title="Zera o ciclo útil do PWM3 e coloca o motor em estado parado." alt="" coords="366,5,489,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="249,77,319,46,363,34,358,36,321,51,251,82"/>
+<area shape="rect" id="Node000004" href="$pwm3_8c.html#af9c974bd4a79b9c6c982df94f9eb8508" title=" " alt="" coords="583,31,739,55"/>
+<area shape="poly" id="edge7_Node000002_Node000004" title=" " alt="" coords="272,84,569,51,566,56,273,90"/>
+<area shape="rect" id="Node000005" href="$movimentacao_8c.html#a3bf1dee4d790fa11123c4905b4059bb3" title="Zera os acumuladores do bloco de velocidade na partida ou parada do motor." alt="" coords="320,104,535,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="272,95,307,102,302,102,273,101"/>
+<area shape="rect" id="Node000006" href="$movimentacao_8c.html#a9cf2880de68c577fff79e1c4cf914a27" title="Incorpora ao contador s_pulsos os pulsos acumulados no TMR0 desde a última leitura." alt="" coords="344,153,511,178"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="247,103,321,138,350,149,344,149,319,143,246,108"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="489,22,571,33,565,33,489,27"/>
+<area shape="rect" id="Node000007" href="$tmr0_8c.html#a091fd68f48dfccc6890ab47872b0e551" title=" " alt="" coords="597,153,725,178"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="511,163,584,166,579,166,511,168"/>
+</map>

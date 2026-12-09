@@ -1,0 +1,789 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elevador Bluetooth - Grupo 1: Referência do Arquivo elevador_grupo1.X/comunicacao_interface.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Elevador Bluetooth - Grupo 1
+   </div>
+   <div id="projectbrief">Firmware de controle do elevador (MPLAB X / MCC)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('comunicacao__interface_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo comunicacao_interface.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementação da comunicação Bluetooth via EUSART (HC-06), aquisição analógica de temperatura via ADC (LM35 em RA2/AN2) e controle da matriz de LEDs 8x8 via SPI (MAX7219).  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="comunicacao__interface_8h_source.html">comunicacao_interface.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="projeto__config_8h_source.html">projeto_config.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="mcc_8h_source.html">mcc_generated_files/mcc.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="spi1_8h_source.html">mcc_generated_files/spi1.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para comunicacao_interface.c:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c__incl.svg" width="1840" height="282"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:ab4bd184138f9af2c46c33b671f090c58" id="r_ab4bd184138f9af2c46c33b671f090c58"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab4bd184138f9af2c46c33b671f090c58">MAX7219_REG_NOOP</a>&#160;&#160;&#160;0x00U</td></tr>
+<tr class="memitem:a0d8d76517c16f90abe4d6528d1912eeb" id="r_a0d8d76517c16f90abe4d6528d1912eeb"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a0d8d76517c16f90abe4d6528d1912eeb">MAX7219_REG_DECODE_MODE</a>&#160;&#160;&#160;0x09U</td></tr>
+<tr class="memitem:a00367f4e17d1b6a4bd8415214dcdaa05" id="r_a00367f4e17d1b6a4bd8415214dcdaa05"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a00367f4e17d1b6a4bd8415214dcdaa05">MAX7219_REG_INTENSITY</a>&#160;&#160;&#160;0x0AU</td></tr>
+<tr class="memitem:a4ab017589426a0cd9127731c0e7a50f6" id="r_a4ab017589426a0cd9127731c0e7a50f6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4ab017589426a0cd9127731c0e7a50f6">MAX7219_REG_SCAN_LIMIT</a>&#160;&#160;&#160;0x0BU</td></tr>
+<tr class="memitem:a48bd4ee5fe3a9d823fdd40300059649d" id="r_a48bd4ee5fe3a9d823fdd40300059649d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a48bd4ee5fe3a9d823fdd40300059649d">MAX7219_REG_SHUTDOWN</a>&#160;&#160;&#160;0x0CU</td></tr>
+<tr class="memitem:aa652fa6b6a853ccde3feb8c1a8b7b272" id="r_aa652fa6b6a853ccde3feb8c1a8b7b272"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa652fa6b6a853ccde3feb8c1a8b7b272">MAX7219_REG_DISPLAYTEST</a>&#160;&#160;&#160;0x0FU</td></tr>
+<tr class="memitem:a1bf35fbcf3a2013730c82b71f1284249" id="r_a1bf35fbcf3a2013730c82b71f1284249"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1bf35fbcf3a2013730c82b71f1284249">RX_FILA_TAM</a>&#160;&#160;&#160;32U</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a5e1fdf6960ddcf3b426d2de7f3e87d69" id="r_a5e1fdf6960ddcf3b426d2de7f3e87d69"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a5e1fdf6960ddcf3b426d2de7f3e87d69">SPI_TransferirByte</a> (uint8_t dado)</td></tr>
+<tr class="memdesc:a5e1fdf6960ddcf3b426d2de7f3e87d69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfere 1 byte full-duplex pelo periférico MSSP1 (SPI Modo 0 a 1 MHz).  <br /></td></tr>
+<tr class="memitem:aed5197e05ac80a3815c169113fe2953d" id="r_aed5197e05ac80a3815c169113fe2953d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aed5197e05ac80a3815c169113fe2953d">MAX7219_Escrever</a> (uint8_t reg, uint8_t dado)</td></tr>
+<tr class="memdesc:aed5197e05ac80a3815c169113fe2953d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Envia um comando de 16 bits (endereço de registrador + dado) ao MAX7219.  <br /></td></tr>
+<tr class="memitem:ace42e3aafc99e72655f9dc296d82e1ca" id="r_ace42e3aafc99e72655f9dc296d82e1ca"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ace42e3aafc99e72655f9dc296d82e1ca">SERIAL_EscreverNumero</a> (uint16_t valor, uint8_t digitos)</td></tr>
+<tr class="memdesc:ace42e3aafc99e72655f9dc296d82e1ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converte um inteiro sem sinal em caracteres ASCII com zeros à esquerda e transmite pela EUSART.  <br /></td></tr>
+<tr class="memitem:ab17788f7fd7186ff60ba750c18ed9e69" id="r_ab17788f7fd7186ff60ba750c18ed9e69"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab17788f7fd7186ff60ba750c18ed9e69">INTERFACE_Inicializar</a> (void)</td></tr>
+<tr class="memdesc:ab17788f7fd7186ff60ba750c18ed9e69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa a interface SPI e configura os registradores do controlador MAX7219.  <br /></td></tr>
+<tr class="memitem:a2aa42cea2b16638a71fb365ed4a20f2d" id="r_a2aa42cea2b16638a71fb365ed4a20f2d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2aa42cea2b16638a71fb365ed4a20f2d">SERIAL_Tick1ms</a> (void)</td></tr>
+<tr class="memdesc:a2aa42cea2b16638a71fb365ed4a20f2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gancho de 1 ms chamado pela ISR do TMR1 para drenar o hardware da EUSART.  <br /></td></tr>
+<tr class="memitem:a31638cce55ae9f482cb885775faa968f" id="r_a31638cce55ae9f482cb885775faa968f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a31638cce55ae9f482cb885775faa968f">SERIAL_ProcessarRecepcao</a> (void)</td></tr>
+<tr class="memdesc:a31638cce55ae9f482cb885775faa968f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consome os bytes acumulados na fila circular e interpreta comandos <code>"$OD\r"</code>.  <br /></td></tr>
+<tr class="memitem:aed1b60a5db9b2ebbbd88d98899462e8c" id="r_aed1b60a5db9b2ebbbd88d98899462e8c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aed1b60a5db9b2ebbbd88d98899462e8c">SERIAL_EnviarTelemetria</a> (void)</td></tr>
+<tr class="memdesc:aed1b60a5db9b2ebbbd88d98899462e8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmite o quadro periódico de telemetria <code>"$A,D,M,HHH,VV.V,TTT.T\r"</code> a cada 300 ms.  <br /></td></tr>
+<tr class="memitem:af3e9f0d2b8c8f2f571206cdc4857b8c4" id="r_af3e9f0d2b8c8f2f571206cdc4857b8c4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af3e9f0d2b8c8f2f571206cdc4857b8c4">SENSORES_AtualizarTemperatura</a> (void)</td></tr>
+<tr class="memdesc:af3e9f0d2b8c8f2f571206cdc4857b8c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Realiza a conversão analógico-digital do sensor LM35 (canal AN2 / RA2) e atualiza a temperatura.  <br /></td></tr>
+<tr class="memitem:a71af216b08554ae483a433e065157a32" id="r_a71af216b08554ae483a433e065157a32"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a71af216b08554ae483a433e065157a32">MATRIZ_AtualizarDisplay</a> (void)</td></tr>
+<tr class="memdesc:a71af216b08554ae483a433e065157a32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualiza o mapa de bits da matriz de LEDs 8x8 (MAX7219).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variáveis</h2></td></tr>
+<tr class="memitem:ae877cae46e10b8f47c1a0fc948af3b5d" id="r_ae877cae46e10b8f47c1a0fc948af3b5d"><td class="memItemLeft">static char&#160;</td><td class="memItemRight"><a class="el" href="#ae877cae46e10b8f47c1a0fc948af3b5d">rxBuffer</a> [6]</td></tr>
+<tr class="memitem:aace95c4ff3f3e8c818cd625039861dc4" id="r_aace95c4ff3f3e8c818cd625039861dc4"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#aace95c4ff3f3e8c818cd625039861dc4">rxIndice</a> = 0U</td></tr>
+<tr class="memitem:a6dc840826e377dd827f806ef6dc8c32a" id="r_a6dc840826e377dd827f806ef6dc8c32a"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a6dc840826e377dd827f806ef6dc8c32a">quadroAberto</a> = false</td></tr>
+<tr class="memitem:abaa230ee3aa35603bc9107f55d624cc0" id="r_abaa230ee3aa35603bc9107f55d624cc0"><td class="memItemLeft">static volatile uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#abaa230ee3aa35603bc9107f55d624cc0">rxFila</a> [<a class="el" href="#a1bf35fbcf3a2013730c82b71f1284249">RX_FILA_TAM</a>]</td></tr>
+<tr class="memitem:a4fca65c52a77388e86b208f3f344a8c4" id="r_a4fca65c52a77388e86b208f3f344a8c4"><td class="memItemLeft">static volatile uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a4fca65c52a77388e86b208f3f344a8c4">rxEntrada</a> = 0U</td></tr>
+<tr class="memitem:ab1c652fcc70b6d604126ae6701895fb1" id="r_ab1c652fcc70b6d604126ae6701895fb1"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ab1c652fcc70b6d604126ae6701895fb1">rxSaida</a> = 0U</td></tr>
+<tr class="memitem:abb6579bb0a12a786cf050b33f7b4ddb2" id="r_abb6579bb0a12a786cf050b33f7b4ddb2"><td class="memItemLeft">static const uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#abb6579bb0a12a786cf050b33f7b4ddb2">FONTE_ANDAR</a> [4][4]</td></tr>
+<tr class="memdesc:abb6579bb0a12a786cf050b33f7b4ddb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mapas de bits (colunas 1 a 4 da matriz) para os algarismos dos andares 0..3.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Implementação da comunicação Bluetooth via EUSART (HC-06), aquisição analógica de temperatura via ADC (LM35 em RA2/AN2) e controle da matriz de LEDs 8x8 via SPI (MAX7219). </p>
+<p>Decisões de arquitetura e implementação:</p><ul>
+<li><b>Desacoplamento da recepção UART:</b> o hardware EUSART do PIC16F1827 possui FIFO de recepção de apenas 2 bytes (<code>RCREG</code>). Para evitar perda de bytes (<em>overrun</em>) enquanto o loop principal executa SPI ou ADC, a ISR de 1 ms (TMR1) drena continuamente o <code>RCREG</code> para uma fila circular de 32 bytes (produtor único na ISR, consumidor único no loop principal);</li>
+<li><b>Formatação sem stdio:</b> a montagem do quadro de telemetria dispensa <code>printf()</code> e <code>sprintf()</code>, utilizando conversão decimal inteira dedicada para economizar memória Flash, RAM e níveis da pilha de hardware;</li>
+<li><b>Aritmética inteira no ADC:</b> a conversão do LM35 (10 mV/°C com Vref = 5,0 V) usa a aproximação racional 39/8 (erro de 0,16%), operando inteiramente em 16 bits sem ponto flutuante;</li>
+<li><b>Mapeamento espelhado da matriz:</b> a transmissão SPI para o MAX7219 inverte a ordem dos dígitos (<span class="tt">8 - col</span>) para compensar a orientação física da placa. </li>
+</ul>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Definições e macros</h2>
+<a id="a0d8d76517c16f90abe4d6528d1912eeb" name="a0d8d76517c16f90abe4d6528d1912eeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d8d76517c16f90abe4d6528d1912eeb">&#9670;&#160;</a></span>MAX7219_REG_DECODE_MODE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX7219_REG_DECODE_MODE&#160;&#160;&#160;0x09U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Modo de decodificação (0x00 = matriz sem decodificação BCD). </p>
+
+</div>
+</div>
+<a id="aa652fa6b6a853ccde3feb8c1a8b7b272" name="aa652fa6b6a853ccde3feb8c1a8b7b272"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa652fa6b6a853ccde3feb8c1a8b7b272">&#9670;&#160;</a></span>MAX7219_REG_DISPLAYTEST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX7219_REG_DISPLAYTEST&#160;&#160;&#160;0x0FU</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Teste de segmentos (0x00 = desativado). </p>
+
+</div>
+</div>
+<a id="a00367f4e17d1b6a4bd8415214dcdaa05" name="a00367f4e17d1b6a4bd8415214dcdaa05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00367f4e17d1b6a4bd8415214dcdaa05">&#9670;&#160;</a></span>MAX7219_REG_INTENSITY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX7219_REG_INTENSITY&#160;&#160;&#160;0x0AU</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Brilho PWM dos LEDs (0x00..0x0F). </p>
+
+</div>
+</div>
+<a id="ab4bd184138f9af2c46c33b671f090c58" name="ab4bd184138f9af2c46c33b671f090c58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4bd184138f9af2c46c33b671f090c58">&#9670;&#160;</a></span>MAX7219_REG_NOOP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX7219_REG_NOOP&#160;&#160;&#160;0x00U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Operação nula (cascateamento). </p>
+
+</div>
+</div>
+<a id="a4ab017589426a0cd9127731c0e7a50f6" name="a4ab017589426a0cd9127731c0e7a50f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ab017589426a0cd9127731c0e7a50f6">&#9670;&#160;</a></span>MAX7219_REG_SCAN_LIMIT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX7219_REG_SCAN_LIMIT&#160;&#160;&#160;0x0BU</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Número de colunas varridas (0x07 = 8 colunas). </p>
+
+</div>
+</div>
+<a id="a48bd4ee5fe3a9d823fdd40300059649d" name="a48bd4ee5fe3a9d823fdd40300059649d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48bd4ee5fe3a9d823fdd40300059649d">&#9670;&#160;</a></span>MAX7219_REG_SHUTDOWN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX7219_REG_SHUTDOWN&#160;&#160;&#160;0x0CU</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Modo de operação (0x01 = operação normal, 0x00 = shutdown). </p>
+
+</div>
+</div>
+<a id="a1bf35fbcf3a2013730c82b71f1284249" name="a1bf35fbcf3a2013730c82b71f1284249"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bf35fbcf3a2013730c82b71f1284249">&#9670;&#160;</a></span>RX_FILA_TAM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RX_FILA_TAM&#160;&#160;&#160;32U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Tamanho da fila circular SPSC de recepção UART (potência de 2). </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="ab17788f7fd7186ff60ba750c18ed9e69" name="ab17788f7fd7186ff60ba750c18ed9e69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab17788f7fd7186ff60ba750c18ed9e69">&#9670;&#160;</a></span>INTERFACE_Inicializar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void INTERFACE_Inicializar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa a interface SPI e configura os registradores do controlador MAX7219. </p>
+<p>Inicializa o periférico SPI (MSSP1) e a interface com o controlador MAX7219.</p>
+<p>Inicializa a comunicação SPI com o controlador MAX7219 e limpa os buffers.</p>
+<p>Coloca CS (RB1) em repouso alto, habilita o módulo MSSP1, desativa modos de teste e decodificação BCD, ajusta varredura para 8 colunas com brilho moderado, sai do modo shutdown, apaga todos os LEDs da matriz e reinicia o parser serial. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_ab17788f7fd7186ff60ba750c18ed9e69_cgraph.svg" width="719" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_ab17788f7fd7186ff60ba750c18ed9e69_icgraph.svg" width="264" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a71af216b08554ae483a433e065157a32" name="a71af216b08554ae483a433e065157a32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71af216b08554ae483a433e065157a32">&#9670;&#160;</a></span>MATRIZ_AtualizarDisplay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MATRIZ_AtualizarDisplay </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atualiza o mapa de bits da matriz de LEDs 8x8 (MAX7219). </p>
+<p>Atualiza o conteúdo visual da matriz de LEDs 8x8 (MAX7219).</p>
+<p>Atualiza a matriz de LEDs 8x8 (MAX7219) com o estado atual do elevador.</p>
+<p>Lê atomicamente o estado de <code>g_elevador</code> e exibe três informações:</p><ul>
+<li><b>Colunas 1 a 4 (índices 0..3):</b> algarismo do último andar detectado (0..3);</li>
+<li><b>Colunas 6 a 8 (bits superiores):</b> seta para cima, seta para baixo ou traço parado;</li>
+<li><b>Coluna 8 (bits 3..0):</b> indicadores individuais dos andares pendentes na fila.</li>
+</ul>
+<p>Ao final, transmite as 8 colunas invertendo a indexação (<span class="tt">8 - col</span>) devido ao espelhamento físico da matriz na placa. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_a71af216b08554ae483a433e065157a32_cgraph.svg" width="732" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_a71af216b08554ae483a433e065157a32_icgraph.svg" width="279" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aed5197e05ac80a3815c169113fe2953d" name="aed5197e05ac80a3815c169113fe2953d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed5197e05ac80a3815c169113fe2953d">&#9670;&#160;</a></span>MAX7219_Escrever()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MAX7219_Escrever </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>reg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>dado</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Envia um comando de 16 bits (endereço de registrador + dado) ao MAX7219. </p>
+<p>Mantém CS/LOAD (RB1) em nível baixo durante os dois bytes e gera borda de subida ao final para carregar o registrador de deslocamento interno do controlador. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reg</td><td>Endereço do registrador interno do MAX7219. </td></tr>
+    <tr><td class="paramname">dado</td><td>Valor de 8 bits a ser escrito no registrador. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_aed5197e05ac80a3815c169113fe2953d_cgraph.svg" width="514" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_aed5197e05ac80a3815c169113fe2953d_icgraph.svg" width="463" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="af3e9f0d2b8c8f2f571206cdc4857b8c4" name="af3e9f0d2b8c8f2f571206cdc4857b8c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3e9f0d2b8c8f2f571206cdc4857b8c4">&#9670;&#160;</a></span>SENSORES_AtualizarTemperatura()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SENSORES_AtualizarTemperatura </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Realiza a conversão analógico-digital do sensor LM35 (canal AN2 / RA2) e atualiza a temperatura. </p>
+<p>Realiza leitura ADC (10 bits) do sensor LM35 em RA2/AN2 e atualiza a temperatura.</p>
+<p>Executa a conversão ADC do sensor LM35 (canal AN2 / RA2) e atualiza a temperatura.</p>
+<p>Atualiza <code>g_elevador.temperaturaDeciC</code> em décimos de grau Celsius (saturado em 999, equivalente a 99,9 °C, para compatibilidade com o formato <code>"TTT.T"</code>). Com Vref = 5,0 V, ADC de 10 bits (4,883 mV/LSB) e escala do LM35 de 10 mV/°C, cada LSB equivale a 0,4883 °C (4,883 décimos). A aproximação <span class="tt">(ADC * 39) &gt;&gt; 3</span> multiplica por 4,875 (erro &lt; 0,2%) sem estourar 16 bits (<span class="tt">1023 * 39 = 39897</span>). </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_af3e9f0d2b8c8f2f571206cdc4857b8c4_cgraph.svg" width="428" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_af3e9f0d2b8c8f2f571206cdc4857b8c4_icgraph.svg" width="332" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aed1b60a5db9b2ebbbd88d98899462e8c" name="aed1b60a5db9b2ebbbd88d98899462e8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed1b60a5db9b2ebbbd88d98899462e8c">&#9670;&#160;</a></span>SERIAL_EnviarTelemetria()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SERIAL_EnviarTelemetria </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Transmite o quadro periódico de telemetria <code>"$A,D,M,HHH,VV.V,TTT.T\r"</code> a cada 300 ms. </p>
+<p>Captura fotografia atômica de <code>g_elevador</code> e transmite telemetria serial.</p>
+<p>Formata e transmite o pacote de telemetria <code>"$A,D,M,HHH,VV.V,TTT.T\r"</code> a cada 300 ms.</p>
+<p>Copia os campos compartilhados de <code>g_elevador</code> dentro de uma seção crítica curta (<code>GIE</code> = 0) para garantir coerência temporal entre posição, velocidade e estado, e envia os campos formatados pela EUSART sem utilizar bibliotecas pesadas. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_aed1b60a5db9b2ebbbd88d98899462e8c_cgraph.svg" width="563" height="60"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_aed1b60a5db9b2ebbbd88d98899462e8c_icgraph.svg" width="280" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ace42e3aafc99e72655f9dc296d82e1ca" name="ace42e3aafc99e72655f9dc296d82e1ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace42e3aafc99e72655f9dc296d82e1ca">&#9670;&#160;</a></span>SERIAL_EscreverNumero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SERIAL_EscreverNumero </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>valor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>digitos</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converte um inteiro sem sinal em caracteres ASCII com zeros à esquerda e transmite pela EUSART. </p>
+<p>Substitui <code>sprintf()</code> para poupar memória Flash, utilizando um buffer local de 5 caracteres. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">valor</td><td>Valor inteiro sem sinal a ser convertido. </td></tr>
+    <tr><td class="paramname">digitos</td><td>Quantidade de dígitos decimais a formatar e transmitir (1..5). </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_ace42e3aafc99e72655f9dc296d82e1ca_cgraph.svg" width="343" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_ace42e3aafc99e72655f9dc296d82e1ca_icgraph.svg" width="502" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a31638cce55ae9f482cb885775faa968f" name="a31638cce55ae9f482cb885775faa968f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31638cce55ae9f482cb885775faa968f">&#9670;&#160;</a></span>SERIAL_ProcessarRecepcao()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SERIAL_ProcessarRecepcao </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consome os bytes acumulados na fila circular e interpreta comandos <code>"$OD\r"</code>. </p>
+<p>Consome os bytes drenados da EUSART pela ISR de 1 ms e interpreta comandos.</p>
+<p>Consome os bytes acumulados na fila circular e interpreta quadros <code>"$OD\r"</code>.</p>
+<p>Sincroniza no caractere inicial <code>'$'</code>, armazena origem (<code>'0'</code>..'3') e destino (<code>'0'</code>..'3'), e ao receber <code>'\r</code> ' valida o quadro antes de enfileirar o pedido no módulo de controle via <a class="el" href="projeto__config_8h.html#ab34a27648d622b31084bca4161a56b22" title="Valida e insere uma nova chamada (&quot;$OD&quot;) na fila compactada de solicitações.">CONTROLE_AdicionarSolicitacao()</a> (caso origem != destino). Quadros malformados ou maiores que o buffer são descartados. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_a31638cce55ae9f482cb885775faa968f_cgraph.svg" width="470" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_a31638cce55ae9f482cb885775faa968f_icgraph.svg" width="300" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a2aa42cea2b16638a71fb365ed4a20f2d" name="a2aa42cea2b16638a71fb365ed4a20f2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2aa42cea2b16638a71fb365ed4a20f2d">&#9670;&#160;</a></span>SERIAL_Tick1ms()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SERIAL_Tick1ms </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gancho de 1 ms chamado pela ISR do TMR1 para drenar o hardware da EUSART. </p>
+<p>Gancho de 1 ms executado dentro da ISR do TMR1 para drenar a recepção UART.</p>
+<p>Transfere imediatamente qualquer byte pendente em <code>RCREG</code> para a fila circular, impedindo erro de overrun (<code>OERR</code>) mesmo que o loop principal sofra atrasos. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_a2aa42cea2b16638a71fb365ed4a20f2d_cgraph.svg" width="334" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_a2aa42cea2b16638a71fb365ed4a20f2d_icgraph.svg" width="354" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a5e1fdf6960ddcf3b426d2de7f3e87d69" name="a5e1fdf6960ddcf3b426d2de7f3e87d69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e1fdf6960ddcf3b426d2de7f3e87d69">&#9670;&#160;</a></span>SPI_TransferirByte()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t SPI_TransferirByte </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>dado</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfere 1 byte full-duplex pelo periférico MSSP1 (SPI Modo 0 a 1 MHz). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dado</td><td>Byte a ser transmitido pelo barramento SPI. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Byte recebido simultaneamente durante a troca SPI. </dd></dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_a5e1fdf6960ddcf3b426d2de7f3e87d69_cgraph.svg" width="330" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="comunicacao__interface_8c_a5e1fdf6960ddcf3b426d2de7f3e87d69_icgraph.svg" width="642" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variáveis</h2>
+<a id="abb6579bb0a12a786cf050b33f7b4ddb2" name="abb6579bb0a12a786cf050b33f7b4ddb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb6579bb0a12a786cf050b33f7b4ddb2">&#9670;&#160;</a></span>FONTE_ANDAR</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const uint8_t FONTE_ANDAR[4][4]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                                 = {</div>
+<div class="line">    {0x3EU, 0x41U, 0x41U, 0x3EU},       </div>
+<div class="line">    {0x00U, 0x21U, 0x7FU, 0x01U},       </div>
+<div class="line">    {0x43U, 0x85U, 0x89U, 0x71U},       </div>
+<div class="line">    {0x42U, 0x81U, 0x91U, 0x6EU}        </div>
+<div class="line">}</div>
+</div><!-- fragment -->
+<p>Mapas de bits (colunas 1 a 4 da matriz) para os algarismos dos andares 0..3. </p>
+<p>Guardados na memória Flash (<code>const</code>) para preservar a RAM do PIC16F1827. </p>
+
+</div>
+</div>
+<a id="a6dc840826e377dd827f806ef6dc8c32a" name="a6dc840826e377dd827f806ef6dc8c32a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dc840826e377dd827f806ef6dc8c32a">&#9670;&#160;</a></span>quadroAberto</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool quadroAberto = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Indica se o delimitador inicial '$' já foi lido (<code>true</code>). </p>
+
+</div>
+</div>
+<a id="ae877cae46e10b8f47c1a0fc948af3b5d" name="ae877cae46e10b8f47c1a0fc948af3b5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae877cae46e10b8f47c1a0fc948af3b5d">&#9670;&#160;</a></span>rxBuffer</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char rxBuffer[6]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Buffer do parser do quadro de comando "$OD\r" (acumula caracteres entre '$' e '\r'). </p>
+
+</div>
+</div>
+<a id="a4fca65c52a77388e86b208f3f344a8c4" name="a4fca65c52a77388e86b208f3f344a8c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fca65c52a77388e86b208f3f344a8c4">&#9670;&#160;</a></span>rxEntrada</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t rxEntrada = 0U</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Índice de inserção na fila circular (produtor único: ISR do TMR1 em <a class="el" href="#a2aa42cea2b16638a71fb365ed4a20f2d" title="Gancho de 1 ms chamado pela ISR do TMR1 para drenar o hardware da EUSART.">SERIAL_Tick1ms()</a>). </p>
+
+</div>
+</div>
+<a id="abaa230ee3aa35603bc9107f55d624cc0" name="abaa230ee3aa35603bc9107f55d624cc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abaa230ee3aa35603bc9107f55d624cc0">&#9670;&#160;</a></span>rxFila</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t rxFila[<a class="el" href="#a1bf35fbcf3a2013730c82b71f1284249">RX_FILA_TAM</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Fila circular (ring buffer) SPSC para desacoplar a ISR de 1 ms do loop principal. </p>
+
+</div>
+</div>
+<a id="aace95c4ff3f3e8c818cd625039861dc4" name="aace95c4ff3f3e8c818cd625039861dc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aace95c4ff3f3e8c818cd625039861dc4">&#9670;&#160;</a></span>rxIndice</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t rxIndice = 0U</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Posição de escrita atual em <code>rxBuffer</code>. </p>
+
+</div>
+</div>
+<a id="ab1c652fcc70b6d604126ae6701895fb1" name="ab1c652fcc70b6d604126ae6701895fb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1c652fcc70b6d604126ae6701895fb1">&#9670;&#160;</a></span>rxSaida</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t rxSaida = 0U</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Índice de leitura na fila circular (consumidor único: loop principal em <a class="el" href="#a31638cce55ae9f482cb885775faa968f" title="Consome os bytes acumulados na fila circular e interpreta comandos &quot;$OD\r&quot;.">SERIAL_ProcessarRecepcao()</a>). </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_6286491e856e3205d098fb0ccfb9532f.html">elevador_grupo1.X</a></li><li class="navelem"><a href="comunicacao__interface_8c.html">comunicacao_interface.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<map id="MATRIZ_AtualizarDisplay" name="MATRIZ_AtualizarDisplay">
+<area shape="rect" id="Node000001" title="Atualiza o conteúdo visual da matriz de LEDs 8x8 (MAX7219)." alt="" coords="5,5,176,30"/>
+<area shape="rect" id="Node000002" href="$comunicacao__interface_8c.html#aed5197e05ac80a3815c169113fe2953d" title="Envia um comando de 16 bits (endereço de registrador + dado) ao MAX7219." alt="" coords="224,5,360,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,15,211,18,206,18,176,20"/>
+<area shape="rect" id="Node000003" href="$comunicacao__interface_8c.html#a5e1fdf6960ddcf3b426d2de7f3e87d69" title="Transfere 1 byte full&#45;duplex pelo periférico MSSP1 (SPI Modo 0 a 1 MHz)." alt="" coords="408,5,538,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="360,15,395,18,390,18,360,20"/>
+<area shape="rect" id="Node000004" href="$spi1_8c.html#ae07af4d41776972ec7a7691cec4ca0c4" title=" " alt="" coords="586,5,727,30"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="539,15,574,18,568,18,539,20"/>
+</map>

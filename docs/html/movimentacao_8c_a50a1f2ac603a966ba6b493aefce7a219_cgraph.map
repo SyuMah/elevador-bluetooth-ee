@@ -1,0 +1,16 @@
+<map id="Movimentacao_Parar" name="Movimentacao_Parar">
+<area shape="rect" id="Node000001" title="Interrompe o movimento aplicando freio curto (duty = 0)." alt="" coords="5,80,150,105"/>
+<area shape="rect" id="Node000002" href="$movimentacao_8c.html#a33e104ecfe5054ab48e137dd258dd264" title="Núcleo comum de acionamento do motor com intertravamentos de segurança." alt="" coords="198,80,295,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,90,184,91,179,93,151,95"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#ae386c2c42a230543a1c13f91594f55c8" title="Zera o ciclo útil do PWM3 e coloca o motor em estado parado." alt="" coords="390,5,512,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="272,77,342,46,386,34,381,36,344,51,274,82"/>
+<area shape="rect" id="Node000004" href="$pwm3_8c.html#af9c974bd4a79b9c6c982df94f9eb8508" title=" " alt="" coords="606,31,762,55"/>
+<area shape="poly" id="edge7_Node000002_Node000004" title=" " alt="" coords="295,84,592,51,589,55,296,90"/>
+<area shape="rect" id="Node000005" href="$movimentacao_8c.html#a3bf1dee4d790fa11123c4905b4059bb3" title="Zera os acumuladores do bloco de velocidade na partida ou parada do motor." alt="" coords="343,104,558,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="295,95,330,102,325,102,296,101"/>
+<area shape="rect" id="Node000006" href="$movimentacao_8c.html#a9cf2880de68c577fff79e1c4cf914a27" title="Incorpora ao contador s_pulsos os pulsos acumulados no TMR0 desde a última leitura." alt="" coords="368,153,534,178"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="270,103,344,138,373,149,367,149,342,143,269,108"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="512,22,594,33,588,33,512,27"/>
+<area shape="rect" id="Node000007" href="$tmr0_8c.html#a091fd68f48dfccc6890ab47872b0e551" title=" " alt="" coords="620,153,748,178"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="534,163,607,166,602,166,534,168"/>
+</map>

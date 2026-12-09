@@ -1,0 +1,7 @@
+<map id="elevador_grupo1.X/movimentacao.h" name="elevador_grupo1.X/movimentacao.h">
+<area shape="rect" id="Node000001" title="Interface pública do módulo de movimentação, sensoriamento e odometria do elevador (PIC16F1827)." alt="" coords="89,5,317,30"/>
+<area shape="rect" id="Node000002" href="$main_8c.html" title="Arquivo principal de inicialização, alocação de estado global e superloop cooperativo do sistema Elev..." alt="" coords="5,78,177,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,38,111,80,108,75,169,39"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html" title="Implementação do controle da ponte H (TB6612FNG), leitura dos sensores Hall (A3144),..." alt="" coords="201,78,429,103"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,36,299,77,294,77,234,41"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="CONTROLE_Inicializar" name="CONTROLE_Inicializar">
+<area shape="rect" id="Node000001" title="Inicializa a fila de solicitações, limpa indicadores e posiciona a máquina de estados em repouso." alt="" coords="103,5,258,30"/>
+<area shape="rect" id="Node000002" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,5,55,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,18,55,20,55,15,90,17"/>
+</map>

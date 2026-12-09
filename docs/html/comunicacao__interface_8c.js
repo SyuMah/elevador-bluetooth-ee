@@ -1,0 +1,26 @@
+var comunicacao__interface_8c =
+[
+    [ "MAX7219_REG_DECODE_MODE", "comunicacao__interface_8c.html#a0d8d76517c16f90abe4d6528d1912eeb", null ],
+    [ "MAX7219_REG_DISPLAYTEST", "comunicacao__interface_8c.html#aa652fa6b6a853ccde3feb8c1a8b7b272", null ],
+    [ "MAX7219_REG_INTENSITY", "comunicacao__interface_8c.html#a00367f4e17d1b6a4bd8415214dcdaa05", null ],
+    [ "MAX7219_REG_NOOP", "comunicacao__interface_8c.html#ab4bd184138f9af2c46c33b671f090c58", null ],
+    [ "MAX7219_REG_SCAN_LIMIT", "comunicacao__interface_8c.html#a4ab017589426a0cd9127731c0e7a50f6", null ],
+    [ "MAX7219_REG_SHUTDOWN", "comunicacao__interface_8c.html#a48bd4ee5fe3a9d823fdd40300059649d", null ],
+    [ "RX_FILA_TAM", "comunicacao__interface_8c.html#a1bf35fbcf3a2013730c82b71f1284249", null ],
+    [ "INTERFACE_Inicializar", "comunicacao__interface_8c.html#ab17788f7fd7186ff60ba750c18ed9e69", null ],
+    [ "MATRIZ_AtualizarDisplay", "comunicacao__interface_8c.html#a71af216b08554ae483a433e065157a32", null ],
+    [ "MAX7219_Escrever", "comunicacao__interface_8c.html#aed5197e05ac80a3815c169113fe2953d", null ],
+    [ "SENSORES_AtualizarTemperatura", "comunicacao__interface_8c.html#af3e9f0d2b8c8f2f571206cdc4857b8c4", null ],
+    [ "SERIAL_EnviarTelemetria", "comunicacao__interface_8c.html#aed1b60a5db9b2ebbbd88d98899462e8c", null ],
+    [ "SERIAL_EscreverNumero", "comunicacao__interface_8c.html#ace42e3aafc99e72655f9dc296d82e1ca", null ],
+    [ "SERIAL_ProcessarRecepcao", "comunicacao__interface_8c.html#a31638cce55ae9f482cb885775faa968f", null ],
+    [ "SERIAL_Tick1ms", "comunicacao__interface_8c.html#a2aa42cea2b16638a71fb365ed4a20f2d", null ],
+    [ "SPI_TransferirByte", "comunicacao__interface_8c.html#a5e1fdf6960ddcf3b426d2de7f3e87d69", null ],
+    [ "FONTE_ANDAR", "comunicacao__interface_8c.html#abb6579bb0a12a786cf050b33f7b4ddb2", null ],
+    [ "quadroAberto", "comunicacao__interface_8c.html#a6dc840826e377dd827f806ef6dc8c32a", null ],
+    [ "rxBuffer", "comunicacao__interface_8c.html#ae877cae46e10b8f47c1a0fc948af3b5d", null ],
+    [ "rxEntrada", "comunicacao__interface_8c.html#a4fca65c52a77388e86b208f3f344a8c4", null ],
+    [ "rxFila", "comunicacao__interface_8c.html#abaa230ee3aa35603bc9107f55d624cc0", null ],
+    [ "rxIndice", "comunicacao__interface_8c.html#aace95c4ff3f3e8c818cd625039861dc4", null ],
+    [ "rxSaida", "comunicacao__interface_8c.html#ab1c652fcc70b6d604126ae6701895fb1", null ]
+];

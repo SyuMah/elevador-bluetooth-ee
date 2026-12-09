@@ -1,0 +1,14 @@
+<map id="CMP2_SetInterruptHandler" name="CMP2_SetInterruptHandler">
+<area shape="rect" id="Node000001" title=" " alt="" coords="488,31,667,55"/>
+<area shape="rect" id="Node000002" href="$cmp2_8c.html#a6e9b9e6aa4b7a2aad99d146769cd740a" title=" " alt="" coords="318,5,431,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="470,30,431,27,431,22,475,30"/>
+<area shape="rect" id="Node000005" href="$movimentacao_8c.html#a1038b58603a1c2c40529a97b716b6e9b" title="Inicializa o módulo de movimentação após SYSTEM_Initialize()." alt="" coords="309,55,440,79"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="475,55,441,62,440,57,470,56"/>
+<area shape="rect" id="Node000003" href="$mcc_8c.html#a5e8391114a0cf91ac20002be25e3d352" title=" " alt="" coords="118,5,246,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,18,247,20,246,15,306,17"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,31,55,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="100,33,56,42,55,36,104,29"/>
+<area shape="rect" id="Node000006" href="$movimentacao_8c.html#a59256c3eb504a3d669b9bc5546ad36d4" title="Wrapper do contrato global para inicialização do hardware de movimentação." alt="" coords="103,55,261,79"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="291,67,262,70,262,64,296,67"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="85,53,55,50,55,44,90,51"/>
+</map>

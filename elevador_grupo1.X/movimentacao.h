@@ -1,28 +1,28 @@
 /**
  * @file movimentacao.h
- * @brief Interface p˙blica do mÛdulo de movimentaÁ„o, sensoriamento e odometria do elevador (PIC16F1827).
- * @details Centraliza o controle de baixo nÌvel da ponte H (TB6612FNG), a leitura dos
- *          sensores Hall de andar (A3144) e a contagem do encoder Ûptico em hardware.
+ * @brief Interface p√∫blica do m√≥dulo de movimenta√ß√£o, sensoriamento e odometria do elevador (PIC16F1827).
+ * @details Centraliza o controle de baixo n√≠vel da ponte H (TB6612FNG), a leitura dos
+ *          sensores Hall de andar (A3144) e a contagem do encoder √≥ptico em hardware.
  *
- *          **Ownership de perifÈricos (acesso exclusivo deste mÛdulo):**
+ *          **Ownership de perif√©ricos (acesso exclusivo deste m√≥dulo):**
  *          - Ponte H: PWM3 em RA3 (velocidade) e IO_RA7 (sentido Dir);
  *          - Sensores Hall: S1/S2 por IOC (RB0/RB3) e S3/S4 por comparadores (CMP1/CMP2);
  *          - Encoder: pulso externo em RA4/T0CKI contado em hardware pelo TMR0 (8 bits).
  *
- *          **Regras de integraÁ„o com os demais mÛdulos:**
- *          - Nenhum outro mÛdulo deve escrever diretamente em PWM3, RA7, TMR0, CMP1/CMP2
- *            ou nas interrupÁıes IOC de RB0/RB3;
- *          - Vari·veis de 16 bits devem ser lidas apenas pelos getters ou Movimentacao_GetSnapshot()
- *            para garantir leitura atÙmica contra preempÁ„o de ISR;
+ *          **Regras de integra√ß√£o com os demais m√≥dulos:**
+ *          - Nenhum outro m√≥dulo deve escrever diretamente em PWM3, RA7, TMR0, CMP1/CMP2
+ *            ou nas interrup√ß√µes IOC de RB0/RB3;
+ *          - Vari√°veis de 16 bits devem ser lidas apenas pelos getters ou Movimentacao_GetSnapshot()
+ *            para garantir leitura at√¥mica contra preemp√ß√£o de ISR;
  *          - Os campos de @c g_elevador espelhados por Movimentacao_Atualizar() (@c ultimoAndar,
- *            @c pulsosEncoder, @c posicaoMm, @c velocidadeDeciMmS e @c direcaoAtual) s„o somente-leitura
- *            para o restante da aplicaÁ„o;
- *          - Este mÛdulo nunca altera @c estadoAtual, @c andarDestinoAtual, @c mascaraParadas
+ *            @c pulsosEncoder, @c posicaoMm, @c velocidadeDeciMmS e @c direcaoAtual) s√£o somente-leitura
+ *            para o restante da aplica√ß√£o;
+ *          - Este m√≥dulo nunca altera @c estadoAtual, @c andarDestinoAtual, @c mascaraParadas
  *            nem @c temperaturaDeciC em @c g_elevador.
  *
- *          **Mapeamento elÈtrico (placa ElevadorPlaca.SchDoc):**
- *          - S1  | RB0 | IOC (IOCBF0), coletor aberto do A3144 ativo em nÌvel baixo;
- *          - S2  | RB3 | IOC (IOCBF3), coletor aberto do A3144 ativo em nÌvel baixo;
+ *          **Mapeamento el√©trico (placa ElevadorPlaca.SchDoc):**
+ *          - S1  | RB0 | IOC (IOCBF0), coletor aberto do A3144 ativo em n√≠vel baixo;
+ *          - S2  | RB3 | IOC (IOCBF3), coletor aberto do A3144 ativo em n√≠vel baixo;
  *          - S3  | RA0 | CMP1 (C1IN0- vs FVR 2x = 2,048 V), ativo => MC1OUT = 1;
  *          - S4  | RA1 | CMP2 (C2IN1- vs FVR 2x = 2,048 V), ativo => MC2OUT = 1;
  *          - PWM | RA3 | CCP3/PWM3 (TMR2, PR2 = 255, Fosc = 8 MHz => 10 bits @ 7,81 kHz);
@@ -43,10 +43,10 @@
 
 /**
  * @def MOV_REGISTRAR_TMR4_PROPRIO
- * @brief Controla o registro autom·tico da base de tempo de 1 ms no TMR4.
+ * @brief Controla o registro autom√°tico da base de tempo de 1 ms no TMR4.
  * @details O driver do TMR4 gerado pelo MCC suporta apenas um ponteiro de callback;
  *          manter em @c 0U permite que o @c main.c encadeie Movimentacao_Tick1ms() junto
- *          com outras tarefas periÛdicas sem sobrescrever handlers.
+ *          com outras tarefas peri√≥dicas sem sobrescrever handlers.
  */
 #ifndef MOV_REGISTRAR_TMR4_PROPRIO
 #define MOV_REGISTRAR_TMR4_PROPRIO  0U  /**< 0 = chamado externamente; 1 = registra no Init. */
@@ -57,18 +57,18 @@
  * ============================================================================ */
 
 /**
- * @brief Estrutura de retrato instant‚neo dos dados de movimentaÁ„o.
- * @details Permite copiar todos os campos de estado, posiÁ„o e velocidade dentro de uma
- *          ˙nica seÁ„o crÌtica (GIE = 0), evitando inconsistÍncias entre bytes caso uma
- *          interrupÁ„o de sensor ou timer ocorra durante a montagem da telemetria.
+ * @brief Estrutura de retrato instant√¢neo dos dados de movimenta√ß√£o.
+ * @details Permite copiar todos os campos de estado, posi√ß√£o e velocidade dentro de uma
+ *          √∫nica se√ß√£o cr√≠tica (GIE = 0), evitando inconsist√™ncias entre bytes caso uma
+ *          interrup√ß√£o de sensor ou timer ocorra durante a montagem da telemetria.
  */
 typedef struct {
-    uint8_t  ultimoAndar;        /**< ⁄ltimo andar detectado (0..3) - campo A da telemetria. */
+    uint8_t  ultimoAndar;        /**< √öltimo andar detectado (0..3) - campo A da telemetria. */
     uint8_t  estadoMotor;        /**< Estado do motor: 0 = parado, 2 = descendo, 3 = subindo - campo M. */
     uint8_t  posicaoMm;          /**< Altura estimada em mm (0..180) - campo HHH. */
     uint16_t velocidadeDeciMmS;  /**< Velocidade em 0,1 mm/s (0..511) - campo VV.V. */
     uint16_t pulsos;             /**< Contagem acumulada do encoder (0..215 bordas). */
-    bool     referenciado;       /**< Indica se S1 calibrou o zero fÌsico do percurso (true). */
+    bool     referenciado;       /**< Indica se S1 calibrou o zero f√≠sico do percurso (true). */
 } MovimentacaoSnapshot_t;
 
 /* ============================================================================
@@ -76,28 +76,28 @@ typedef struct {
  * ============================================================================ */
 
 /**
- * @brief Inicializa o hardware de movimentaÁ„o e vincula os eventos de sensor ao MCC.
- * @details Aguarda o assentamento da tens„o de referÍncia FVR (~100 us) antes de ler
+ * @brief Inicializa o hardware de movimenta√ß√£o e vincula os eventos de sensor ao MCC.
+ * @details Aguarda o assentamento da tens√£o de refer√™ncia FVR (~100 us) antes de ler
  *          os comparadores, zera PWM3 e Dir, registra os callbacks das ISRs dos sensores
  *          (IOCBF0, IOCBF3, CMP1 e CMP2) e realiza uma leitura inicial de S1..S4 para
- *          verificar se a cabine j· parte referenciada no tÈrreo.
+ *          verificar se a cabine j√° parte referenciada no t√©rreo.
  */
 void Movimentacao_Init(void);
 
 /**
- * @brief Gancho de 1 ms executado em contexto de interrupÁ„o (TMR4).
- * @details Incrementa o relÛgio interno do mÛdulo e sincroniza a diferenÁa de contagem
+ * @brief Gancho de 1 ms executado em contexto de interrup√ß√£o (TMR4).
+ * @details Incrementa o rel√≥gio interno do m√≥dulo e sincroniza a diferen√ßa de contagem
  *          do TMR0 antes que ocorra overflow de 8 bits, mantendo ativa a janela de
- *          inÈrcia apÛs o corte do motor e a base de tempo do c·lculo de velocidade.
+ *          in√©rcia ap√≥s o corte do motor e a base de tempo do c√°lculo de velocidade.
  */
 void Movimentacao_Tick1ms(void);
 
 /**
- * @brief Tarefa periÛdica n„o-bloqueante chamada a cada iteraÁ„o do loop principal.
- * @details Executa trÍs etapas:
- *          1. Captura atÙmica dos contadores das ISRs e verificaÁ„o redundante por polling dos fins de curso;
- *          2. Convers„o inteira de pulsos para milÌmetros e velocidade (0,1 mm/s) fora da seÁ„o crÌtica;
- *          3. PublicaÁ„o segura dos resultados na estrutura global @c g_elevador.
+ * @brief Tarefa peri√≥dica n√£o-bloqueante chamada a cada itera√ß√£o do loop principal.
+ * @details Executa tr√™s etapas:
+ *          1. Captura at√¥mica dos contadores das ISRs e verifica√ß√£o redundante por polling dos fins de curso;
+ *          2. Convers√£o inteira de pulsos para mil√≠metros e velocidade (0,1 mm/s) fora da se√ß√£o cr√≠tica;
+ *          3. Publica√ß√£o segura dos resultados na estrutura global @c g_elevador.
  */
 void Movimentacao_Atualizar(void);
 
@@ -106,10 +106,10 @@ void Movimentacao_Atualizar(void);
  * ============================================================================ */
 
 /**
- * @brief Aciona o motor no sentido solicitado aplicando o ciclo ˙til PWM_DUTY_PADRAO.
- * @details Valida intertravamentos antes de energizar: recusa revers„o direta com o motor
- *          em movimento e bloqueia partida contra fins de curso j· ativos (S4 subindo ou
- *          S1 descendo). O tempo morto de 500 ms na invers„o deve ser garantido antes.
+ * @brief Aciona o motor no sentido solicitado aplicando o ciclo √∫til PWM_DUTY_PADRAO.
+ * @details Valida intertravamentos antes de energizar: recusa revers√£o direta com o motor
+ *          em movimento e bloqueia partida contra fins de curso j√° ativos (S4 subindo ou
+ *          S1 descendo). O tempo morto de 500 ms na invers√£o deve ser garantido antes.
  * @param subir Sentido de acionamento (@c true para subir, @c false para descer).
  * @return @c true se o acionamento foi aceito e iniciado; @c false se recusado por intertravamento.
  */
@@ -118,17 +118,17 @@ bool Movimentacao_Mover(bool subir);
 /**
  * @brief Interrompe o movimento aplicando freio curto (short brake) na ponte H.
  * @details Carrega duty cycle 0 no PWM3 mantendo o pino Dir inalterado e abre a janela
- *          de inÈrcia (50 ms) para contabilizar o deslizamento residual da cabine.
+ *          de in√©rcia (50 ms) para contabilizar o deslizamento residual da cabine.
  */
 void Movimentacao_Parar(void);
 
 /**
- * @brief Define o andar de destino para parada imediata via interrupÁ„o de hardware.
+ * @brief Define o andar de destino para parada imediata via interrup√ß√£o de hardware.
  * @details Quando o sensor Hall correspondente disparar, a ISR corta o PWM antes mesmo
- *          de retornar ao loop principal. Se a cabine j· estiver sobre o sensor, para
- *          imediatamente e sinaliza chegada; o alvo È limpo apÛs o primeiro disparo.
- * @param andar Õndice do andar de destino (0..3).
- * @return @c true se o andar-alvo for v·lido e configurado; @c false caso contr·rio.
+ *          de retornar ao loop principal. Se a cabine j√° estiver sobre o sensor, para
+ *          imediatamente e sinaliza chegada; o alvo √© limpo ap√≥s o primeiro disparo.
+ * @param andar √çndice do andar de destino (0..3).
+ * @return @c true se o andar-alvo for v√°lido e configurado; @c false caso contr√°rio.
  */
 bool Movimentacao_DefinirAndarAlvo(uint8_t andar);
 
@@ -139,19 +139,19 @@ void Movimentacao_LimparAndarAlvo(void);
 
 /**
  * @brief Retorna o andar-alvo configurado atualmente.
- * @return Õndice do andar-alvo (0..3) ou @c ANDAR_INVALIDO se n„o houver alvo.
+ * @return √çndice do andar-alvo (0..3) ou @c ANDAR_INVALIDO se n√£o houver alvo.
  */
 uint8_t Movimentacao_GetAndarAlvo(void);
 
 /**
- * @brief LÍ e limpa de forma atÙmica a flag de chegada ao andar-alvo.
- * @return @c true uma ˙nica vez apÛs a ISR (ou Movimentacao_DefinirAndarAlvo()) confirmar parada; @c false caso contr·rio.
+ * @brief L√™ e limpa de forma at√¥mica a flag de chegada ao andar-alvo.
+ * @return @c true uma √∫nica vez ap√≥s a ISR (ou Movimentacao_DefinirAndarAlvo()) confirmar parada; @c false caso contr√°rio.
  */
 bool Movimentacao_ConsumirChegada(void);
 
 /**
- * @brief LÍ e limpa de forma atÙmica a flag de parada por proteÁ„o de fim de curso.
- * @return @c true uma ˙nica vez se o motor foi cortado por atingir S1 descendo ou S4 subindo; @c false caso contr·rio.
+ * @brief L√™ e limpa de forma at√¥mica a flag de parada por prote√ß√£o de fim de curso.
+ * @return @c true uma √∫nica vez se o motor foi cortado por atingir S1 descendo ou S4 subindo; @c false caso contr√°rio.
  */
 bool Movimentacao_ConsumirParadaProtecao(void);
 
@@ -160,58 +160,58 @@ bool Movimentacao_ConsumirParadaProtecao(void);
  * ============================================================================ */
 
 /**
- * @brief LÍ o estado lÛgico instant‚neo do sensor Hall de um andar especÌfico (0..3).
- * @details Consulta o nÌvel digital de RB0/RB3 para S1/S2 e a saÌda dos comparadores
+ * @brief L√™ o estado l√≥gico instant√¢neo do sensor Hall de um andar espec√≠fico (0..3).
+ * @details Consulta o n√≠vel digital de RB0/RB3 para S1/S2 e a sa√≠da dos comparadores
  *          CMP1/CMP2 para S3/S4.
- * @param andar Õndice do andar a ser verificado (0..3).
- * @return @c true quando o Ìm„ est· sobre o sensor; @c false caso contr·rio.
+ * @param andar √çndice do andar a ser verificado (0..3).
+ * @return @c true quando o √≠m√£ est√° sobre o sensor; @c false caso contr√°rio.
  */
 bool Movimentacao_SensorAtivo(uint8_t andar);
 
 /**
- * @brief Verifica diretamente se o sensor do tÈrreo (S1 em RB0) est· ativo.
- * @return @c true se S1 estiver ativo; @c false caso contr·rio.
+ * @brief Verifica diretamente se o sensor do t√©rreo (S1 em RB0) est√° ativo.
+ * @return @c true se S1 estiver ativo; @c false caso contr√°rio.
  */
 bool Movimentacao_S1Ativo(void);
 
 /**
  * @brief Varre os quatro sensores Hall e identifica o andar atual da cabine.
- * @return Õndice do andar ativo (0..3) ou @c ANDAR_INVALIDO caso a cabine esteja em tr‚nsito entre andares.
+ * @return √çndice do andar ativo (0..3) ou @c ANDAR_INVALIDO caso a cabine esteja em tr√¢nsito entre andares.
  */
 uint8_t Movimentacao_AndarPeloSensor(void);
 
 /**
- * @brief Indica se o motor est· em movimento.
- * @return @c true enquanto o motor estiver energizado (subindo ou descendo); @c false caso contr·rio.
+ * @brief Indica se o motor est√° em movimento.
+ * @return @c true enquanto o motor estiver energizado (subindo ou descendo); @c false caso contr√°rio.
  */
 bool Movimentacao_EmMovimento(void);
 
 /**
- * @brief Indica se o zero de posiÁ„o j· foi calibrado pela passagem em S1.
- * @return @c true se a cabine j· estiver referenciada; @c false caso contr·rio.
+ * @brief Indica se o zero de posi√ß√£o j√° foi calibrado pela passagem em S1.
+ * @return @c true se a cabine j√° estiver referenciada; @c false caso contr√°rio.
  */
 bool Movimentacao_Referenciado(void);
 
 /**
- * @brief Retorna o Ìndice do ˙ltimo andar detectado pelos sensores Hall.
- * @return Õndice do ˙ltimo andar detectado (0..3).
+ * @brief Retorna o √≠ndice do √∫ltimo andar detectado pelos sensores Hall.
+ * @return √çndice do √∫ltimo andar detectado (0..3).
  */
 uint8_t Movimentacao_GetUltimoAndar(void);
 
 /**
- * @brief Retorna a altura calculada da cabine em milÌmetros.
- * @return PosiÁ„o vertical estimada em milÌmetros (0..180).
+ * @brief Retorna a altura calculada da cabine em mil√≠metros.
+ * @return Posi√ß√£o vertical estimada em mil√≠metros (0..180).
  */
 uint8_t Movimentacao_GetPosicaoMm(void);
 
 /**
- * @brief LÍ de forma atÙmica (16 bits) a velocidade atual da cabine.
- * @return Velocidade atual em dÈcimos de mm/s (0..511).
+ * @brief L√™ de forma at√¥mica (16 bits) a velocidade atual da cabine.
+ * @return Velocidade atual em d√©cimos de mm/s (0..511).
  */
 uint16_t Movimentacao_GetVelocidadeDeciMmS(void);
 
 /**
- * @brief LÍ de forma atÙmica (16 bits) a contagem acumulada do encoder.
+ * @brief L√™ de forma at√¥mica (16 bits) a contagem acumulada do encoder.
  * @return Contagem acumulada de pulsos do encoder (0..215).
  */
 uint16_t Movimentacao_GetPulsos(void);
@@ -223,15 +223,15 @@ uint16_t Movimentacao_GetPulsos(void);
 EstadoMotorSerial_t Movimentacao_GetEstadoMotorSerial(void);
 
 /**
- * @brief Retorna o ˙ltimo sentido comandado ao motor.
+ * @brief Retorna o √∫ltimo sentido comandado ao motor.
  * @return @c true para subindo; @c false para descendo.
  */
 bool Movimentacao_GetDirecaoSubindo(void);
 
 /**
- * @brief Copia todos os dados de movimentaÁ„o de uma ˙nica vez para a estrutura de destino.
- * @details Desabilita GIE brevemente para garantir coerÍncia entre posiÁ„o, velocidade e estado.
- * @param[out] destino Ponteiro para a estrutura @ref MovimentacaoSnapshot_t que receber· a cÛpia.
+ * @brief Copia todos os dados de movimenta√ß√£o de uma √∫nica vez para a estrutura de destino.
+ * @details Desabilita GIE brevemente para garantir coer√™ncia entre posi√ß√£o, velocidade e estado.
+ * @param[out] destino Ponteiro para a estrutura @ref MovimentacaoSnapshot_t que receber√° a c√≥pia.
  */
 void Movimentacao_GetSnapshot(MovimentacaoSnapshot_t *destino);
 

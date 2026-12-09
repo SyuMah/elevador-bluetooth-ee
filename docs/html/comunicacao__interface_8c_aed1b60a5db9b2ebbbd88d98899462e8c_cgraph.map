@@ -1,0 +1,8 @@
+<map id="SERIAL_EnviarTelemetria" name="SERIAL_EnviarTelemetria">
+<area shape="rect" id="Node000001" title="Transmite o quadro periódico de telemetria &quot;$A,D,M,HHH,VV.V,TTT.T\r&quot; a cada 300 ms." alt="" coords="5,5,178,30"/>
+<area shape="rect" id="Node000002" href="$eusart_8c.html#a69df9acb664d598e88c04f43b6fe01d2" title=" " alt="" coords="446,5,557,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,15,431,15,430,20,178,20"/>
+<area shape="rect" id="Node000003" href="$comunicacao__interface_8c.html#ace42e3aafc99e72655f9dc296d82e1ca" title="Converte um inteiro sem sinal em caracteres ASCII com zeros à esquerda e transmite pela EUSART." alt="" coords="226,29,398,54"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="178,24,213,30,208,31,178,30"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="398,28,428,27,433,26,399,33"/>
+</map>

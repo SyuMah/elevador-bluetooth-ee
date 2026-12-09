@@ -1,0 +1,273 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elevador Bluetooth - Grupo 1: Referência da Estrutura DadosElevador_t</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Elevador Bluetooth - Grupo 1
+   </div>
+   <div id="projectbrief">Firmware de controle do elevador (MPLAB X / MCC)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('structDadosElevador__t.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência da Estrutura DadosElevador_t</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Estrutura central de estado compartilhado (<em>blackboard</em>) do elevador.  
+ <a href="#details">Mais...</a></p>
+
+<p><code>#include &lt;<a class="el" href="projeto__config_8h_source.html">projeto_config.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Campos de Dados</h2></td></tr>
+<tr class="memitem:a3e63d39d00f8dfff3ba97d5f2d8f6820" id="r_a3e63d39d00f8dfff3ba97d5f2d8f6820"><td class="memItemLeft"><a class="el" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86">EstadoElevador_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3e63d39d00f8dfff3ba97d5f2d8f6820">estadoAtual</a></td></tr>
+<tr class="memitem:a0424fdf1f68830378e824553e9b589d0" id="r_a0424fdf1f68830378e824553e9b589d0"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a0424fdf1f68830378e824553e9b589d0">direcaoAtual</a></td></tr>
+<tr class="memitem:ab5518605a7eb6d8bfd1a62a529266bbd" id="r_ab5518605a7eb6d8bfd1a62a529266bbd"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ab5518605a7eb6d8bfd1a62a529266bbd">ultimoAndar</a></td></tr>
+<tr class="memitem:a2e1a47b2294d874dbe1f00916357b611" id="r_a2e1a47b2294d874dbe1f00916357b611"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a2e1a47b2294d874dbe1f00916357b611">andarDestinoAtual</a></td></tr>
+<tr class="memitem:a6c86f8fddb659672a7c86176cd62ccfd" id="r_a6c86f8fddb659672a7c86176cd62ccfd"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a6c86f8fddb659672a7c86176cd62ccfd">mascaraParadas</a></td></tr>
+<tr class="memitem:ae1efa30d45d332f43ab6d04ebecac590" id="r_ae1efa30d45d332f43ab6d04ebecac590"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ae1efa30d45d332f43ab6d04ebecac590">pulsosEncoder</a></td></tr>
+<tr class="memitem:a8d38738c5ced58ca4b7ac0e96dd253a2" id="r_a8d38738c5ced58ca4b7ac0e96dd253a2"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a8d38738c5ced58ca4b7ac0e96dd253a2">posicaoMm</a></td></tr>
+<tr class="memitem:ac4f664b696d4e839de4056fa3386ded0" id="r_ac4f664b696d4e839de4056fa3386ded0"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ac4f664b696d4e839de4056fa3386ded0">velocidadeDeciMmS</a></td></tr>
+<tr class="memitem:a52b74cb75e7c378afbe7ebc64872b516" id="r_a52b74cb75e7c378afbe7ebc64872b516"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a52b74cb75e7c378afbe7ebc64872b516">temperaturaDeciC</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Estrutura central de estado compartilhado (<em>blackboard</em>) do elevador. </p>
+<p>Consolida informações de controle, odometria e sensoriamento para consumo da telemetria serial e da matriz de LEDs. Campos de 16 bits devem ser acessados com interrupções globais (<code>GIE</code>) temporariamente desabilitadas. </p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Campos</h2>
+<a id="a2e1a47b2294d874dbe1f00916357b611" name="a2e1a47b2294d874dbe1f00916357b611"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e1a47b2294d874dbe1f00916357b611">&#9670;&#160;</a></span>andarDestinoAtual</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t DadosElevador_t::andarDestinoAtual</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>[Escrito por Controle] Destino imediato (0..3). </p>
+
+</div>
+</div>
+<a id="a0424fdf1f68830378e824553e9b589d0" name="a0424fdf1f68830378e824553e9b589d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0424fdf1f68830378e824553e9b589d0">&#9670;&#160;</a></span>direcaoAtual</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t DadosElevador_t::direcaoAtual</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>[Escrito por Controle/Mov] Sentido atual: 1 = sobe, 0 = desce. </p>
+
+</div>
+</div>
+<a id="a3e63d39d00f8dfff3ba97d5f2d8f6820" name="a3e63d39d00f8dfff3ba97d5f2d8f6820"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e63d39d00f8dfff3ba97d5f2d8f6820">&#9670;&#160;</a></span>estadoAtual</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="projeto__config_8h.html#af6ed0d160533ada4760b04267d418e86">EstadoElevador_t</a> DadosElevador_t::estadoAtual</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>[Escrito por Controle] Estado atual da FSM. </p>
+
+</div>
+</div>
+<a id="a6c86f8fddb659672a7c86176cd62ccfd" name="a6c86f8fddb659672a7c86176cd62ccfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c86f8fddb659672a7c86176cd62ccfd">&#9670;&#160;</a></span>mascaraParadas</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t DadosElevador_t::mascaraParadas</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>[Escrito por Controle] Máscara de bits (0..3) de paradas pendentes. </p>
+
+</div>
+</div>
+<a id="a8d38738c5ced58ca4b7ac0e96dd253a2" name="a8d38738c5ced58ca4b7ac0e96dd253a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d38738c5ced58ca4b7ac0e96dd253a2">&#9670;&#160;</a></span>posicaoMm</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t DadosElevador_t::posicaoMm</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>[Escrito por Movimentação] Altura estimada (0..180 mm). </p>
+
+</div>
+</div>
+<a id="ae1efa30d45d332f43ab6d04ebecac590" name="ae1efa30d45d332f43ab6d04ebecac590"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1efa30d45d332f43ab6d04ebecac590">&#9670;&#160;</a></span>pulsosEncoder</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t DadosElevador_t::pulsosEncoder</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>[Escrito por Movimentação] Contagem de bordas do encoder (0..215). </p>
+
+</div>
+</div>
+<a id="a52b74cb75e7c378afbe7ebc64872b516" name="a52b74cb75e7c378afbe7ebc64872b516"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52b74cb75e7c378afbe7ebc64872b516">&#9670;&#160;</a></span>temperaturaDeciC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t DadosElevador_t::temperaturaDeciC</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>[Escrito por Interface] Temperatura do LM35 em 0,1 °C. </p>
+
+</div>
+</div>
+<a id="ab5518605a7eb6d8bfd1a62a529266bbd" name="ab5518605a7eb6d8bfd1a62a529266bbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5518605a7eb6d8bfd1a62a529266bbd">&#9670;&#160;</a></span>ultimoAndar</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t DadosElevador_t::ultimoAndar</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>[Escrito por Movimentação] Último andar detectado pelo sensor Hall (0..3). </p>
+
+</div>
+</div>
+<a id="ac4f664b696d4e839de4056fa3386ded0" name="ac4f664b696d4e839de4056fa3386ded0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4f664b696d4e839de4056fa3386ded0">&#9670;&#160;</a></span>velocidadeDeciMmS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t DadosElevador_t::velocidadeDeciMmS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>[Escrito por Movimentação] Velocidade em 0,1 mm/s. </p>
+
+</div>
+</div>
+<hr/>A documentação para essa estrutura foi gerada a partir do seguinte arquivo:<ul>
+<li>elevador_grupo1.X/<a class="el" href="projeto__config_8h_source.html">projeto_config.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="structDadosElevador__t.html">DadosElevador_t</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

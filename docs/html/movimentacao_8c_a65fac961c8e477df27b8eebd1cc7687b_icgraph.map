@@ -1,0 +1,18 @@
+<map id="Movimentacao_SensorAtivo" name="Movimentacao_SensorAtivo">
+<area shape="rect" id="Node000001" title="Consulta o estado instantâneo do sensor Hall correspondente ao índice (0..3)." alt="" coords="791,57,974,82"/>
+<area shape="rect" id="Node000002" href="$movimentacao_8c.html#ae3f59795e24383dfaaed9078b3d49a58" title="Varre os quatro sensores e retorna o andar ativo ou ANDAR_INVALIDO se entre andares." alt="" coords="529,8,743,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="800,54,701,36,702,31,805,54"/>
+<area shape="rect" id="Node000006" href="$movimentacao_8c.html#a60df6939603bf3526239c858ba90385b" title="Tarefa periódica não&#45;bloqueante do loop principal." alt="" coords="554,57,718,82"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="773,70,719,72,718,67,778,70"/>
+<area shape="rect" id="Node000008" href="$movimentacao_8c.html#aa0243fe738c91fa65c471565d3fb3b37" title="Programa o andar&#45;alvo para parada automática via interrupção do sensor Hall." alt="" coords="531,107,741,131"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="805,85,702,109,701,103,800,86"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#a1038b58603a1c2c40529a97b716b6e9b" title="Inicializa o módulo de movimentação após SYSTEM_Initialize()." alt="" coords="350,8,481,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="511,21,482,23,481,18,516,20"/>
+<area shape="rect" id="Node000004" href="$movimentacao_8c.html#a59256c3eb504a3d669b9bc5546ad36d4" title="Wrapper do contrato global para inicialização do hardware de movimentação." alt="" coords="123,5,282,30"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="331,20,282,21,282,16,337,19"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,33,55,58"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="106,35,56,44,54,39,109,31"/>
+<area shape="rect" id="Node000007" href="$movimentacao_8c.html#a9edc113b29d99fddde641814fff1a040" title="Wrapper do contrato global para atualização periódica de posição e velocidade." alt="" coords="103,54,302,93"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="536,72,303,75,302,70,541,70"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="85,56,56,52,55,47,90,53"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="ADC_GetConversion" name="ADC_GetConversion">
+<area shape="rect" id="Node000001" title=" " alt="" coords="375,5,519,30"/>
+<area shape="rect" id="Node000002" href="$comunicacao__interface_8c.html#af3e9f0d2b8c8f2f571206cdc4857b8c4" title="Realiza a conversão analógico&#45;digital do sensor LM35 (canal AN2 / RA2) e atualiza a temperatura." alt="" coords="103,5,327,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="356,18,328,20,328,15,362,18"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,5,55,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,18,55,20,55,15,90,17"/>
+</map>

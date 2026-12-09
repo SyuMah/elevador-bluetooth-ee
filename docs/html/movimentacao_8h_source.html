@@ -1,0 +1,226 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elevador Bluetooth - Grupo 1: Código-Fonte de elevador_grupo1.X/movimentacao.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Elevador Bluetooth - Grupo 1
+   </div>
+   <div id="projectbrief">Firmware de controle do elevador (MPLAB X / MCC)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('movimentacao_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">movimentacao.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="movimentacao_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#ifndef MOVIMENTACAO_H</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#define MOVIMENTACAO_H</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#include &quot;<a class="code" href="projeto__config_8h.html">projeto_config.h</a>&quot;</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment"> * CONFIGURACAO EM TEMPO DE COMPILACAO</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="preprocessor">#ifndef MOV_REGISTRAR_TMR4_PROPRIO</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="movimentacao_8h.html#a7034ddd1ef600ede98030511472ecb03">   52</a></span><span class="preprocessor">#define MOV_REGISTRAR_TMR4_PROPRIO  0U  </span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment"> * TIPOS DE DADOS</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="};">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structMovimentacaoSnapshot__t.html">   65</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structMovimentacaoSnapshot__t.html#abeb8f15f50bb2e2af37ec742e4041428">   66</a></span>    uint8_t  <a class="code hl_variable" href="structMovimentacaoSnapshot__t.html#abeb8f15f50bb2e2af37ec742e4041428">ultimoAndar</a>;        </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structMovimentacaoSnapshot__t.html#a4e0f7ed35fc945ac89ff462c87c16461">   67</a></span>    uint8_t  <a class="code hl_variable" href="structMovimentacaoSnapshot__t.html#a4e0f7ed35fc945ac89ff462c87c16461">estadoMotor</a>;        </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="structMovimentacaoSnapshot__t.html#a9badd40c511e110739710c37628ec2f7">   68</a></span>    uint8_t  <a class="code hl_variable" href="structMovimentacaoSnapshot__t.html#a9badd40c511e110739710c37628ec2f7">posicaoMm</a>;          </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="structMovimentacaoSnapshot__t.html#a6d490d5cc1df9325d8299a02019869a2">   69</a></span>    uint16_t <a class="code hl_variable" href="structMovimentacaoSnapshot__t.html#a6d490d5cc1df9325d8299a02019869a2">velocidadeDeciMmS</a>;  </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="structMovimentacaoSnapshot__t.html#a39b2c01758c44733a3edb025ccf7f90f">   70</a></span>    uint16_t <a class="code hl_variable" href="structMovimentacaoSnapshot__t.html#a39b2c01758c44733a3edb025ccf7f90f">pulsos</a>;             </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="structMovimentacaoSnapshot__t.html#afaa6c0738200c816eaf0451c535c2fd8">   71</a></span>    <span class="keywordtype">bool</span>     <a class="code hl_variable" href="structMovimentacaoSnapshot__t.html#afaa6c0738200c816eaf0451c535c2fd8">referenciado</a>;       </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>} <a class="code hl_struct" href="structMovimentacaoSnapshot__t.html">MovimentacaoSnapshot_t</a>;</div>
+</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment"> * CICLO DE VIDA E BASE DE TEMPO</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="keywordtype">void</span> <a class="code hl_function" href="movimentacao_8h.html#a1038b58603a1c2c40529a97b716b6e9b">Movimentacao_Init</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="keywordtype">void</span> <a class="code hl_function" href="movimentacao_8h.html#a2cb313beeec77fd99742a42642c038ca">Movimentacao_Tick1ms</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="keywordtype">void</span> <a class="code hl_function" href="movimentacao_8h.html#a60df6939603bf3526239c858ba90385b">Movimentacao_Atualizar</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span><span class="comment"> * COMANDOS DE ACIONAMENTO E ALVO</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="keywordtype">bool</span> <a class="code hl_function" href="movimentacao_8h.html#a5a9da4c602007ffe41fcb97cb771aa90">Movimentacao_Mover</a>(<span class="keywordtype">bool</span> subir);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="keywordtype">void</span> <a class="code hl_function" href="movimentacao_8h.html#a50a1f2ac603a966ba6b493aefce7a219">Movimentacao_Parar</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="keywordtype">bool</span> <a class="code hl_function" href="movimentacao_8h.html#aa0243fe738c91fa65c471565d3fb3b37">Movimentacao_DefinirAndarAlvo</a>(uint8_t andar);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="keywordtype">void</span> <a class="code hl_function" href="movimentacao_8h.html#a3699642aea2668e04a047dc4816501ba">Movimentacao_LimparAndarAlvo</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>uint8_t <a class="code hl_function" href="movimentacao_8h.html#a215922c5e0c06f41d7067b1ab6bfdd08">Movimentacao_GetAndarAlvo</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="keywordtype">bool</span> <a class="code hl_function" href="movimentacao_8h.html#ab104b96914fc4de6cd0920042d77ccab">Movimentacao_ConsumirChegada</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="keywordtype">bool</span> <a class="code hl_function" href="movimentacao_8h.html#aad1530a294099209e96e729127ba0e1a">Movimentacao_ConsumirParadaProtecao</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span><span class="comment"> * CONSULTAS DE SENSORES E ODOMETRIA (SEGURAS CONTRA ISR)</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span><span class="keywordtype">bool</span> <a class="code hl_function" href="movimentacao_8h.html#a65fac961c8e477df27b8eebd1cc7687b">Movimentacao_SensorAtivo</a>(uint8_t andar);</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="keywordtype">bool</span> <a class="code hl_function" href="movimentacao_8h.html#a18187854333c9525c1456abf2da937e2">Movimentacao_S1Ativo</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>uint8_t <a class="code hl_function" href="movimentacao_8h.html#ae3f59795e24383dfaaed9078b3d49a58">Movimentacao_AndarPeloSensor</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span><span class="keywordtype">bool</span> <a class="code hl_function" href="movimentacao_8h.html#ae2135f289f2665291326c831a9c21a00">Movimentacao_EmMovimento</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span><span class="keywordtype">bool</span> <a class="code hl_function" href="movimentacao_8h.html#aa38cfa3b817eb2d08e0dc916c3441893">Movimentacao_Referenciado</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>uint8_t <a class="code hl_function" href="movimentacao_8h.html#adf885d50ccca8e12fb57a901b2899ea5">Movimentacao_GetUltimoAndar</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>uint8_t <a class="code hl_function" href="movimentacao_8h.html#a1d4d2e8a0d17ce62b48b5d04229a12b1">Movimentacao_GetPosicaoMm</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span></div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>uint16_t <a class="code hl_function" href="movimentacao_8h.html#abfd68bad41ee77217f3d2e9d9a158bf8">Movimentacao_GetVelocidadeDeciMmS</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span></div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>uint16_t <a class="code hl_function" href="movimentacao_8h.html#a06067e724a80c3e3486fa0456a40086f">Movimentacao_GetPulsos</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><a class="code hl_enumeration" href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076">EstadoMotorSerial_t</a> <a class="code hl_function" href="movimentacao_8h.html#adedad570b7aa61cfe7cd9d37bd12674e">Movimentacao_GetEstadoMotorSerial</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span></div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span><span class="keywordtype">bool</span> <a class="code hl_function" href="movimentacao_8h.html#a6dd979b003363febb49eea6e6ce951e3">Movimentacao_GetDirecaoSubindo</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span><span class="keywordtype">void</span> <a class="code hl_function" href="movimentacao_8h.html#a3a8e04c513dc222d8b30dd4356530f5f">Movimentacao_GetSnapshot</a>(<a class="code hl_struct" href="structMovimentacaoSnapshot__t.html">MovimentacaoSnapshot_t</a> *destino);</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> </div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span><span class="preprocessor">#endif </span><span class="comment">/* MOVIMENTACAO_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="amovimentacao_8h_html_a06067e724a80c3e3486fa0456a40086f"><div class="ttname"><a href="movimentacao_8h.html#a06067e724a80c3e3486fa0456a40086f">Movimentacao_GetPulsos</a></div><div class="ttdeci">uint16_t Movimentacao_GetPulsos(void)</div><div class="ttdoc">Lê de forma atômica (16 bits) a contagem acumulada do encoder.</div><div class="ttdef"><b>Definição</b> movimentacao.c:826</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a1038b58603a1c2c40529a97b716b6e9b"><div class="ttname"><a href="movimentacao_8h.html#a1038b58603a1c2c40529a97b716b6e9b">Movimentacao_Init</a></div><div class="ttdeci">void Movimentacao_Init(void)</div><div class="ttdoc">Inicializa o hardware de movimentação e vincula os eventos de sensor ao MCC.</div><div class="ttdef"><b>Definição</b> movimentacao.c:420</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a18187854333c9525c1456abf2da937e2"><div class="ttname"><a href="movimentacao_8h.html#a18187854333c9525c1456abf2da937e2">Movimentacao_S1Ativo</a></div><div class="ttdeci">bool Movimentacao_S1Ativo(void)</div><div class="ttdoc">Verifica diretamente se o sensor do térreo (S1 em RB0) está ativo.</div><div class="ttdef"><b>Definição</b> movimentacao.c:748</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a1d4d2e8a0d17ce62b48b5d04229a12b1"><div class="ttname"><a href="movimentacao_8h.html#a1d4d2e8a0d17ce62b48b5d04229a12b1">Movimentacao_GetPosicaoMm</a></div><div class="ttdeci">uint8_t Movimentacao_GetPosicaoMm(void)</div><div class="ttdoc">Retorna a altura calculada da cabine em milímetros.</div><div class="ttdef"><b>Definição</b> movimentacao.c:802</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a215922c5e0c06f41d7067b1ab6bfdd08"><div class="ttname"><a href="movimentacao_8h.html#a215922c5e0c06f41d7067b1ab6bfdd08">Movimentacao_GetAndarAlvo</a></div><div class="ttdeci">uint8_t Movimentacao_GetAndarAlvo(void)</div><div class="ttdoc">Retorna o andar-alvo configurado atualmente.</div><div class="ttdef"><b>Definição</b> movimentacao.c:687</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a2cb313beeec77fd99742a42642c038ca"><div class="ttname"><a href="movimentacao_8h.html#a2cb313beeec77fd99742a42642c038ca">Movimentacao_Tick1ms</a></div><div class="ttdeci">void Movimentacao_Tick1ms(void)</div><div class="ttdoc">Gancho de 1 ms executado em contexto de interrupção (TMR4).</div><div class="ttdef"><b>Definição</b> movimentacao.c:504</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a3699642aea2668e04a047dc4816501ba"><div class="ttname"><a href="movimentacao_8h.html#a3699642aea2668e04a047dc4816501ba">Movimentacao_LimparAndarAlvo</a></div><div class="ttdeci">void Movimentacao_LimparAndarAlvo(void)</div><div class="ttdoc">Desativa o alvo atual; a ISR passa a cortar o motor apenas nos fins de curso.</div><div class="ttdef"><b>Definição</b> movimentacao.c:678</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a3a8e04c513dc222d8b30dd4356530f5f"><div class="ttname"><a href="movimentacao_8h.html#a3a8e04c513dc222d8b30dd4356530f5f">Movimentacao_GetSnapshot</a></div><div class="ttdeci">void Movimentacao_GetSnapshot(MovimentacaoSnapshot_t *destino)</div><div class="ttdoc">Copia todos os dados de movimentação de uma única vez para a estrutura de destino.</div><div class="ttdef"><b>Definição</b> movimentacao.c:862</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a50a1f2ac603a966ba6b493aefce7a219"><div class="ttname"><a href="movimentacao_8h.html#a50a1f2ac603a966ba6b493aefce7a219">Movimentacao_Parar</a></div><div class="ttdeci">void Movimentacao_Parar(void)</div><div class="ttdoc">Interrompe o movimento aplicando freio curto (short brake) na ponte H.</div><div class="ttdef"><b>Definição</b> movimentacao.c:628</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a5a9da4c602007ffe41fcb97cb771aa90"><div class="ttname"><a href="movimentacao_8h.html#a5a9da4c602007ffe41fcb97cb771aa90">Movimentacao_Mover</a></div><div class="ttdeci">bool Movimentacao_Mover(bool subir)</div><div class="ttdoc">Aciona o motor no sentido solicitado aplicando o ciclo útil PWM_DUTY_PADRAO.</div><div class="ttdef"><b>Definição</b> movimentacao.c:620</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a60df6939603bf3526239c858ba90385b"><div class="ttname"><a href="movimentacao_8h.html#a60df6939603bf3526239c858ba90385b">Movimentacao_Atualizar</a></div><div class="ttdeci">void Movimentacao_Atualizar(void)</div><div class="ttdoc">Tarefa periódica não-bloqueante chamada a cada iteração do loop principal.</div><div class="ttdef"><b>Definição</b> movimentacao.c:520</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a65fac961c8e477df27b8eebd1cc7687b"><div class="ttname"><a href="movimentacao_8h.html#a65fac961c8e477df27b8eebd1cc7687b">Movimentacao_SensorAtivo</a></div><div class="ttdeci">bool Movimentacao_SensorAtivo(uint8_t andar)</div><div class="ttdoc">Lê o estado lógico instantâneo do sensor Hall de um andar específico (0..3).</div><div class="ttdef"><b>Definição</b> movimentacao.c:729</div></div>
+<div class="ttc" id="amovimentacao_8h_html_a6dd979b003363febb49eea6e6ce951e3"><div class="ttname"><a href="movimentacao_8h.html#a6dd979b003363febb49eea6e6ce951e3">Movimentacao_GetDirecaoSubindo</a></div><div class="ttdeci">bool Movimentacao_GetDirecaoSubindo(void)</div><div class="ttdoc">Retorna o último sentido comandado ao motor.</div><div class="ttdef"><b>Definição</b> movimentacao.c:850</div></div>
+<div class="ttc" id="amovimentacao_8h_html_aa0243fe738c91fa65c471565d3fb3b37"><div class="ttname"><a href="movimentacao_8h.html#aa0243fe738c91fa65c471565d3fb3b37">Movimentacao_DefinirAndarAlvo</a></div><div class="ttdeci">bool Movimentacao_DefinirAndarAlvo(uint8_t andar)</div><div class="ttdoc">Define o andar de destino para parada imediata via interrupção de hardware.</div><div class="ttdef"><b>Definição</b> movimentacao.c:641</div></div>
+<div class="ttc" id="amovimentacao_8h_html_aa38cfa3b817eb2d08e0dc916c3441893"><div class="ttname"><a href="movimentacao_8h.html#aa38cfa3b817eb2d08e0dc916c3441893">Movimentacao_Referenciado</a></div><div class="ttdeci">bool Movimentacao_Referenciado(void)</div><div class="ttdoc">Indica se o zero de posição já foi calibrado pela passagem em S1.</div><div class="ttdef"><b>Definição</b> movimentacao.c:784</div></div>
+<div class="ttc" id="amovimentacao_8h_html_aad1530a294099209e96e729127ba0e1a"><div class="ttname"><a href="movimentacao_8h.html#aad1530a294099209e96e729127ba0e1a">Movimentacao_ConsumirParadaProtecao</a></div><div class="ttdeci">bool Movimentacao_ConsumirParadaProtecao(void)</div><div class="ttdoc">Lê e limpa de forma atômica a flag de parada por proteção de fim de curso.</div><div class="ttdef"><b>Definição</b> movimentacao.c:712</div></div>
+<div class="ttc" id="amovimentacao_8h_html_ab104b96914fc4de6cd0920042d77ccab"><div class="ttname"><a href="movimentacao_8h.html#ab104b96914fc4de6cd0920042d77ccab">Movimentacao_ConsumirChegada</a></div><div class="ttdeci">bool Movimentacao_ConsumirChegada(void)</div><div class="ttdoc">Lê e limpa de forma atômica a flag de chegada ao andar-alvo.</div><div class="ttdef"><b>Definição</b> movimentacao.c:696</div></div>
+<div class="ttc" id="amovimentacao_8h_html_abfd68bad41ee77217f3d2e9d9a158bf8"><div class="ttname"><a href="movimentacao_8h.html#abfd68bad41ee77217f3d2e9d9a158bf8">Movimentacao_GetVelocidadeDeciMmS</a></div><div class="ttdeci">uint16_t Movimentacao_GetVelocidadeDeciMmS(void)</div><div class="ttdoc">Lê de forma atômica (16 bits) a velocidade atual da cabine.</div><div class="ttdef"><b>Definição</b> movimentacao.c:811</div></div>
+<div class="ttc" id="amovimentacao_8h_html_adedad570b7aa61cfe7cd9d37bd12674e"><div class="ttname"><a href="movimentacao_8h.html#adedad570b7aa61cfe7cd9d37bd12674e">Movimentacao_GetEstadoMotorSerial</a></div><div class="ttdeci">EstadoMotorSerial_t Movimentacao_GetEstadoMotorSerial(void)</div><div class="ttdoc">Retorna o estado atual do motor codificado para a telemetria.</div><div class="ttdef"><b>Definição</b> movimentacao.c:841</div></div>
+<div class="ttc" id="amovimentacao_8h_html_adf885d50ccca8e12fb57a901b2899ea5"><div class="ttname"><a href="movimentacao_8h.html#adf885d50ccca8e12fb57a901b2899ea5">Movimentacao_GetUltimoAndar</a></div><div class="ttdeci">uint8_t Movimentacao_GetUltimoAndar(void)</div><div class="ttdoc">Retorna o índice do último andar detectado pelos sensores Hall.</div><div class="ttdef"><b>Definição</b> movimentacao.c:793</div></div>
+<div class="ttc" id="amovimentacao_8h_html_ae2135f289f2665291326c831a9c21a00"><div class="ttname"><a href="movimentacao_8h.html#ae2135f289f2665291326c831a9c21a00">Movimentacao_EmMovimento</a></div><div class="ttdeci">bool Movimentacao_EmMovimento(void)</div><div class="ttdoc">Indica se o motor está em movimento.</div><div class="ttdef"><b>Definição</b> movimentacao.c:775</div></div>
+<div class="ttc" id="amovimentacao_8h_html_ae3f59795e24383dfaaed9078b3d49a58"><div class="ttname"><a href="movimentacao_8h.html#ae3f59795e24383dfaaed9078b3d49a58">Movimentacao_AndarPeloSensor</a></div><div class="ttdeci">uint8_t Movimentacao_AndarPeloSensor(void)</div><div class="ttdoc">Varre os quatro sensores Hall e identifica o andar atual da cabine.</div><div class="ttdef"><b>Definição</b> movimentacao.c:757</div></div>
+<div class="ttc" id="aprojeto__config_8h_html"><div class="ttname"><a href="projeto__config_8h.html">projeto_config.h</a></div><div class="ttdoc">Definições globais, constantes físicas, tipos de dados, variáveis compartilhadas e contrato de interf...</div></div>
+<div class="ttc" id="aprojeto__config_8h_html_ac0c94370a74f3edfa68258ebbc0d2076"><div class="ttname"><a href="projeto__config_8h.html#ac0c94370a74f3edfa68258ebbc0d2076">EstadoMotorSerial_t</a></div><div class="ttdeci">EstadoMotorSerial_t</div><div class="ttdoc">Codificação do estado do motor transmitida no campo M da telemetria serial.</div><div class="ttdef"><b>Definição</b> projeto_config.h:72</div></div>
+<div class="ttc" id="astructMovimentacaoSnapshot__t_html"><div class="ttname"><a href="structMovimentacaoSnapshot__t.html">MovimentacaoSnapshot_t</a></div><div class="ttdoc">Estrutura de retrato instantâneo dos dados de movimentação.</div><div class="ttdef"><b>Definição</b> movimentacao.h:65</div></div>
+<div class="ttc" id="astructMovimentacaoSnapshot__t_html_a39b2c01758c44733a3edb025ccf7f90f"><div class="ttname"><a href="structMovimentacaoSnapshot__t.html#a39b2c01758c44733a3edb025ccf7f90f">MovimentacaoSnapshot_t::pulsos</a></div><div class="ttdeci">uint16_t pulsos</div><div class="ttdef"><b>Definição</b> movimentacao.h:70</div></div>
+<div class="ttc" id="astructMovimentacaoSnapshot__t_html_a4e0f7ed35fc945ac89ff462c87c16461"><div class="ttname"><a href="structMovimentacaoSnapshot__t.html#a4e0f7ed35fc945ac89ff462c87c16461">MovimentacaoSnapshot_t::estadoMotor</a></div><div class="ttdeci">uint8_t estadoMotor</div><div class="ttdef"><b>Definição</b> movimentacao.h:67</div></div>
+<div class="ttc" id="astructMovimentacaoSnapshot__t_html_a6d490d5cc1df9325d8299a02019869a2"><div class="ttname"><a href="structMovimentacaoSnapshot__t.html#a6d490d5cc1df9325d8299a02019869a2">MovimentacaoSnapshot_t::velocidadeDeciMmS</a></div><div class="ttdeci">uint16_t velocidadeDeciMmS</div><div class="ttdef"><b>Definição</b> movimentacao.h:69</div></div>
+<div class="ttc" id="astructMovimentacaoSnapshot__t_html_a9badd40c511e110739710c37628ec2f7"><div class="ttname"><a href="structMovimentacaoSnapshot__t.html#a9badd40c511e110739710c37628ec2f7">MovimentacaoSnapshot_t::posicaoMm</a></div><div class="ttdeci">uint8_t posicaoMm</div><div class="ttdef"><b>Definição</b> movimentacao.h:68</div></div>
+<div class="ttc" id="astructMovimentacaoSnapshot__t_html_abeb8f15f50bb2e2af37ec742e4041428"><div class="ttname"><a href="structMovimentacaoSnapshot__t.html#abeb8f15f50bb2e2af37ec742e4041428">MovimentacaoSnapshot_t::ultimoAndar</a></div><div class="ttdeci">uint8_t ultimoAndar</div><div class="ttdef"><b>Definição</b> movimentacao.h:66</div></div>
+<div class="ttc" id="astructMovimentacaoSnapshot__t_html_afaa6c0738200c816eaf0451c535c2fd8"><div class="ttname"><a href="structMovimentacaoSnapshot__t.html#afaa6c0738200c816eaf0451c535c2fd8">MovimentacaoSnapshot_t::referenciado</a></div><div class="ttdeci">bool referenciado</div><div class="ttdef"><b>Definição</b> movimentacao.h:71</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_6286491e856e3205d098fb0ccfb9532f.html">elevador_grupo1.X</a></li><li class="navelem"><a href="movimentacao_8h.html">movimentacao.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

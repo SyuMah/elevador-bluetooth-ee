@@ -1,0 +1,22 @@
+<map id="inverter" name="inverter">
+<area shape="rect" id="Node000001" title="Interrompe o motor e inicia a temporização obrigatória de reversão (500 ms)." alt="" coords="5,56,70,81"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#a1ef0c9eecbb5fb3ce7f003df641937b2" title="Carrega o temporizador decrescente g_contadorEsperaMs de forma atômica." alt="" coords="124,31,220,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,60,110,53,106,57,71,65"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#ad380fcc7057720ea004c4c0242d923ca" title="Wrapper do contrato global para parada imediata do motor." alt="" coords="118,80,226,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="69,71,105,79,100,81,71,77"/>
+<area shape="rect" id="Node000004" href="$movimentacao_8c.html#a50a1f2ac603a966ba6b493aefce7a219" title="Interrompe o movimento aplicando freio curto (duty = 0)." alt="" coords="274,80,418,105"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="226,90,261,92,256,93,227,95"/>
+<area shape="rect" id="Node000005" href="$movimentacao_8c.html#a33e104ecfe5054ab48e137dd258dd264" title="Núcleo comum de acionamento do motor com intertravamentos de segurança." alt="" coords="466,80,564,105"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="419,90,453,92,448,93,419,95"/>
+<area shape="rect" id="Node000006" href="$movimentacao_8c.html#ae386c2c42a230543a1c13f91594f55c8" title="Zera o ciclo útil do PWM3 e coloca o motor em estado parado." alt="" coords="658,5,780,30"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="541,77,611,46,650,36,655,34,613,51,542,82"/>
+<area shape="rect" id="Node000007" href="$pwm3_8c.html#af9c974bd4a79b9c6c982df94f9eb8508" title=" " alt="" coords="875,31,1030,55"/>
+<area shape="poly" id="edge10_Node000005_Node000007" title=" " alt="" coords="564,84,862,53,857,54,564,90"/>
+<area shape="rect" id="Node000008" href="$movimentacao_8c.html#a3bf1dee4d790fa11123c4905b4059bb3" title="Zera os acumuladores do bloco de velocidade na partida ou parada do motor." alt="" coords="612,104,827,129"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="564,95,599,102,594,102,564,101"/>
+<area shape="rect" id="Node000009" href="$movimentacao_8c.html#a9cf2880de68c577fff79e1c4cf914a27" title="Incorpora ao contador s_pulsos os pulsos acumulados no TMR0 desde a última leitura." alt="" coords="636,153,802,178"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="539,103,613,138,641,149,636,149,611,143,538,108"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="781,22,862,33,857,33,781,27"/>
+<area shape="rect" id="Node000010" href="$tmr0_8c.html#a091fd68f48dfccc6890ab47872b0e551" title=" " alt="" coords="889,153,1016,178"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="803,163,876,166,870,166,803,168"/>
+</map>

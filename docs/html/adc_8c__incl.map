@@ -1,0 +1,14 @@
+<map id="elevador_grupo1.X/mcc_generated_files/adc.c" name="elevador_grupo1.X/mcc_generated_files/adc.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="24,5,181,44"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,165,51,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,42,66,93,40,151,36,149,62,91,90,46"/>
+<area shape="rect" id="Node000003" href="$adc_8h.html" title=" " alt="" coords="76,92,129,117"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="104,42,105,77,100,76,102,47"/>
+<area shape="rect" id="Node000006" href="$device__config_8h.html" title=" " alt="" coords="153,92,266,117"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="129,42,184,82,179,84,128,47"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="93,117,53,156,49,152,88,118"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="75,165,138,189"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="105,115,108,150,103,148,102,119"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="163,165,237,189"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="120,115,175,155,169,156,118,120"/>
+</map>

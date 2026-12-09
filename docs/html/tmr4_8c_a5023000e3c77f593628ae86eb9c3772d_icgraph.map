@@ -1,0 +1,15 @@
+<map id="TMR4_SetInterruptHandler" name="TMR4_SetInterruptHandler">
+<area shape="rect" id="Node000001" title=" " alt="" coords="488,32,666,56"/>
+<area shape="rect" id="Node000002" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,32,55,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="498,29,440,23,271,9,197,11,103,23,56,36,54,31,102,17,197,5,271,3,441,17,504,28"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#a1038b58603a1c2c40529a97b716b6e9b" title="Inicializa o módulo de movimentação após SYSTEM_Initialize()." alt="" coords="309,32,440,56"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="470,44,441,47,441,41,476,44"/>
+<area shape="rect" id="Node000005" href="$tmr4_8c.html#a9d06de36998e68680af819a51c02715b" title=" " alt="" coords="319,81,430,106"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="511,60,429,83,428,78,506,61"/>
+<area shape="rect" id="Node000004" href="$movimentacao_8c.html#a59256c3eb504a3d669b9bc5546ad36d4" title="Wrapper do contrato global para inicialização do hardware de movimentação." alt="" coords="103,32,261,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="291,44,262,47,261,41,296,44"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="85,46,56,47,55,41,89,42"/>
+<area shape="rect" id="Node000006" href="$mcc_8c.html#a5e8391114a0cf91ac20002be25e3d352" title=" " alt="" coords="118,81,246,106"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="301,93,246,96,246,91,306,93"/>
+<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="124,76,102,71,55,55,55,49,104,66,129,76"/>
+</map>

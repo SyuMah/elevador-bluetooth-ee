@@ -1,0 +1,9 @@
+<map id="escolherSentido" name="escolherSentido">
+<area shape="rect" id="Node000001" title="Decide o próximo sentido de movimento a partir de andar segundo a lógica SCAN." alt="" coords="509,12,624,37"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#aac209d16ef72b35303acf0d5bd2f1866" title="Executa toda a lógica de atendimento quando a cabine está parada em um andar." alt="" coords="351,12,461,37"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="491,25,462,27,462,22,496,25"/>
+<area shape="rect" id="Node000003" href="$controle_8c.html#a31a55d08a7a761cebde7659c52ccbbb5" title="Executa um passo não&#45;bloqueante da máquina de estados principal do elevador." alt="" coords="103,5,303,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="333,25,303,27,303,22,338,25"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,12,55,37"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="84,26,55,27,55,22,89,24"/>
+</map>

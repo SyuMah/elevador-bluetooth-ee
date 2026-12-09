@@ -1,0 +1,112 @@
+<map id="main" name="main">
+<area shape="rect" id="Node000001" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,1216,55,1241"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#a31a55d08a7a761cebde7659c52ccbbb5" title="Executa um passo não&#45;bloqueante da máquina de estados principal do elevador." alt="" coords="115,245,315,284"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="29,1216,36,1084,49,867,71,638,84,543,100,472,119,421,142,373,192,294,190,299,147,375,124,423,105,473,90,544,76,639,55,867,41,1084,35,1216"/>
+<area shape="rect" id="Node000029" href="$controle_8c.html#a19d9347fa5137f2cf1c1f4de2f373daa" title="Inicializa a fila de solicitações, limpa flags internas de controle e coloca a máquina de estados em ..." alt="" coords="137,101,292,126"/>
+<area shape="poly" id="edge15_Node000001_Node000029" title=" " alt="" coords="29,1216,36,1029,50,718,72,410,85,297,100,231,117,202,138,175,184,134,182,138,142,179,121,205,105,233,91,298,77,411,56,719,41,1029,34,1216"/>
+<area shape="rect" id="Node000030" href="$movimentacao_8c.html#a59256c3eb504a3d669b9bc5546ad36d4" title="Wrapper do contrato global para inicialização do hardware de movimentação." alt="" coords="136,599,294,623"/>
+<area shape="poly" id="edge17_Node000001_Node000030" title=" " alt="" coords="28,1216,28,1106,35,933,43,842,56,758,75,688,87,661,101,640,123,624,120,629,105,643,91,663,80,690,61,759,48,843,40,934,33,1106,34,1216"/>
+<area shape="rect" id="Node000044" href="$movimentacao_8c.html#a2cb313beeec77fd99742a42642c038ca" title="Gancho de 1 ms executado na ISR do TMR4." alt="" coords="648,549,812,574"/>
+<area shape="poly" id="edge27_Node000001_Node000044" title=" " alt="" coords="29,1215,35,1087,48,885,69,691,83,623,92,599,101,585,118,573,139,562,194,547,262,539,337,535,495,538,635,550,631,553,495,543,337,540,262,544,195,553,141,567,121,577,105,589,96,602,89,624,74,692,53,886,40,1087,34,1215"/>
+<area shape="rect" id="Node000045" href="$tmr4_8c.html#a5023000e3c77f593628ae86eb9c3772d" title=" " alt="" coords="641,648,819,673"/>
+<area shape="poly" id="edge60_Node000001_Node000045" title=" " alt="" coords="32,1215,61,1119,88,1047,124,968,171,886,227,807,259,771,295,738,333,708,374,683,436,659,501,646,566,642,628,645,624,648,566,647,502,652,437,664,376,688,336,713,298,742,263,775,231,811,175,889,129,970,93,1049,66,1121,37,1216"/>
+<area shape="rect" id="Node000046" href="$comunicacao__interface_8c.html#ab17788f7fd7186ff60ba750c18ed9e69" title="Inicializa a interface SPI e configura os registradores do controlador MAX7219." alt="" coords="137,1487,293,1511"/>
+<area shape="poly" id="edge22_Node000001_Node000046" title=" " alt="" coords="31,1239,35,1285,43,1348,52,1382,65,1415,82,1445,104,1472,124,1486,120,1488,101,1476,78,1448,60,1417,47,1383,38,1349,29,1286,31,1244"/>
+<area shape="rect" id="Node000051" href="$comunicacao__interface_8c.html#a71af216b08554ae483a433e065157a32" title="Atualiza o mapa de bits da matriz de LEDs 8x8 (MAX7219)." alt="" coords="130,1437,300,1462"/>
+<area shape="poly" id="edge25_Node000001_Node000051" title=" " alt="" coords="32,1239,40,1276,51,1324,72,1374,86,1397,104,1417,121,1429,116,1431,101,1421,82,1400,67,1376,46,1325,34,1277,32,1244"/>
+<area shape="rect" id="Node000052" href="$movimentacao_8c.html#a9edc113b29d99fddde641814fff1a040" title="Wrapper do contrato global para atualização periódica de posição e velocidade." alt="" coords="115,485,314,524"/>
+<area shape="poly" id="edge28_Node000001_Node000052" title=" " alt="" coords="29,1216,36,1081,50,867,71,659,85,583,92,558,100,541,114,530,111,535,105,545,97,560,90,585,76,659,55,867,41,1081,35,1216"/>
+<area shape="rect" id="Node000054" href="$comunicacao__interface_8c.html#af3e9f0d2b8c8f2f571206cdc4857b8c4" title="Realiza a conversão analógico&#45;digital do sensor LM35 (canal AN2 / RA2) e atualiza a temperatura." alt="" coords="103,1536,327,1561"/>
+<area shape="poly" id="edge31_Node000001_Node000054" title=" " alt="" coords="33,1238,43,1301,57,1385,78,1468,90,1500,105,1521,110,1526,105,1528,101,1525,86,1503,73,1470,52,1386,37,1301,33,1244"/>
+<area shape="rect" id="Node000056" href="$comunicacao__interface_8c.html#aed1b60a5db9b2ebbbd88d98899462e8c" title="Transmite o quadro periódico de telemetria &quot;$A,D,M,HHH,VV.V,TTT.T\r&quot; a cada 300 ms." alt="" coords="129,1585,301,1610"/>
+<area shape="poly" id="edge33_Node000001_Node000056" title=" " alt="" coords="32,1239,41,1310,54,1409,75,1507,88,1545,105,1571,118,1581,112,1583,101,1574,84,1548,70,1509,48,1410,36,1310,32,1244"/>
+<area shape="rect" id="Node000059" href="$comunicacao__interface_8c.html#a31638cce55ae9f482cb885775faa968f" title="Consome os bytes acumulados na fila circular e interpreta comandos &quot;$OD\r&quot;." alt="" coords="119,1659,311,1683"/>
+<area shape="poly" id="edge37_Node000001_Node000059" title=" " alt="" coords="32,1238,41,1317,53,1431,74,1544,88,1589,105,1620,123,1637,147,1652,142,1653,120,1642,101,1623,83,1591,69,1545,48,1431,35,1318,32,1244"/>
+<area shape="rect" id="Node000061" href="$mcc_8c.html#a5e8391114a0cf91ac20002be25e3d352" title=" " alt="" coords="151,1043,279,1067"/>
+<area shape="poly" id="edge39_Node000001_Node000061" title=" " alt="" coords="42,1214,190,1076,188,1081,47,1217"/>
+<area shape="rect" id="Node000084" href="$tmr1_8c.html#a20599ceedb13e0d11e236d959938a5e7" title=" " alt="" coords="641,1265,819,1290"/>
+<area shape="poly" id="edge59_Node000001_Node000084" title=" " alt="" coords="52,1239,108,1269,186,1307,279,1345,376,1372,437,1385,485,1391,533,1388,592,1372,625,1358,656,1339,704,1303,708,1299,659,1344,628,1363,594,1378,534,1393,485,1396,436,1390,374,1378,277,1350,184,1312,106,1274,54,1244"/>
+<area shape="rect" id="Node000089" href="$main_8c.html#af20077ec7575198be5f974a6c0d9b0ec" title="Multiplexador da interrupção periódica de 1 ms do Timer 1 (TMR1)." alt="" coords="179,1733,250,1758"/>
+<area shape="poly" id="edge56_Node000001_Node000089" title=" " alt="" coords="32,1239,38,1330,49,1465,59,1536,71,1602,86,1656,105,1693,132,1717,167,1734,162,1735,130,1722,101,1697,81,1658,66,1603,53,1537,44,1466,33,1330,32,1244"/>
+<area shape="rect" id="Node000003" href="$controle_8c.html#a55b85ddda53760e2f3f1e3655ec5fd91" title="Atualiza os indicadores globais de paradas pendentes e destino atual." alt="" coords="416,5,553,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="234,243,278,196,325,136,338,111,345,89,354,68,373,46,403,31,399,35,377,50,359,70,350,91,343,113,329,139,282,199,239,246"/>
+<area shape="rect" id="Node000004" href="$controle_8c.html#a63bbdb4a304e2046d1046415a1a7e4d2" title="Verifica se há ao menos uma chamada pendente testando o início da fila compactada." alt="" coords="670,31,790,55"/>
+<area shape="poly" id="edge8_Node000002_Node000004" title=" " alt="" coords="231,243,309,154,349,112,374,90,425,73,499,60,656,46,652,49,499,66,427,78,376,95,352,116,313,158,235,246"/>
+<area shape="rect" id="Node000005" href="$controle_8c.html#aac209d16ef72b35303acf0d5bd2f1866" title="Executa toda a lógica de atendimento quando a cabine está parada em um andar." alt="" coords="429,153,539,178"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="251,243,309,215,374,188,416,178,412,182,376,194,311,220,255,246"/>
+<area shape="rect" id="Node000026" href="$controle_8c.html#ae9f012370fdc016b392a237762c2904e" title="Avalia se a cabine deve parar ao atingir o sensor de andar durante uma viagem." alt="" coords="444,203,524,227"/>
+<area shape="poly" id="edge5_Node000002_Node000026" title=" " alt="" coords="314,244,431,223,428,227,317,248"/>
+<area shape="rect" id="Node000009" href="$controle_8c.html#a067040948160478a96c484523996979f" title="Percorre a fila ativa para determinar se existe qualquer ponto de embarque ou desembarque adiante da ..." alt="" coords="673,228,787,253"/>
+<area shape="poly" id="edge14_Node000002_Node000009" title=" " alt="" coords="314,257,659,242,656,246,317,262"/>
+<area shape="rect" id="Node000027" href="$controle_8c.html#a89a590e142302230dcc00ce25015203f" title="Verifica de forma atômica se o temporizador g_contadorEsperaMs chegou a zero." alt="" coords="425,301,543,326"/>
+<area shape="poly" id="edge7_Node000002_Node000027" title=" " alt="" coords="314,280,412,299,408,302,317,285"/>
+<area shape="rect" id="Node000014" href="$controle_8c.html#a0aaab124c841708a05807f0c46826ed0" title="Interrompe o motor e inicia a temporização obrigatória de reversão (500 ms)." alt="" coords="452,351,516,375"/>
+<area shape="poly" id="edge9_Node000002_Node000014" title=" " alt="" coords="252,282,311,309,376,335,439,353,435,356,374,340,309,314,254,286"/>
+<area shape="rect" id="Node000015" href="$movimentacao_8c.html#ad380fcc7057720ea004c4c0242d923ca" title="Wrapper do contrato global para parada imediata do motor." alt="" coords="676,376,784,401"/>
+<area shape="poly" id="edge12_Node000002_Node000015" title=" " alt="" coords="233,281,293,337,333,364,376,384,450,402,526,407,598,405,663,399,658,402,599,410,526,413,449,407,374,390,330,369,290,341,234,287"/>
+<area shape="rect" id="Node000028" href="$controle_8c.html#ad3687c7336e1646a28a63f2dfa753013" title="Lê e limpa atomicamente a flag g_eventoSensorAndar levantada pelas ISRs Hall." alt="" coords="430,449,539,474"/>
+<area shape="poly" id="edge11_Node000002_Node000028" title=" " alt="" coords="229,281,289,354,330,394,376,429,417,447,412,449,374,433,327,398,285,358,230,287"/>
+<area shape="rect" id="Node000023" href="$controle_8c.html#a80c783639ade0dbda19465146a86da59" title="Energiza o motor no sentido escolhido e atualiza a coordenada de meio&#45;andares." alt="" coords="456,104,512,129"/>
+<area shape="poly" id="edge13_Node000002_Node000023" title=" " alt="" coords="234,243,293,191,332,163,374,139,407,127,443,120,439,124,409,132,376,144,335,167,297,195,238,246"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="552,22,657,34,652,37,555,27"/>
+<area shape="poly" id="edge6_Node000026_Node000009" title=" " alt="" coords="523,217,660,231,656,234,525,221"/>
+<area shape="poly" id="edge10_Node000014_Node000015" title=" " alt="" coords="516,364,663,380,658,383,518,369"/>
+<area shape="poly" id="edge16_Node000029_Node000003" title=" " alt="" coords="242,99,374,46,420,33,417,37,376,51,246,103"/>
+<area shape="rect" id="Node000031" href="$movimentacao_8c.html#a1038b58603a1c2c40529a97b716b6e9b" title="Inicializa o módulo de movimentação após SYSTEM_Initialize()." alt="" coords="418,599,550,623"/>
+<area shape="poly" id="edge18_Node000030_Node000031" title=" " alt="" coords="293,609,405,609,401,613,296,613"/>
+<area shape="poly" id="edge19_Node000031_Node000044" title=" " alt="" coords="548,596,652,576,648,579,551,600"/>
+<area shape="poly" id="edge21_Node000031_Node000045" title=" " alt="" coords="548,622,652,643,647,646,550,626"/>
+<area shape="rect" id="Node000021" href="$movimentacao_8c.html#a9cf2880de68c577fff79e1c4cf914a27" title="Incorpora ao contador s_pulsos os pulsos acumulados no TMR0 desde a última leitura." alt="" coords="867,524,1033,549"/>
+<area shape="poly" id="edge20_Node000044_Node000021" title=" " alt="" coords="811,550,853,546,849,549,814,555"/>
+<area shape="rect" id="Node000047" href="$comunicacao__interface_8c.html#aed5197e05ac80a3815c169113fe2953d" title="Envia um comando de 16 bits (endereço de registrador + dado) ao MAX7219." alt="" coords="416,1437,552,1462"/>
+<area shape="poly" id="edge23_Node000046_Node000047" title=" " alt="" coords="285,1484,403,1463,399,1466,287,1488"/>
+<area shape="rect" id="Node000050" href="$spi1_8c.html#a75b793019e1495a9eb4c9d40f15fa9f2" title=" " alt="" coords="440,1487,528,1511"/>
+<area shape="poly" id="edge24_Node000046_Node000050" title=" " alt="" coords="293,1496,427,1498,423,1500,294,1502"/>
+<area shape="poly" id="edge26_Node000051_Node000047" title=" " alt="" coords="300,1447,403,1448,398,1451,301,1452"/>
+<area shape="rect" id="Node000053" href="$movimentacao_8c.html#a60df6939603bf3526239c858ba90385b" title="Tarefa periódica não&#45;bloqueante do loop principal." alt="" coords="648,499,812,523"/>
+<area shape="poly" id="edge29_Node000052_Node000053" title=" " alt="" coords="314,503,634,508,630,512,316,508"/>
+<area shape="poly" id="edge30_Node000053_Node000021" title=" " alt="" coords="812,518,854,524,849,526,814,523"/>
+<area shape="rect" id="Node000055" href="$adc_8c.html#a81501f9b96aa9bb8dbe63b49d0f8e909" title=" " alt="" coords="412,1536,556,1561"/>
+<area shape="poly" id="edge32_Node000054_Node000055" title=" " alt="" coords="327,1546,399,1547,394,1549,328,1551"/>
+<area shape="rect" id="Node000057" href="$eusart_8c.html#a69df9acb664d598e88c04f43b6fe01d2" title=" " alt="" coords="674,1609,786,1634"/>
+<area shape="poly" id="edge34_Node000056_Node000057" title=" " alt="" coords="301,1599,661,1616,657,1620,302,1604"/>
+<area shape="rect" id="Node000058" href="$comunicacao__interface_8c.html#ace42e3aafc99e72655f9dc296d82e1ca" title="Converte um inteiro sem sinal em caracteres ASCII com zeros à esquerda e transmite pela EUSART." alt="" coords="398,1635,570,1659"/>
+<area shape="poly" id="edge35_Node000056_Node000058" title=" " alt="" coords="286,1608,400,1630,395,1632,286,1613"/>
+<area shape="poly" id="edge36_Node000058_Node000057" title=" " alt="" coords="570,1635,661,1628,656,1630,571,1641"/>
+<area shape="rect" id="Node000060" href="$controle_8c.html#ab34a27648d622b31084bca4161a56b22" title="Valida e insere uma nova solicitação de viagem na primeira posição livre da fila." alt="" coords="375,1684,593,1709"/>
+<area shape="poly" id="edge38_Node000059_Node000060" title=" " alt="" coords="311,1677,362,1684,357,1685,312,1683"/>
+<area shape="rect" id="Node000062" href="$adc_8c.html#ab0e0ea1662a8e789547210a2d33127e1" title=" " alt="" coords="432,1191,536,1215"/>
+<area shape="poly" id="edge40_Node000061_Node000062" title=" " alt="" coords="228,1065,290,1119,331,1150,376,1175,419,1191,414,1193,374,1180,329,1154,287,1123,229,1071"/>
+<area shape="rect" id="Node000063" href="$cmp1_8c.html#a84bc24b25eabe4579b0322971bd1d86a" title=" " alt="" coords="428,1240,540,1265"/>
+<area shape="poly" id="edge41_Node000061_Node000063" title=" " alt="" coords="224,1065,248,1099,282,1142,326,1187,376,1225,416,1241,411,1243,374,1229,322,1191,278,1145,244,1102,224,1070"/>
+<area shape="rect" id="Node000065" href="$cmp2_8c.html#a6e9b9e6aa4b7a2aad99d146769cd740a" title=" " alt="" coords="428,1289,540,1314"/>
+<area shape="poly" id="edge42_Node000061_Node000065" title=" " alt="" coords="221,1065,243,1108,276,1164,320,1224,347,1251,376,1274,415,1292,410,1294,374,1279,343,1255,316,1228,271,1167,238,1110,222,1071"/>
+<area shape="rect" id="Node000067" href="$eusart_8c.html#a3b17818bce44b045bfad135a0c19035b" title=" " alt="" coords="420,1339,548,1363"/>
+<area shape="poly" id="edge43_Node000061_Node000067" title=" " alt="" coords="220,1065,238,1116,269,1186,290,1223,315,1260,344,1294,376,1323,408,1340,402,1341,374,1328,340,1298,310,1264,285,1226,264,1188,233,1117,220,1070"/>
+<area shape="rect" id="Node000074" href="$fvr_8c.html#a3ed4c32289cb98c4b78395c766f1e740" title=" " alt="" coords="433,747,535,771"/>
+<area shape="poly" id="edge44_Node000061_Node000074" title=" " alt="" coords="217,1042,233,993,264,922,285,884,310,846,340,812,373,782,394,770,420,764,416,767,396,775,377,787,344,816,315,850,290,887,269,924,238,994,222,1043"/>
+<area shape="rect" id="Node000075" href="$mcc_8c.html#a4777dd92514a7e4ef803f9e869006f5d" title=" " alt="" coords="404,796,564,821"/>
+<area shape="poly" id="edge45_Node000061_Node000075" title=" " alt="" coords="219,1041,238,1000,271,943,316,882,343,855,374,831,392,823,388,827,376,836,347,859,320,886,276,946,243,1002,224,1043"/>
+<area shape="rect" id="Node000076" href="$pin__manager_8c.html#a50357774183a136d9490f64ad0d5c6cb" title=" " alt="" coords="399,845,569,870"/>
+<area shape="poly" id="edge46_Node000061_Node000076" title=" " alt="" coords="222,1041,244,1008,278,965,322,919,374,881,391,874,387,878,376,885,326,923,282,968,248,1011,226,1043"/>
+<area shape="rect" id="Node000079" href="$pwm3_8c.html#acd0221627112714d97f95b6c512ad005" title=" " alt="" coords="427,895,541,919"/>
+<area shape="poly" id="edge47_Node000061_Node000079" title=" " alt="" coords="227,1040,287,987,329,956,374,930,414,917,410,921,376,935,331,960,290,991,231,1044"/>
+<area shape="rect" id="Node000080" href="$spi1_8c.html#a0607cad7a6b302950091fea719146a54" title=" " alt="" coords="432,944,536,969"/>
+<area shape="poly" id="edge48_Node000061_Node000080" title=" " alt="" coords="238,1040,299,1010,374,979,420,968,416,971,376,984,301,1015,242,1044"/>
+<area shape="rect" id="Node000081" href="$tmr0_8c.html#a73398a18b711af030af4db3c4c6c15e1" title=" " alt="" coords="428,993,540,1018"/>
+<area shape="poly" id="edge49_Node000061_Node000081" title=" " alt="" coords="278,1041,415,1017,412,1020,281,1046"/>
+<area shape="rect" id="Node000082" href="$tmr1_8c.html#aeca9435d024c8eeada966c9dffbb8427" title=" " alt="" coords="428,1141,540,1166"/>
+<area shape="poly" id="edge50_Node000061_Node000082" title=" " alt="" coords="239,1065,301,1095,376,1126,416,1138,411,1141,374,1131,299,1100,241,1070"/>
+<area shape="rect" id="Node000085" href="$tmr2_8c.html#a46c13c9255379e99c10240229a145d37" title=" " alt="" coords="428,1043,540,1067"/>
+<area shape="poly" id="edge52_Node000061_Node000085" title=" " alt="" coords="278,1053,415,1053,411,1057,281,1057"/>
+<area shape="rect" id="Node000086" href="$tmr4_8c.html#a9d06de36998e68680af819a51c02715b" title=" " alt="" coords="428,697,540,722"/>
+<area shape="poly" id="edge53_Node000061_Node000086" title=" " alt="" coords="216,1042,229,985,258,901,279,855,305,810,336,769,373,733,392,722,415,715,412,718,394,726,377,737,340,772,309,813,284,858,263,903,235,986,221,1043"/>
+<area shape="rect" id="Node000088" href="$mcc_8c.html#a6de6e2435c7dc554df52111e28586835" title=" " alt="" coords="432,1092,536,1117"/>
+<area shape="poly" id="edge55_Node000061_Node000088" title=" " alt="" coords="278,1064,419,1091,415,1094,280,1069"/>
+<area shape="poly" id="edge51_Node000082_Node000084" title=" " alt="" coords="540,1159,594,1177,656,1214,707,1255,701,1255,653,1218,592,1181,541,1165"/>
+<area shape="poly" id="edge54_Node000086_Node000045" title=" " alt="" coords="539,696,652,675,648,678,542,701"/>
+<area shape="rect" id="Node000090" href="$controle_8c.html#a7bb0998b62b733a6bdba9c7e7c47457a" title="Gancho de 1 ms executado em contexto de ISR." alt="" coords="409,1783,559,1807"/>
+<area shape="poly" id="edge57_Node000089_Node000090" title=" " alt="" coords="251,1749,401,1779,395,1780,251,1755"/>
+<area shape="rect" id="Node000091" href="$comunicacao__interface_8c.html#a2aa42cea2b16638a71fb365ed4a20f2d" title="Gancho de 1 ms chamado pela ISR do TMR1 para drenar o hardware da EUSART." alt="" coords="422,1733,547,1758"/>
+<area shape="poly" id="edge58_Node000089_Node000091" title=" " alt="" coords="251,1743,409,1745,404,1746,251,1748"/>
+</map>

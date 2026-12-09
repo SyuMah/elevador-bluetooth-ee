@@ -1,0 +1,15 @@
+<map id="trabalhoAFrente" name="trabalhoAFrente">
+<area shape="rect" id="Node000001" title="Percorre a fila ativa para determinar se existe qualquer ponto de embarque ou desembarque adiante da ..." alt="" coords="672,24,785,48"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#a31a55d08a7a761cebde7659c52ccbbb5" title="Executa um passo não&#45;bloqueante da máquina de estados principal do elevador." alt="" coords="103,17,303,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="654,22,623,20,487,9,351,15,304,20,303,15,351,9,487,4,624,15,659,22"/>
+<area shape="rect" id="Node000004" href="$controle_8c.html#ae9f012370fdc016b392a237762c2904e" title="Avalia se a cabine deve parar ao atingir o sensor de andar durante uma viagem." alt="" coords="366,24,446,48"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="654,36,447,39,446,33,659,36"/>
+<area shape="rect" id="Node000005" href="$controle_8c.html#a37013a82b46e1ecbd61719c1cf6334f5" title="Decide o próximo sentido de movimento a partir de andar segundo a lógica SCAN." alt="" coords="509,73,624,98"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="674,53,610,75,609,70,668,54"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,24,55,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,38,56,39,55,34,89,35"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="348,36,304,39,303,33,354,36"/>
+<area shape="rect" id="Node000006" href="$controle_8c.html#aac209d16ef72b35303acf0d5bd2f1866" title="Executa toda a lógica de atendimento quando a cabine está parada em um andar." alt="" coords="351,73,461,98"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="491,85,462,88,462,83,496,85"/>
+<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="335,69,285,59,286,53,340,69"/>
+</map>

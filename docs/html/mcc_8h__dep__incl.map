@@ -1,0 +1,15 @@
+<map id="elevador_grupo1.X/mcc_generated_files/mcc.h" name="elevador_grupo1.X/mcc_generated_files/mcc.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="555,5,713,44"/>
+<area shape="rect" id="Node000002" href="$comunicacao__interface_8c.html" title="Implementação da comunicação Bluetooth via EUSART (HC&#45;06), aquisição analógica de temperatura via ADC..." alt="" coords="5,99,215,138"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="540,43,228,95,196,101,195,96,227,89,540,37"/>
+<area shape="rect" id="Node000003" href="$controle_8c.html" title="Implementação da máquina de estados de controle, escalonamento de chamadas (algoritmo SCAN) e base de..." alt="" coords="239,106,429,131"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="561,49,373,108,371,103,555,49"/>
+<area shape="rect" id="Node000004" href="$main_8c.html" title="Arquivo principal de inicialização, alocação de estado global e superloop cooperativo do sistema Elev..." alt="" coords="452,106,624,131"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="606,54,551,108,549,103,601,56"/>
+<area shape="rect" id="Node000005" href="$interrupt__manager_8c.html" title=" " alt="" coords="648,92,815,145"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="666,52,706,92,701,91,664,57"/>
+<area shape="rect" id="Node000006" href="$mcc_8c.html" title=" " alt="" coords="839,99,997,138"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="707,47,863,98,857,98,706,52"/>
+<area shape="rect" id="Node000007" href="$movimentacao_8c.html" title="Implementação do controle da ponte H (TB6612FNG), leitura dos sensores Hall (A3144),..." alt="" coords="1021,106,1250,131"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="728,39,1009,89,1081,106,1075,105,1008,95,727,45"/>
+</map>

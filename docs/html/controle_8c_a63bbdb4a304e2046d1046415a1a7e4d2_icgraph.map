@@ -1,0 +1,13 @@
+<map id="existeSolicitacao" name="existeSolicitacao">
+<area shape="rect" id="Node000001" title="Verifica se há ao menos uma chamada pendente testando o início da fila compactada." alt="" coords="536,38,657,62"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#a55b85ddda53760e2f3f1e3655ec5fd91" title="Atualiza os indicadores globais de paradas pendentes e destino atual." alt="" coords="351,62,488,86"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="523,60,489,67,488,62,518,60"/>
+<area shape="rect" id="Node000003" href="$controle_8c.html#a31a55d08a7a761cebde7659c52ccbbb5" title="Executa um passo não&#45;bloqueante da máquina de estados principal do elevador." alt="" coords="103,5,303,44"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="518,46,303,34,303,28,523,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="345,58,291,47,291,42,350,58"/>
+<area shape="rect" id="Node000005" href="$controle_8c.html#a19d9347fa5137f2cf1c1f4de2f373daa" title="Inicializa a fila de solicitações, limpa flags internas de controle e coloca a máquina de estados em ..." alt="" coords="125,68,280,93"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="333,77,281,81,281,76,338,76"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,40,55,65"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="85,45,56,51,54,46,89,42"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="108,67,55,59,55,54,112,64"/>
+</map>

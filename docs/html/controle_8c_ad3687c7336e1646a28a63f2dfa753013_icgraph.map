@@ -1,0 +1,7 @@
+<map id="lerEventoAndar" name="lerEventoAndar">
+<area shape="rect" id="Node000001" title="Lê e limpa atomicamente a flag g_eventoSensorAndar levantada pelas ISRs Hall." alt="" coords="351,12,460,37"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#a31a55d08a7a761cebde7659c52ccbbb5" title="Executa um passo não&#45;bloqueante da máquina de estados principal do elevador." alt="" coords="103,5,303,44"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="333,25,304,27,303,22,338,25"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,12,55,37"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="84,26,55,27,55,22,89,24"/>
+</map>

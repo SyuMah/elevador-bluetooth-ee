@@ -1,0 +1,5 @@
+<map id="SERIAL_ProcessarRecepcao" name="SERIAL_ProcessarRecepcao">
+<area shape="rect" id="Node000001" title="Consome os bytes drenados da EUSART pela ISR de 1 ms e interpreta comandos." alt="" coords="5,5,198,30"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#ab34a27648d622b31084bca4161a56b22" title="Valida e insere uma nova solicitação de viagem na primeira posição livre da fila." alt="" coords="246,5,464,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,15,233,18,228,18,198,20"/>
+</map>

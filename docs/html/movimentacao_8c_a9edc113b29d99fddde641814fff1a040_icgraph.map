@@ -1,0 +1,5 @@
+<map id="SENSORES_AtualizarPosicaoVelocidade" name="SENSORES_AtualizarPosicaoVelocidade">
+<area shape="rect" id="Node000001" title="Wrapper do contrato global para atualização periódica de posição e velocidade." alt="" coords="103,5,302,44"/>
+<area shape="rect" id="Node000002" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,12,55,37"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,26,56,27,55,22,89,24"/>
+</map>

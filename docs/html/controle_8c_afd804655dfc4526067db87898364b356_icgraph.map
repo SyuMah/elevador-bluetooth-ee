@@ -1,0 +1,18 @@
+<map id="sentidoPassageiro" name="sentidoPassageiro">
+<area shape="rect" id="Node000001" title="Retorna o sentido desejado pelo passageiro (SUBIR ou DESCER)." alt="" coords="856,49,984,73"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#aac209d16ef72b35303acf0d5bd2f1866" title="Executa toda a lógica de atendimento quando a cabine está parada em um andar." alt="" coords="351,73,461,97"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="838,66,462,85,461,80,843,64"/>
+<area shape="rect" id="Node000005" href="$controle_8c.html#ae9f012370fdc016b392a237762c2904e" title="Avalia se a cabine deve parar ao atingir o sensor de andar durante uma viagem." alt="" coords="527,122,606,147"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="879,80,809,106,700,126,607,135,606,130,699,121,807,101,874,81"/>
+<area shape="rect" id="Node000006" href="$controle_8c.html#a37013a82b46e1ecbd61719c1cf6334f5" title="Decide o próximo sentido de movimento a partir de andar segundo a lógica SCAN." alt="" coords="509,23,624,48"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="881,41,847,27,807,14,756,9,704,10,614,25,613,20,704,5,757,3,809,9,849,22,886,41"/>
+<area shape="rect" id="Node000007" href="$controle_8c.html#a910a033afa4354de211c3166ee550d03" title="Retorna o sentido de deslocamento dos passageiros atualmente embarcados." alt="" coords="672,23,808,48"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="838,50,808,48,808,43,843,50"/>
+<area shape="rect" id="Node000003" href="$controle_8c.html#a31a55d08a7a761cebde7659c52ccbbb5" title="Executa um passo não&#45;bloqueante da máquina de estados principal do elevador." alt="" coords="103,91,303,130"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="333,94,304,101,303,95,338,93"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,98,55,123"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="85,112,56,113,55,108,89,109"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="508,131,303,120,304,114,514,130"/>
+<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="512,53,449,75,448,70,507,54"/>
+<area shape="poly" id="edge9_Node000007_Node000006" title=" " alt="" coords="653,36,624,38,624,33,658,36"/>
+</map>

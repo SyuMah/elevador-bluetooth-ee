@@ -1,26 +1,26 @@
 /**
  * @file comunicacao_interface.h
- * @brief Interface p˙blica do mÛdulo de comunicaÁ„o Bluetooth (EUSART / HC-06),
- *        aquisiÁ„o de temperatura (ADC / LM35) e exibiÁ„o visual na matriz de LEDs
+ * @brief Interface p√∫blica do m√≥dulo de comunica√ß√£o Bluetooth (EUSART / HC-06),
+ *        aquisi√ß√£o de temperatura (ADC / LM35) e exibi√ß√£o visual na matriz de LEDs
  *        8x8 (SPI / MAX7219) para o PIC16F1827.
- * @details Re˙ne as rotinas de interface homem-m·quina e telemetria do elevador:
- *          - **ComunicaÁ„o Serial (EUSART @ 19.200 bps, 8N1):** recebe comandos remotos
- *            no formato @c "$OD\r" via buffer circular alimentado por interrupÁ„o de 1 ms
+ * @details Re√∫ne as rotinas de interface homem-m√°quina e telemetria do elevador:
+ *          - **Comunica√ß√£o Serial (EUSART @ 19.200 bps, 8N1):** recebe comandos remotos
+ *            no formato @c "$OD\r" via buffer circular alimentado por interrup√ß√£o de 1 ms
  *            e transmite pacotes de telemetria a cada 300 ms;
- *          - **Sensoriamento AnalÛgico (ADC 10 bits, canal AN2 / RA2):** converte o sinal
- *            do sensor LM35 (10 mV/∞C) em dÈcimos de grau Celsius usando aritmÈtica
+ *          - **Sensoriamento Anal√≥gico (ADC 10 bits, canal AN2 / RA2):** converte o sinal
+ *            do sensor LM35 (10 mV/¬∞C) em d√©cimos de grau Celsius usando aritm√©tica
  *            inteira;
  *          - **Display Matricial (MSSP1 / SPI Modo 0 @ 1 MHz, CS em RB1):** controla o
- *            driver MAX7219 para exibir o andar atual, a seta de direÁ„o e os andares
+ *            driver MAX7219 para exibir o andar atual, a seta de dire√ß√£o e os andares
  *            com chamadas pendentes.
  *
- *          **Mapeamento elÈtrico dos perifÈricos deste mÛdulo:**
+ *          **Mapeamento el√©trico dos perif√©ricos deste m√≥dulo:**
  *          - RX   | RB2 | EUSART RX (remapeado via APFCON0) conectado ao TX do HC-06;
  *          - TX   | RB5 | EUSART TX (remapeado via APFCON0) conectado ao RX do HC-06;
- *          - LM35 | RA2 | Entrada analÛgica AN2 (Vref+ = VDD = 5,0 V);
+ *          - LM35 | RA2 | Entrada anal√≥gica AN2 (Vref+ = VDD = 5,0 V);
  *          - SCK1 | RB4 | Clock SPI (1 MHz) para o controlador MAX7219;
- *          - SDO1 | RA6 | SaÌda de dados SPI (remapeada via APFCON0) -> DIN do MAX7219;
- *          - CS   | RB1 | Chip Select / LOAD (ativo em nÌvel baixo) do MAX7219.
+ *          - SDO1 | RA6 | Sa√≠da de dados SPI (remapeada via APFCON0) -> DIN do MAX7219;
+ *          - CS   | RB1 | Chip Select / LOAD (ativo em n√≠vel baixo) do MAX7219.
  */
 
 #ifndef COMUNICACAO_INTERFACE_H
@@ -36,11 +36,11 @@
  * ============================================================================ */
 
 /**
- * @brief Inicializa a comunicaÁ„o SPI com o controlador MAX7219 e limpa os buffers.
+ * @brief Inicializa a comunica√ß√£o SPI com o controlador MAX7219 e limpa os buffers.
  * @details Coloca o pino CS (RB1) em repouso alto, habilita o barramento MSSP1 (@c SPI1_Open),
- *          configura os registradores internos do MAX7219 (sem decodificaÁ„o BCD, varredura
- *          das 8 colunas, brilho mÈdio e saÌda do modo shutdown), apaga todos os LEDs e
- *          reinicia o estado do parser de recepÁ„o serial.
+ *          configura os registradores internos do MAX7219 (sem decodifica√ß√£o BCD, varredura
+ *          das 8 colunas, brilho m√©dio e sa√≠da do modo shutdown), apaga todos os LEDs e
+ *          reinicia o estado do parser de recep√ß√£o serial.
  */
 void INTERFACE_Inicializar(void);
 
@@ -49,26 +49,26 @@ void INTERFACE_Inicializar(void);
  * ============================================================================ */
 
 /**
- * @brief Gancho de 1 ms executado dentro da ISR do TMR1 para drenar a recepÁ„o UART.
- * @details Como o registrador @c RCREG do PIC16F1827 armazena apenas 2 bytes, esta funÁ„o
+ * @brief Gancho de 1 ms executado dentro da ISR do TMR1 para drenar a recep√ß√£o UART.
+ * @details Como o registrador @c RCREG do PIC16F1827 armazena apenas 2 bytes, esta fun√ß√£o
  *          transfere imediatamente os bytes recebidos para uma fila circular interna de
- *          32 posiÁıes, evitando perda de dados (*overrun*) durante operaÁıes no loop.
+ *          32 posi√ß√µes, evitando perda de dados (*overrun*) durante opera√ß√µes no loop.
  */
 void SERIAL_Tick1ms(void);
 
 /**
  * @brief Consome os bytes acumulados na fila circular e interpreta quadros @c "$OD\r".
  * @details Sincroniza no delimitador inicial @c '$', valida se origem (@c 'O') e destino
- *          (@c 'D') est„o na faixa @c '0'..'3' com origem != destino e, ao detectar @c '\r',
- *          insere a solicitaÁ„o na fila do mÛdulo de controle via CONTROLE_AdicionarSolicitacao().
+ *          (@c 'D') est√£o na faixa @c '0'..'3' com origem != destino e, ao detectar @c '\r',
+ *          insere a solicita√ß√£o na fila do m√≥dulo de controle via CONTROLE_AdicionarSolicitacao().
  */
 void SERIAL_ProcessarRecepcao(void);
 
 /**
  * @brief Formata e transmite o pacote de telemetria @c "$A,D,M,HHH,VV.V,TTT.T\r" a cada 300 ms.
- * @details Verifica a flag @c g_flagTelemetria300ms sinalizada pelo TMR1, captura uma cÛpia
- *          atÙmica de @c g_elevador (desabilitando @c GIE brevemente) e envia os campos ASCII
- *          formatados em inteiros sem depender de @c sprintf(), economizando memÛria Flash.
+ * @details Verifica a flag @c g_flagTelemetria300ms sinalizada pelo TMR1, captura uma c√≥pia
+ *          at√¥mica de @c g_elevador (desabilitando @c GIE brevemente) e envia os campos ASCII
+ *          formatados em inteiros sem depender de @c sprintf(), economizando mem√≥ria Flash.
  */
 void SERIAL_EnviarTelemetria(void);
 
@@ -77,19 +77,19 @@ void SERIAL_EnviarTelemetria(void);
  * ============================================================================ */
 
 /**
- * @brief Executa a convers„o ADC do sensor LM35 (canal AN2 / RA2) e atualiza a temperatura.
- * @details Converte a leitura de 10 bits para dÈcimos de grau Celsius atravÈs da aproximaÁ„o
+ * @brief Executa a convers√£o ADC do sensor LM35 (canal AN2 / RA2) e atualiza a temperatura.
+ * @details Converte a leitura de 10 bits para d√©cimos de grau Celsius atrav√©s da aproxima√ß√£o
  *          inteira <tt>(ADC * 39) >> 3</tt> (erro < 0,2% para Vref = 5,0 V), satura em 999
- *          (99,9 ∞C) e grava @c g_elevador.temperaturaDeciC de forma atÙmica (@c GIE = 0).
+ *          (99,9 ¬∞C) e grava @c g_elevador.temperaturaDeciC de forma at√¥mica (@c GIE = 0).
  */
 void SENSORES_AtualizarTemperatura(void);
 
 /**
  * @brief Atualiza a matriz de LEDs 8x8 (MAX7219) com o estado atual do elevador.
- * @details LÍ atomicamente @c ultimoAndar, @c estadoAtual e @c mascaraParadas de @c g_elevador,
+ * @details L√™ atomicamente @c ultimoAndar, @c estadoAtual e @c mascaraParadas de @c g_elevador,
  *          monta o bitmap das 8 colunas (algarismo do andar nas colunas 1..4, seta de sentido
  *          nas colunas 6..8 e bits de paradas pendentes na base da coluna 8) e transmite
- *          via SPI compensando o espelhamento horizontal da montagem fÌsica.
+ *          via SPI compensando o espelhamento horizontal da montagem f√≠sica.
  */
 void MATRIZ_AtualizarDisplay(void);
 

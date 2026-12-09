@@ -1,25 +1,25 @@
 /**
  * @file controle.c
- * @brief ImplementaÁ„o da m·quina de estados de controle, escalonamento de chamadas
+ * @brief Implementa√ß√£o da m√°quina de estados de controle, escalonamento de chamadas
  *        (algoritmo SCAN) e base de tempo do elevador.
- * @details Decisıes de arquitetura e implementaÁ„o:
- *          - **Algoritmo SCAN (elevador):** a cabine mantÈm o sentido de deslocamento
- *            enquanto houver embarques ou desembarques ‡ frente, invertendo a direÁ„o
- *            somente quando n„o restar trabalho adiante. Passageiros aguardando na
- *            plataforma sÛ embarcam quando o sentido escolhido coincide com o destino;
+ * @details Decis√µes de arquitetura e implementa√ß√£o:
+ *          - **Algoritmo SCAN (elevador):** a cabine mant√©m o sentido de deslocamento
+ *            enquanto houver embarques ou desembarques √† frente, invertendo a dire√ß√£o
+ *            somente quando n√£o restar trabalho adiante. Passageiros aguardando na
+ *            plataforma s√≥ embarcam quando o sentido escolhido coincide com o destino;
  *          - **Coordenadas em meio-andares (@c pos2):** cada andar inteiro equivale a 2
  *            unidades (<tt>pos2 = andar << 1</tt>). Valores pares (0, 2, 4, 6) representam a
- *            cabine alinhada sobre um sensor Hall, enquanto valores Ìmpares (1, 3, 5)
- *            indicam deslocamento entre andares. Isso permite avaliar com precis„o
- *            quais andares est„o "‡ frente" mesmo quando uma chamada chega em tr‚nsito;
- *          - **Fila compactada de solicitaÁıes:** @c g_filaSolicitacoes È mantida sempre
- *            contÌgua a partir do Ìndice 0 (chamada mais antiga primeiro), evitando
- *            fragmentaÁ„o e simplificando a busca do prÛximo destino;
- *          - **TemporizaÁıes de seguranÁa:** garante janela de espera de porta
- *            (@c TEMPO_ESPERA_PORTA_MS) apÛs embarque/desembarque e tempo morto de
- *            revers„o (@c TEMPO_REVERSAO_MS = 500 ms) antes de inverter o sentido do motor;
- *          - **ConcorrÍncia segura:** contadores de 16 bits e flags compartilhadas com as
- *            ISRs (timer de 1 ms e sensores Hall) s„o lidos e alterados com @c GIE = 0.
+ *            cabine alinhada sobre um sensor Hall, enquanto valores √≠mpares (1, 3, 5)
+ *            indicam deslocamento entre andares. Isso permite avaliar com precis√£o
+ *            quais andares est√£o "√† frente" mesmo quando uma chamada chega em tr√¢nsito;
+ *          - **Fila compactada de solicita√ß√µes:** @c g_filaSolicitacoes √© mantida sempre
+ *            cont√≠gua a partir do √≠ndice 0 (chamada mais antiga primeiro), evitando
+ *            fragmenta√ß√£o e simplificando a busca do pr√≥ximo destino;
+ *          - **Temporiza√ß√µes de seguran√ßa:** garante janela de espera de porta
+ *            (@c TEMPO_ESPERA_PORTA_MS) ap√≥s embarque/desembarque e tempo morto de
+ *            revers√£o (@c TEMPO_REVERSAO_MS = 500 ms) antes de inverter o sentido do motor;
+ *          - **Concorr√™ncia segura:** contadores de 16 bits e flags compartilhadas com as
+ *            ISRs (timer de 1 ms e sensores Hall) s√£o lidos e alterados com @c GIE = 0.
  */
 
 #include "mcc_generated_files/mcc.h"
@@ -34,13 +34,13 @@
 #define SUBIR       1U                  /**< Sentido ascendente (@c direcaoAtual = 1). */
 #define NENHUM      2U                  /**< Sem sentido definido (fila vazia). */
 
-#define ANDAR_TOPO  (TOTAL_ANDARES - 1U)/**< Õndice do ˙ltimo andar (3). */
+#define ANDAR_TOPO  (TOTAL_ANDARES - 1U)/**< √çndice do √∫ltimo andar (3). */
 
-static volatile uint16_t tickMs = 0U;   /**< RelÛgio livre de 1 ms (wrap natural de 16 bits). */
+static volatile uint16_t tickMs = 0U;   /**< Rel√≥gio livre de 1 ms (wrap natural de 16 bits). */
 
-static uint8_t pos2 = 0U;               /**< Coordenada em meio-andares: par = alinhado no andar, Ìmpar = em tr‚nsito. */
+static uint8_t pos2 = 0U;               /**< Coordenada em meio-andares: par = alinhado no andar, √≠mpar = em tr√¢nsito. */
 static bool retornando = false;         /**< Indica retorno ocioso em andamento ao andar 0 (@c true). */
-static bool paradaServico = false;      /**< Indica se a ˙ltima parada teve embarque ou desembarque (@c true). */
+static bool paradaServico = false;      /**< Indica se a √∫ltima parada teve embarque ou desembarque (@c true). */
 static bool novaSolicitacao = false;    /**< Sinaliza entrada de nova chamada no ciclo atual (@c true). */
 static uint8_t sentidoReversao = SUBIR; /**< Sentido alvo armazenado durante o tempo morto de espera de 500 ms. */
 
@@ -50,8 +50,8 @@ static uint8_t sentidoReversao = SUBIR; /**< Sentido alvo armazenado durante o t
 
 /**
  * @brief Gancho de 1 ms executado em contexto de ISR.
- * @details Incrementa o relÛgio livre @c tickMs, decrementa o temporizador geral de espera
- *          (@c g_contadorEsperaMs, usado para porta ou revers„o) e dispara a flag periÛdica
+ * @details Incrementa o rel√≥gio livre @c tickMs, decrementa o temporizador geral de espera
+ *          (@c g_contadorEsperaMs, usado para porta ou revers√£o) e dispara a flag peri√≥dica
  *          de telemetria (@c g_flagTelemetria300ms) a cada @c TEMPO_TELEMETRIA_MS (300 ms).
  */
 void CONTROLE_Tick1ms(void) {
@@ -68,7 +68,7 @@ void CONTROLE_Tick1ms(void) {
 }
 
 /**
- * @brief Retorna o tempo decorrido em milissegundos com leitura atÙmica de 16 bits.
+ * @brief Retorna o tempo decorrido em milissegundos com leitura at√¥mica de 16 bits.
  * @details Desabilita @c GIE brevemente para impedir que a ISR altere @c tickMs entre a leitura
  *          dos bytes baixo e alto.
  * @return Tempo atual decorrido em milissegundos (@c tickMs).
@@ -83,9 +83,9 @@ uint16_t CONTROLE_TempoMs(void) {
 }
 
 /**
- * @brief Carrega o temporizador decrescente @c g_contadorEsperaMs de forma atÙmica.
- * @details Utilizado para contabilizar tempos de porta aberta e espera de revers„o.
- * @param ms DuraÁ„o da espera em milissegundos.
+ * @brief Carrega o temporizador decrescente @c g_contadorEsperaMs de forma at√¥mica.
+ * @details Utilizado para contabilizar tempos de porta aberta e espera de revers√£o.
+ * @param ms Dura√ß√£o da espera em milissegundos.
  */
 static void iniciarEspera(uint16_t ms) {
     bool gie = INTCONbits.GIE;
@@ -95,8 +95,8 @@ static void iniciarEspera(uint16_t ms) {
 }
 
 /**
- * @brief Verifica de forma atÙmica se o temporizador @c g_contadorEsperaMs chegou a zero.
- * @return @c true se o tempo de espera foi concluÌdo (@c g_contadorEsperaMs == 0); @c false caso contr·rio.
+ * @brief Verifica de forma at√¥mica se o temporizador @c g_contadorEsperaMs chegou a zero.
+ * @return @c true se o tempo de espera foi conclu√≠do (@c g_contadorEsperaMs == 0); @c false caso contr√°rio.
  */
 static bool esperaConcluida(void) {
     bool fim;
@@ -108,10 +108,10 @@ static bool esperaConcluida(void) {
 }
 
 /**
- * @brief LÍ e limpa atomicamente a flag @c g_eventoSensorAndar levantada pelas ISRs Hall.
- * @details A operaÁ„o *test-and-clear* com @c GIE = 0 evita perder uma nova detecÁ„o de andar
+ * @brief L√™ e limpa atomicamente a flag @c g_eventoSensorAndar levantada pelas ISRs Hall.
+ * @details A opera√ß√£o *test-and-clear* com @c GIE = 0 evita perder uma nova detec√ß√£o de andar
  *          ocorrida exatamente entre a leitura e a limpeza da flag.
- * @return @c true se houve detecÁ„o de sensor de andar desde a ˙ltima leitura; @c false caso contr·rio.
+ * @return @c true se houve detec√ß√£o de sensor de andar desde a √∫ltima leitura; @c false caso contr√°rio.
  */
 static bool lerEventoAndar(void) {
     bool ev;
@@ -130,26 +130,26 @@ static bool lerEventoAndar(void) {
 /**
  * @brief Retorna o sentido desejado pelo passageiro (@c SUBIR ou @c DESCER).
  * @param[in] s Ponteiro para a estrutura @ref Solicitacao_t a ser avaliada.
- * @return @c SUBIR se o destino for maior que a origem; @c DESCER caso contr·rio.
+ * @return @c SUBIR se o destino for maior que a origem; @c DESCER caso contr√°rio.
  */
 static uint8_t sentidoPassageiro(const Solicitacao_t *s) {
     return (s->destino > s->origem) ? SUBIR : DESCER;
 }
 
 /**
- * @brief Retorna o prÛximo andar-alvo da solicitaÁ„o.
+ * @brief Retorna o pr√≥ximo andar-alvo da solicita√ß√£o.
  * @param[in] s Ponteiro para a estrutura @ref Solicitacao_t a ser consultada.
- * @return Õndice do andar de destino se o passageiro j· estiver embarcado, ou o andar de origem caso contr·rio.
+ * @return √çndice do andar de destino se o passageiro j√° estiver embarcado, ou o andar de origem caso contr√°rio.
  */
 static uint8_t alvo(const Solicitacao_t *s) {
     return s->embarcado ? s->destino : s->origem;
 }
 
 /**
- * @brief Remove a solicitaÁ„o no Ìndice @p i deslocando os elementos seguintes para frente.
- * @details MantÈm a fila @c g_filaSolicitacoes sempre compactada (sem lacunas) para que a chamada
- *          mais antiga permaneÁa no Ìndice 0 e a verificaÁ„o de fila vazia seja imediata.
- * @param i Õndice do elemento a ser removido da fila (0..@c MAX_SOLICITACOES - 1).
+ * @brief Remove a solicita√ß√£o no √≠ndice @p i deslocando os elementos seguintes para frente.
+ * @details Mant√©m a fila @c g_filaSolicitacoes sempre compactada (sem lacunas) para que a chamada
+ *          mais antiga permane√ßa no √≠ndice 0 e a verifica√ß√£o de fila vazia seja imediata.
+ * @param i √çndice do elemento a ser removido da fila (0..@c MAX_SOLICITACOES - 1).
  */
 static void removerSolicitacao(uint8_t i) {
     for (; i < (MAX_SOLICITACOES - 1U); i++) {
@@ -159,20 +159,20 @@ static void removerSolicitacao(uint8_t i) {
 }
 
 /**
- * @brief Verifica se h· ao menos uma chamada pendente testando o inÌcio da fila compactada.
- * @return @c true se existir solicitaÁ„o ativa na fila; @c false caso contr·rio.
+ * @brief Verifica se h√° ao menos uma chamada pendente testando o in√≠cio da fila compactada.
+ * @return @c true se existir solicita√ß√£o ativa na fila; @c false caso contr√°rio.
  */
 static bool existeSolicitacao(void) {
     return g_filaSolicitacoes[0].ativa;
 }
 
 /**
- * @brief Valida e insere uma nova solicitaÁ„o de viagem na primeira posiÁ„o livre da fila.
+ * @brief Valida e insere uma nova solicita√ß√£o de viagem na primeira posi√ß√£o livre da fila.
  * @details Rejeita andares fora da faixa <tt>[0..TOTAL_ANDARES-1]</tt>, chamadas com origem igual ao
- *          destino ou fila cheia; sinaliza @c novaSolicitacao para reavaliaÁ„o imediata.
- * @param origem Õndice do andar de embarque (0..@c TOTAL_ANDARES - 1).
- * @param destino Õndice do andar de desembarque (0..@c TOTAL_ANDARES - 1).
- * @return @c true se a solicitaÁ„o foi validada e inserida na fila; @c false se inv·lida ou se a fila estiver cheia.
+ *          destino ou fila cheia; sinaliza @c novaSolicitacao para reavalia√ß√£o imediata.
+ * @param origem √çndice do andar de embarque (0..@c TOTAL_ANDARES - 1).
+ * @param destino √çndice do andar de desembarque (0..@c TOTAL_ANDARES - 1).
+ * @return @c true se a solicita√ß√£o foi validada e inserida na fila; @c false se inv√°lida ou se a fila estiver cheia.
  */
 bool CONTROLE_AdicionarSolicitacao(uint8_t origem, uint8_t destino) {
     if ((origem >= TOTAL_ANDARES) || (destino >= TOTAL_ANDARES) || (origem == destino)) {
@@ -196,11 +196,11 @@ bool CONTROLE_AdicionarSolicitacao(uint8_t origem, uint8_t destino) {
  * ============================================================================ */
 
 /**
- * @brief Verifica se @p andar est· estritamente adiante da posiÁ„o atual @c pos2 no sentido informado.
- * @details Utiliza a escala de meio-andares (<tt>a2 = andar << 1</tt>) para comparaÁ„o.
- * @param andar Õndice do andar a ser verificado.
+ * @brief Verifica se @p andar est√° estritamente adiante da posi√ß√£o atual @c pos2 no sentido informado.
+ * @details Utiliza a escala de meio-andares (<tt>a2 = andar << 1</tt>) para compara√ß√£o.
+ * @param andar √çndice do andar a ser verificado.
  * @param sentido Sentido de deslocamento (@c SUBIR ou @c DESCER).
- * @return @c true se o andar estiver adiante no sentido informado; @c false caso contr·rio.
+ * @return @c true se o andar estiver adiante no sentido informado; @c false caso contr√°rio.
  */
 static bool aFrente(uint8_t andar, uint8_t sentido) {
     uint8_t a2 = (uint8_t)(andar << 1);
@@ -210,7 +210,7 @@ static bool aFrente(uint8_t andar, uint8_t sentido) {
 /**
  * @brief Percorre a fila ativa para determinar se existe qualquer ponto de embarque ou desembarque adiante da cabine.
  * @param sentido Sentido de deslocamento atual (@c SUBIR ou @c DESCER).
- * @return @c true se houver origem (n„o embarcada) ou destino (embarcado) ‡ frente; @c false caso contr·rio.
+ * @return @c true se houver origem (n√£o embarcada) ou destino (embarcado) √† frente; @c false caso contr√°rio.
  */
 static bool trabalhoAFrente(uint8_t sentido) {
     for (uint8_t i = 0U; i < MAX_SOLICITACOES; i++) {
@@ -223,13 +223,13 @@ static bool trabalhoAFrente(uint8_t sentido) {
 
 /**
  * @brief Avalia se a cabine deve parar ao atingir o sensor de @p andar durante uma viagem.
- * @details CondiÁıes de parada:
- *          1. Chegada ao tÈrreo em retorno ocioso;
- *          2. Limites fÌsicos do poÁo (topo subindo ou tÈrreo descendo);
+ * @details Condi√ß√µes de parada:
+ *          1. Chegada ao t√©rreo em retorno ocioso;
+ *          2. Limites f√≠sicos do po√ßo (topo subindo ou t√©rreo descendo);
  *          3. Desembarque de passageiro a bordo;
  *          4. Embarque de passageiro neste andar que siga no mesmo sentido ou no ponto
- *             de virada do algoritmo SCAN (quando n„o h· mais trabalho ‡ frente).
- * @param andar Õndice do andar cujo sensor foi atingido.
+ *             de virada do algoritmo SCAN (quando n√£o h√° mais trabalho √† frente).
+ * @param andar √çndice do andar cujo sensor foi atingido.
  * @param sentido Sentido atual de deslocamento (@c SUBIR ou @c DESCER).
  * @return @c true se a cabine deve parar neste andar; @c false se deve passar direto.
  */
@@ -275,16 +275,16 @@ static uint8_t sentidoEmbarcados(void) {
 }
 
 /**
- * @brief Decide o prÛximo sentido de movimento a partir de @p andar segundo a lÛgica SCAN.
+ * @brief Decide o pr√≥ximo sentido de movimento a partir de @p andar segundo a l√≥gica SCAN.
  * @details Ordem de prioridade:
- *          1. Sentido dos passageiros j· embarcados;
- *          2. ManutenÁ„o do sentido atual se houver chamadas ‡ frente ou passageiros
- *             esperando neste andar na mesma direÁ„o;
- *          3. Invers„o para o sentido oposto se houver trabalho atr·s;
- *          4. @c NENHUM caso n„o existam solicitaÁıes pendentes.
- * @param andar Õndice do andar atual onde a decis„o est· sendo tomada.
- * @param sentido Sentido anterior ou de referÍncia (@c SUBIR ou @c DESCER).
- * @return PrÛximo sentido escolhido (@c SUBIR, @c DESCER ou @c NENHUM).
+ *          1. Sentido dos passageiros j√° embarcados;
+ *          2. Manuten√ß√£o do sentido atual se houver chamadas √† frente ou passageiros
+ *             esperando neste andar na mesma dire√ß√£o;
+ *          3. Invers√£o para o sentido oposto se houver trabalho atr√°s;
+ *          4. @c NENHUM caso n√£o existam solicita√ß√µes pendentes.
+ * @param andar √çndice do andar atual onde a decis√£o est√° sendo tomada.
+ * @param sentido Sentido anterior ou de refer√™ncia (@c SUBIR ou @c DESCER).
+ * @return Pr√≥ximo sentido escolhido (@c SUBIR, @c DESCER ou @c NENHUM).
  */
 static uint8_t escolherSentido(uint8_t andar, uint8_t sentido) {
     uint8_t aBordo = sentidoEmbarcados();
@@ -314,8 +314,8 @@ static uint8_t escolherSentido(uint8_t andar, uint8_t sentido) {
 
 /**
  * @brief Energiza o motor no sentido escolhido e atualiza a coordenada de meio-andares.
- * @details Se a cabine estava alinhada sobre um sensor (@c pos2 par), avanÁa 1 unidade em
- *          @c pos2 para registrar que deixou o andar e entrou em tr‚nsito.
+ * @details Se a cabine estava alinhada sobre um sensor (@c pos2 par), avan√ßa 1 unidade em
+ *          @c pos2 para registrar que deixou o andar e entrou em tr√¢nsito.
  * @param sentido Sentido de movimento desejado (@c SUBIR ou @c DESCER).
  */
 static void mover(uint8_t sentido) {
@@ -329,10 +329,10 @@ static void mover(uint8_t sentido) {
 }
 
 /**
- * @brief Interrompe o motor e inicia a temporizaÁ„o obrigatÛria de revers„o (500 ms).
- * @details Protege a ponte H e o conjunto mec‚nico contra invers„o brusca de polaridade,
+ * @brief Interrompe o motor e inicia a temporiza√ß√£o obrigat√≥ria de revers√£o (500 ms).
+ * @details Protege a ponte H e o conjunto mec√¢nico contra invers√£o brusca de polaridade,
  *          configurando o estado para @c ESTADO_REVERSAO.
- * @param sentido Novo sentido desejado apÛs o tÈrmino do tempo morto (@c SUBIR ou @c DESCER).
+ * @param sentido Novo sentido desejado ap√≥s o t√©rmino do tempo morto (@c SUBIR ou @c DESCER).
  */
 static void inverter(uint8_t sentido) {
     MOTOR_Parar();
@@ -342,10 +342,10 @@ static void inverter(uint8_t sentido) {
 }
 
 /**
- * @brief Inicia deslocamento verificando a necessidade de tempo morto de revers„o.
- * @details Se houve mudanÁa de sentido sem uma parada de serviÁo prÈvia (que j· teria
+ * @brief Inicia deslocamento verificando a necessidade de tempo morto de revers√£o.
+ * @details Se houve mudan√ßa de sentido sem uma parada de servi√ßo pr√©via (que j√° teria
  *          mantido o motor parado durante @c TEMPO_ESPERA_PORTA_MS), aciona inverter();
- *          caso contr·rio, chama mover() diretamente.
+ *          caso contr√°rio, chama mover() diretamente.
  * @param sentido Sentido de deslocamento desejado (@c SUBIR ou @c DESCER).
  */
 static void partir(uint8_t sentido) {
@@ -357,16 +357,16 @@ static void partir(uint8_t sentido) {
 }
 
 /**
- * @brief Executa toda a lÛgica de atendimento quando a cabine est· parada em um andar.
- * @details SequÍncia de operaÁ„o:
+ * @brief Executa toda a l√≥gica de atendimento quando a cabine est√° parada em um andar.
+ * @details Sequ√™ncia de opera√ß√£o:
  *          1. Sincroniza @c pos2 para o valor par exato do andar;
- *          2. Remove todas as solicitaÁıes cujo destino È este andar (desembarque);
- *          3. Escolhe o prÛximo sentido via SCAN e marca como embarcados os passageiros
- *             deste andar que v„o nessa direÁ„o;
+ *          2. Remove todas as solicita√ß√µes cujo destino √© este andar (desembarque);
+ *          3. Escolhe o pr√≥ximo sentido via SCAN e marca como embarcados os passageiros
+ *             deste andar que v√£o nessa dire√ß√£o;
  *          4. Se houve embarque ou desembarque, aguarda @c TEMPO_ESPERA_PORTA_MS (@c ESTADO_ESPERA_PORTA);
- *          5. Caso contr·rio, entra em repouso no tÈrreo (andar 0) ou inicia retorno
- *             ocioso ao tÈrreo se estiver em andar superior sem solicitaÁıes.
- * @param sentido Sentido de referÍncia para a avaliaÁ„o do algoritmo SCAN (@c SUBIR ou @c DESCER).
+ *          5. Caso contr√°rio, entra em repouso no t√©rreo (andar 0) ou inicia retorno
+ *             ocioso ao t√©rreo se estiver em andar superior sem solicita√ß√µes.
+ * @param sentido Sentido de refer√™ncia para a avalia√ß√£o do algoritmo SCAN (@c SUBIR ou @c DESCER).
  */
 static void decidirNoAndar(uint8_t sentido) {
     uint8_t andar = g_elevador.ultimoAndar;
@@ -415,7 +415,7 @@ static void decidirNoAndar(uint8_t sentido) {
 
 /**
  * @brief Atualiza os indicadores globais de paradas pendentes e destino atual.
- * @details Recalcula @c g_elevador.mascaraParadas (para exibiÁ„o na matriz de LEDs)
+ * @details Recalcula @c g_elevador.mascaraParadas (para exibi√ß√£o na matriz de LEDs)
  *          e @c g_elevador.andarDestinoAtual (para o quadro de telemetria serial).
  */
 static void atualizarIndicadores(void) {
@@ -438,8 +438,8 @@ static void atualizarIndicadores(void) {
  * ============================================================================ */
 
 /**
- * @brief Inicializa a fila de solicitaÁıes, limpa flags internas de controle e coloca a m·quina de estados em repouso.
- * @details Configura o estado inicial em @c ESTADO_PARADO no andar tÈrreo (apÛs calibraÁ„o fÌsica),
+ * @brief Inicializa a fila de solicita√ß√µes, limpa flags internas de controle e coloca a m√°quina de estados em repouso.
+ * @details Configura o estado inicial em @c ESTADO_PARADO no andar t√©rreo (ap√≥s calibra√ß√£o f√≠sica),
  *          refletindo o sentido descendente final do *homing* em S1.
  */
 void CONTROLE_Inicializar(void) {
@@ -458,10 +458,10 @@ void CONTROLE_Inicializar(void) {
 }
 
 /**
- * @brief Executa um passo n„o-bloqueante da m·quina de estados principal do elevador.
- * @details Trata eventos dos sensores Hall em tr‚nsito (decidindo entre parar ou passar
- *          direto), reavalia chamadas recÈm-chegadas durante o movimento e gerencia o
- *          tÈrmino das temporizaÁıes de porta aberta (@c ESTADO_ESPERA_PORTA) e revers„o
+ * @brief Executa um passo n√£o-bloqueante da m√°quina de estados principal do elevador.
+ * @details Trata eventos dos sensores Hall em tr√¢nsito (decidindo entre parar ou passar
+ *          direto), reavalia chamadas rec√©m-chegadas durante o movimento e gerencia o
+ *          t√©rmino das temporiza√ß√µes de porta aberta (@c ESTADO_ESPERA_PORTA) e revers√£o
  *          de sentido (@c ESTADO_REVERSAO).
  */
 void CONTROLE_AtualizarMaquinaEstados(void) {

@@ -1,0 +1,48 @@
+<map id="decidirNoAndar" name="decidirNoAndar">
+<area shape="rect" id="Node000001" title="Executa toda a lógica de atendimento quando a cabine está parada em um andar." alt="" coords="5,153,116,178"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#a37013a82b46e1ecbd61719c1cf6334f5" title="Decide o próximo sentido de movimento a partir de andar segundo a lógica SCAN." alt="" coords="172,79,286,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,151,187,108,184,112,92,155"/>
+<area shape="rect" id="Node000004" href="$controle_8c.html#afd804655dfc4526067db87898364b356" title="Retorna o sentido desejado pelo passageiro (SUBIR ou DESCER)." alt="" coords="527,5,656,30"/>
+<area shape="poly" id="edge25_Node000001_Node000004" title=" " alt="" coords="69,151,107,109,133,85,162,65,205,44,250,28,297,16,344,9,435,4,514,8,509,10,435,9,345,14,298,22,252,33,207,49,165,69,137,89,111,113,74,154"/>
+<area shape="rect" id="Node000008" href="$controle_8c.html#a1ef0c9eecbb5fb3ce7f003df641937b2" title="Carrega o temporizador decrescente g_contadorEsperaMs de forma atômica." alt="" coords="543,153,640,178"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="116,163,528,163,527,168,116,168"/>
+<area shape="rect" id="Node000009" href="$controle_8c.html#ae29120361ac19c67e377dd412440665c" title="Inicia deslocamento verificando a necessidade de tempo morto de reversão." alt="" coords="204,203,255,227"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="105,176,191,202,186,205,106,181"/>
+<area shape="rect" id="Node000021" href="$controle_8c.html#a1173c40203050c236fe4cb1d7dce18fb" title="Remove a solicitação no índice i deslocando os elementos seguintes para frente." alt="" coords="164,252,295,277"/>
+<area shape="poly" id="edge24_Node000001_Node000021" title=" " alt="" coords="77,176,117,206,165,237,179,245,174,246,162,241,114,210,77,181"/>
+<area shape="rect" id="Node000003" href="$controle_8c.html#a910a033afa4354de211c3166ee550d03" title="Retorna o sentido de deslocamento dos passageiros atualmente embarcados." alt="" coords="343,55,479,79"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="286,81,330,77,325,79,288,86"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="253,76,294,57,342,40,430,24,514,19,510,21,430,30,344,46,296,62,256,80"/>
+<area shape="rect" id="Node000005" href="$controle_8c.html#a067040948160478a96c484523996979f" title="Percorre a fila ativa para determinar se existe qualquer ponto de embarque ou desembarque adiante da ..." alt="" coords="354,104,468,129"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="286,96,341,105,336,107,287,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="458,52,532,33,527,36,460,57"/>
+<area shape="rect" id="Node000006" href="$controle_8c.html#ac2ed54a64bce946eea7c9ce15b0507bc" title="Verifica se andar está estritamente adiante da posição atual pos2 no sentido informado." alt="" coords="559,55,624,79"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="458,101,546,79,541,81,460,106"/>
+<area shape="rect" id="Node000007" href="$controle_8c.html#a58272a91d5c21578eb3d5792a87093af" title="Retorna o próximo andar&#45;alvo da solicitação." alt="" coords="569,104,614,129"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="468,114,556,116,551,117,469,119"/>
+<area shape="rect" id="Node000010" href="$controle_8c.html#a0aaab124c841708a05807f0c46826ed0" title="Interrompe o motor e inicia a temporização obrigatória de reversão (500 ms)." alt="" coords="379,203,443,227"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="255,212,366,214,361,216,256,218"/>
+<area shape="rect" id="Node000019" href="$controle_8c.html#a80c783639ade0dbda19465146a86da59" title="Energiza o motor no sentido escolhido e atualiza a coordenada de meio&#45;andares." alt="" coords="383,252,439,277"/>
+<area shape="poly" id="edge21_Node000009_Node000019" title=" " alt="" coords="256,219,371,252,366,254,255,225"/>
+<area shape="poly" id="edge11_Node000010_Node000008" title=" " alt="" coords="443,204,526,183,531,182,445,209"/>
+<area shape="rect" id="Node000011" href="$movimentacao_8c.html#ad380fcc7057720ea004c4c0242d923ca" title="Wrapper do contrato global para parada imediata do motor." alt="" coords="537,203,646,227"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="444,212,524,215,519,215,444,218"/>
+<area shape="rect" id="Node000012" href="$movimentacao_8c.html#a50a1f2ac603a966ba6b493aefce7a219" title="Interrompe o movimento aplicando freio curto (duty = 0)." alt="" coords="704,203,848,227"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="646,212,691,215,686,215,646,218"/>
+<area shape="rect" id="Node000013" href="$movimentacao_8c.html#a33e104ecfe5054ab48e137dd258dd264" title="Núcleo comum de acionamento do motor com intertravamentos de segurança." alt="" coords="896,228,993,253"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="849,223,883,231,878,231,849,229"/>
+<area shape="rect" id="Node000014" href="$movimentacao_8c.html#ae386c2c42a230543a1c13f91594f55c8" title="Zera o ciclo útil do PWM3 e coloca o motor em estado parado." alt="" coords="1088,203,1210,227"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="993,232,1069,225,1075,224,994,237"/>
+<area shape="rect" id="Node000015" href="$pwm3_8c.html#af9c974bd4a79b9c6c982df94f9eb8508" title=" " alt="" coords="1305,179,1460,203"/>
+<area shape="poly" id="edge20_Node000013_Node000015" title=" " alt="" coords="963,225,998,205,1041,188,1105,177,1170,173,1292,179,1286,180,1170,178,1105,183,1042,194,1000,210,965,230"/>
+<area shape="rect" id="Node000016" href="$movimentacao_8c.html#a3bf1dee4d790fa11123c4905b4059bb3" title="Zera os acumuladores do bloco de velocidade na partida ou parada do motor." alt="" coords="1041,252,1257,277"/>
+<area shape="poly" id="edge17_Node000013_Node000016" title=" " alt="" coords="994,243,1029,250,1023,250,994,249"/>
+<area shape="rect" id="Node000017" href="$movimentacao_8c.html#a9cf2880de68c577fff79e1c4cf914a27" title="Incorpora ao contador s_pulsos os pulsos acumulados no TMR0 desde a última leitura." alt="" coords="1066,301,1232,326"/>
+<area shape="poly" id="edge18_Node000013_Node000017" title=" " alt="" coords="969,251,1042,286,1071,297,1066,297,1040,291,967,256"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="1210,206,1287,201,1292,200,1211,211"/>
+<area shape="rect" id="Node000018" href="$tmr0_8c.html#a091fd68f48dfccc6890ab47872b0e551" title=" " alt="" coords="1319,301,1446,326"/>
+<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="1232,311,1305,314,1300,314,1232,316"/>
+<area shape="rect" id="Node000020" href="$movimentacao_8c.html#af9728533648e961c825210ad7e95de1d" title="Wrapper do contrato global para acionamento do motor." alt="" coords="715,252,836,277"/>
+<area shape="poly" id="edge22_Node000019_Node000020" title=" " alt="" coords="440,262,702,264,697,265,440,267"/>
+<area shape="poly" id="edge23_Node000020_Node000013" title=" " alt="" coords="837,253,878,250,883,249,837,258"/>
+</map>

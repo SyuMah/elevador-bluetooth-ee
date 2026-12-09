@@ -1,0 +1,20 @@
+<map id="SENSORES_AtualizarPosicaoVelocidade" name="SENSORES_AtualizarPosicaoVelocidade">
+<area shape="rect" id="Node000001" title="Wrapper do contrato global para atualização periódica de posição e velocidade." alt="" coords="5,36,205,74"/>
+<area shape="rect" id="Node000002" href="$movimentacao_8c.html#a60df6939603bf3526239c858ba90385b" title="Tarefa periódica não&#45;bloqueante do loop principal." alt="" coords="253,43,417,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,52,240,54,234,56,206,58"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#a9cf2880de68c577fff79e1c4cf914a27" title="Incorpora ao contador s_pulsos os pulsos acumulados no TMR0 desde a última leitura." alt="" coords="745,5,911,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="395,39,465,28,603,18,732,17,726,18,603,23,465,34,396,45"/>
+<area shape="rect" id="Node000005" href="$movimentacao_8c.html#a65fac961c8e477df27b8eebd1cc7687b" title="Consulta o estado instantâneo do sensor Hall correspondente ao índice (0..3)." alt="" coords="477,43,660,67"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="417,52,464,55,459,55,417,58"/>
+<area shape="rect" id="Node000006" href="$movimentacao_8c.html#a87946c9d6905bf86a955526b6d5298b2" title="Rotina central de atendimento à detecção de andar." alt="" coords="465,92,672,117"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="397,65,495,88,489,88,397,71"/>
+<area shape="rect" id="Node000004" href="$tmr0_8c.html#a091fd68f48dfccc6890ab47872b0e551" title=" " alt="" coords="998,5,1125,30"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="911,15,984,17,979,18,911,20"/>
+<area shape="poly" id="edge9_Node000006_Node000003" title=" " alt="" coords="628,89,671,76,781,37,786,36,673,82,629,94"/>
+<area shape="rect" id="Node000007" href="$movimentacao_8c.html#ae386c2c42a230543a1c13f91594f55c8" title="Zera o ciclo útil do PWM3 e coloca o motor em estado parado." alt="" coords="767,79,889,103"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="673,96,754,95,748,95,673,102"/>
+<area shape="rect" id="Node000009" href="$movimentacao_8c.html#a3bf1dee4d790fa11123c4905b4059bb3" title="Zera os acumuladores do bloco de velocidade na partida ou parada do motor." alt="" coords="720,128,936,153"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="663,115,722,125,717,125,663,120"/>
+<area shape="rect" id="Node000008" href="$pwm3_8c.html#af9c974bd4a79b9c6c982df94f9eb8508" title=" " alt="" coords="984,79,1139,103"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="889,88,971,91,965,91,889,94"/>
+</map>

@@ -1,0 +1,29 @@
+<map id="partir" name="partir">
+<area shape="rect" id="Node000001" title="Inicia deslocamento verificando a necessidade de tempo morto de reversão." alt="" coords="5,80,57,105"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#a0aaab124c841708a05807f0c46826ed0" title="Interrompe o motor e inicia a temporização obrigatória de reversão (500 ms)." alt="" coords="105,55,169,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="56,84,91,76,88,80,59,89"/>
+<area shape="rect" id="Node000012" href="$controle_8c.html#a80c783639ade0dbda19465146a86da59" title="Energiza o motor no sentido escolhido e atualiza a coordenada de meio&#45;andares." alt="" coords="109,104,165,129"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="57,95,96,105,91,108,58,101"/>
+<area shape="rect" id="Node000003" href="$controle_8c.html#a1ef0c9eecbb5fb3ce7f003df641937b2" title="Carrega o temporizador decrescente g_contadorEsperaMs de forma atômica." alt="" coords="223,5,319,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="168,53,223,35,219,37,171,58"/>
+<area shape="rect" id="Node000004" href="$movimentacao_8c.html#ad380fcc7057720ea004c4c0242d923ca" title="Wrapper do contrato global para parada imediata do motor." alt="" coords="217,55,325,79"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="169,64,204,66,199,68,170,70"/>
+<area shape="rect" id="Node000005" href="$movimentacao_8c.html#a50a1f2ac603a966ba6b493aefce7a219" title="Interrompe o movimento aplicando freio curto (duty = 0)." alt="" coords="373,55,518,79"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="326,64,360,67,355,67,326,70"/>
+<area shape="rect" id="Node000006" href="$movimentacao_8c.html#a33e104ecfe5054ab48e137dd258dd264" title="Núcleo comum de acionamento do motor com intertravamentos de segurança." alt="" coords="566,80,663,105"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="518,75,553,83,548,83,518,81"/>
+<area shape="rect" id="Node000007" href="$movimentacao_8c.html#ae386c2c42a230543a1c13f91594f55c8" title="Zera o ciclo útil do PWM3 e coloca o motor em estado parado." alt="" coords="758,5,880,30"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="640,77,710,46,749,35,755,34,712,51,642,82"/>
+<area shape="rect" id="Node000008" href="$pwm3_8c.html#af9c974bd4a79b9c6c982df94f9eb8508" title=" " alt="" coords="974,31,1130,55"/>
+<area shape="poly" id="edge11_Node000006_Node000008" title=" " alt="" coords="663,84,961,53,956,54,664,90"/>
+<area shape="rect" id="Node000009" href="$movimentacao_8c.html#a3bf1dee4d790fa11123c4905b4059bb3" title="Zera os acumuladores do bloco de velocidade na partida ou parada do motor." alt="" coords="711,104,926,129"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="663,95,698,102,693,102,663,101"/>
+<area shape="rect" id="Node000010" href="$movimentacao_8c.html#a9cf2880de68c577fff79e1c4cf914a27" title="Incorpora ao contador s_pulsos os pulsos acumulados no TMR0 desde a última leitura." alt="" coords="736,153,902,178"/>
+<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="638,103,712,138,741,149,735,149,710,143,637,108"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="880,22,962,33,956,33,880,27"/>
+<area shape="rect" id="Node000011" href="$tmr0_8c.html#a091fd68f48dfccc6890ab47872b0e551" title=" " alt="" coords="988,153,1116,178"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="902,163,975,166,970,166,902,168"/>
+<area shape="rect" id="Node000013" href="$movimentacao_8c.html#af9728533648e961c825210ad7e95de1d" title="Wrapper do contrato global para acionamento do motor." alt="" coords="385,104,506,129"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="165,114,370,114,368,119,165,119"/>
+<area shape="poly" id="edge14_Node000013_Node000006" title=" " alt="" coords="506,105,547,102,553,101,507,110"/>
+</map>

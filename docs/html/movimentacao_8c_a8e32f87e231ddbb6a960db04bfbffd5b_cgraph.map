@@ -1,0 +1,15 @@
+<map id="Mov_ISR_S4" name="Mov_ISR_S4">
+<area shape="rect" id="Node000001" title="Callback da interrupção do comparador CMP2 (sensor Hall S4 / topo em RA1)." alt="" coords="5,55,105,79"/>
+<area shape="rect" id="Node000002" href="$movimentacao_8c.html#a87946c9d6905bf86a955526b6d5298b2" title="Rotina central de atendimento à detecção de andar." alt="" coords="153,55,360,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,64,139,66,134,68,105,70"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#ae386c2c42a230543a1c13f91594f55c8" title="Zera o ciclo útil do PWM3 e coloca o motor em estado parado." alt="" coords="454,5,577,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="325,51,442,32,436,33,326,57"/>
+<area shape="rect" id="Node000005" href="$movimentacao_8c.html#a3bf1dee4d790fa11123c4905b4059bb3" title="Zera os acumuladores do bloco de velocidade na partida ou parada do motor." alt="" coords="408,55,623,79"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="360,64,395,67,390,67,361,70"/>
+<area shape="rect" id="Node000006" href="$movimentacao_8c.html#a9cf2880de68c577fff79e1c4cf914a27" title="Incorpora ao contador s_pulsos os pulsos acumulados no TMR0 desde a última leitura." alt="" coords="432,104,599,129"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="325,77,435,100,429,101,325,83"/>
+<area shape="rect" id="Node000004" href="$pwm3_8c.html#af9c974bd4a79b9c6c982df94f9eb8508" title=" " alt="" coords="671,5,827,30"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="577,15,658,17,653,18,577,20"/>
+<area shape="rect" id="Node000007" href="$tmr0_8c.html#a091fd68f48dfccc6890ab47872b0e551" title=" " alt="" coords="685,104,813,129"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="599,114,672,116,667,116,599,119"/>
+</map>

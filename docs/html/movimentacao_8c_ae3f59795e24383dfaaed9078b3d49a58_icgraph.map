@@ -1,0 +1,9 @@
+<map id="Movimentacao_AndarPeloSensor" name="Movimentacao_AndarPeloSensor">
+<area shape="rect" id="Node000001" title="Varre os quatro sensores e retorna o andar ativo ou ANDAR_INVALIDO se entre andares." alt="" coords="488,5,702,30"/>
+<area shape="rect" id="Node000002" href="$movimentacao_8c.html#a1038b58603a1c2c40529a97b716b6e9b" title="Inicializa o módulo de movimentação após SYSTEM_Initialize()." alt="" coords="309,5,440,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="470,18,440,20,440,15,475,18"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#a59256c3eb504a3d669b9bc5546ad36d4" title="Wrapper do contrato global para inicialização do hardware de movimentação." alt="" coords="103,5,261,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="291,18,262,20,262,15,296,18"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,5,55,30"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="85,18,55,20,55,15,90,17"/>
+</map>

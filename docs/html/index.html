@@ -1,0 +1,207 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elevador Bluetooth - Grupo 1: Elevador Inteligente de 4 Andares via Bluetooth (PIC16F1827)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Elevador Bluetooth - Grupo 1
+   </div>
+   <div id="projectbrief">Firmware de controle do elevador (MPLAB X / MCC)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Elevador Inteligente de 4 Andares via Bluetooth (PIC16F1827) </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_README"></a></p>
+<p>Projeto Final da disciplina <b>Eletrônica Embarcada (FGA0096)</b> — Universidade de Brasília (UnB / FCTE).</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Integrantes</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Integrante  </th><th class="markdownTableHeadCenter">Matrícula  </th><th class="markdownTableHeadLeft">Módulo / Responsabilidade  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">Luíza Mandali de Figueiredo Marques  </td><td class="markdownTableBodyCenter"><span class="tt">222015177</span>  </td><td class="markdownTableBodyLeft">Módulo de Controle, Máquina de Estados e Algoritmo SCAN (<span class="tt"><a class="el" href="controle_8c.html" title="Implementação da máquina de estados de controle, escalonamento de chamadas (algoritmo SCAN) e base de...">controle.c</a></span> / <span class="tt"><a class="el" href="controle_8h.html" title="Interface complementar de temporização e base de tempo do módulo de controle e escalonamento (algorit...">controle.h</a></span>)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">Vitor Teixeira Reis  </td><td class="markdownTableBodyCenter"><span class="tt">222022028</span>  </td><td class="markdownTableBodyLeft">Módulo de Acionamento (PWM/Dir), Sensores Hall (<span class="tt">S1</span>–<span class="tt">S4</span>) e Encoder (<span class="tt"><a class="el" href="movimentacao_8c.html" title="Implementação do controle da ponte H (TB6612FNG), leitura dos sensores Hall (A3144),...">movimentacao.c</a></span> / <span class="tt"><a class="el" href="movimentacao_8h.html" title="Interface pública do módulo de movimentação, sensoriamento e odometria do elevador (PIC16F1827).">movimentacao.h</a></span>)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">Gabriel Vitor Alves de Araujo  </td><td class="markdownTableBodyCenter"><span class="tt">202063248</span>  </td><td class="markdownTableBodyLeft">Comunicação Bluetooth (<span class="tt">HC-06</span>), ADC (<span class="tt">LM35</span>), Matriz (<span class="tt">MAX7219</span>) e Documentação (<span class="tt"><a class="el" href="comunicacao__interface_8c.html" title="Implementação da comunicação Bluetooth via EUSART (HC-06), aquisição analógica de temperatura via ADC...">comunicacao_interface.c</a></span> / <span class="tt"><a class="el" href="comunicacao__interface_8h.html" title="Interface pública do módulo de comunicação Bluetooth (EUSART / HC-06), aquisição de temperatura (ADC ...">comunicacao_interface.h</a></span>)  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Visão Geral do Sistema</h1>
+<p>Sistema embarcado baseado no microcontrolador <b>PIC16F1827</b> (<span class="tt">5 V</span>) para controle e telemetria de uma maquete de elevador de 4 andares (indexados internamente de <span class="tt">0</span> a <span class="tt">3</span>, correspondendo aos sensores <span class="tt">S1</span> a <span class="tt">S4</span> da maquete):</p>
+<ul>
+<li><b>Acionamento e Proteção:</b> Ponte H <b>TB6612FNG</b> controlada por PWM de 10 bits (<span class="tt">40%</span> a <span class="tt">50%</span> de ciclo útil; deslocamento completo de 0 a 3 em ~<span class="tt">9 s</span> a <span class="tt">40%</span>) e sinal digital <span class="tt">Dir</span> (<span class="tt">1</span> = subindo, <span class="tt">0</span> = descendo). Conta ainda com proteção física de fim de curso nos sensores inferior (<span class="tt">S1</span>) e superior (<span class="tt">S4</span>) atuando sobre a ponte H (<span class="tt">D1</span>/<span class="tt">D2</span>/<span class="tt">Q1</span>) conforme o estado de <span class="tt">Dir</span>.</li>
+<li><b>Sensores de Andar:</b> 4 sensores magnéticos de efeito Hall <b>A3144</b> em coletor aberto (<span class="tt">S1</span> e <span class="tt">S2</span> atendidos por interrupção <em>Interrupt-on-Change</em> individual sem <em>Single ISR per interrupt</em>; <span class="tt">S3</span> e <span class="tt">S4</span> atendidos por interrupção dos comparadores analógicos <span class="tt">CMP1</span>/<span class="tt">CMP2</span> com referência interna <span class="tt">FVR</span>).</li>
+<li><b>Posição e Velocidade:</b> Encoder óptico acoplado ao eixo da engrenagem do motor (<span class="tt">215</span> pulsos no percurso útil de <span class="tt">180 mm</span>, zerado no sensor inferior <span class="tt">S1</span>) lido pelo contador <span class="tt">TMR0</span> (<span class="tt">T0CKI</span>) para cálculo de altura (<span class="tt">mm</span>) e velocidade (<span class="tt">mm/s</span>).</li>
+<li><b>Monitoramento Térmico:</b> Sensor analógico <b>LM35</b> (<span class="tt">10 mV/°C</span>) posicionado sob a ponte H, lido pelo conversor ADC de 10 bits (<span class="tt">AN2</span>) sem aritmética de ponto flutuante (<span class="tt">(ADC * 39) &gt;&gt; 3</span>).</li>
+<li><b>Indicação Visual:</b> Matriz de LEDs 8x8 controlada pelo CI <b>MAX7219</b> via SPI Modo 0 a <span class="tt">1 MHz</span>, exibindo o último andar atingido, o sentido de deslocamento (seta para cima/baixo ou barra de repouso) e os andares pendentes no percurso.</li>
+<li><b>Comunicação Bluetooth:</b> Módulo <b>HC-06</b> operando via EUSART em <span class="tt">19200 bps</span> (<span class="tt">8N1</span>), recebendo solicitações <span class="tt">$OD&lt;CR&gt;</span> (até 5 chamadas simultâneas otimizadas pelo algoritmo SCAN sem inversão de origem/destino) e transmitindo telemetria periódica <span class="tt">$A,D,M,HHH,VV.V,TTT.T&lt;CR&gt;</span> a cada <span class="tt">300 ms</span>.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Hardware Utilizado</h1>
+<ul>
+<li>Módulo Bluetooth <b>HC-06</b></li>
+<li>Microcontrolador <b>PIC16F1827 (<span class="tt">5 V</span>)</b></li>
+<li><b>Motor CC</b> com caixa de redução/engrenagem (<span class="tt">3–6 V</span>)</li>
+<li><b>Ponte H TB6612FNG</b></li>
+<li><b>Sensores de Efeito Hall A3144</b> (<span class="tt">S1</span> a <span class="tt">S4</span>)</li>
+<li><b>Encoder óptico + disco</b> perfurado</li>
+<li><b>Matriz de LEDs 8x8 com MAX7219</b></li>
+<li><b>Sensor de temperatura LM35</b></li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+Pinagem do PIC16F1827</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Pino PIC  </th><th class="markdownTableHeadLeft">Função  </th><th class="markdownTableHeadLeft">Periférico / Firmware  </th><th class="markdownTableHeadLeft">Descrição  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><b>RA0</b>  </td><td class="markdownTableBodyLeft">Entrada  </td><td class="markdownTableBodyLeft"><span class="tt">CMP1</span> (<span class="tt">C1IN0-</span>)  </td><td class="markdownTableBodyLeft">Sensor 3º Andar (<span class="tt">S3</span>) — Interrupção de comparador  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><b>RA1</b>  </td><td class="markdownTableBodyLeft">Entrada  </td><td class="markdownTableBodyLeft"><span class="tt">CMP2</span> (<span class="tt">C2IN1-</span>)  </td><td class="markdownTableBodyLeft">Sensor 4º Andar (<span class="tt">S4</span>) — Interrupção de comparador / Fim de curso superior  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><b>RA2</b>  </td><td class="markdownTableBodyLeft">Entrada  </td><td class="markdownTableBodyLeft"><span class="tt">ADC</span> (<span class="tt">AN2</span>)  </td><td class="markdownTableBodyLeft">Sensor de temperatura <span class="tt">LM35</span> (<span class="tt">0–100 °C</span>, <span class="tt">10 mV/°C</span>)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><b>RA3</b>  </td><td class="markdownTableBodyLeft">Saída  </td><td class="markdownTableBodyLeft"><span class="tt">CCP3 / PWM3</span>  </td><td class="markdownTableBodyLeft">Sinal PWM de velocidade para a Ponte H <span class="tt">TB6612FNG</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><b>RA4</b>  </td><td class="markdownTableBodyLeft">Entrada  </td><td class="markdownTableBodyLeft"><span class="tt">T0CKI</span> (<span class="tt">TMR0</span>)  </td><td class="markdownTableBodyLeft">Entrada de pulsos do <span class="tt">Encoder</span> óptico  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><b>RA5</b>  </td><td class="markdownTableBodyLeft">Entrada  </td><td class="markdownTableBodyLeft"><span class="tt">MCLR</span>  </td><td class="markdownTableBodyLeft">Pino de Reset / <span class="tt">MCLR</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><b>RA6</b>  </td><td class="markdownTableBodyLeft">Saída  </td><td class="markdownTableBodyLeft"><span class="tt">SDO1</span>  </td><td class="markdownTableBodyLeft">Dados seriais (<span class="tt">DIN</span>) para a matriz de LEDs <span class="tt">MAX7219</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><b>RA7</b>  </td><td class="markdownTableBodyLeft">Saída  </td><td class="markdownTableBodyLeft">GPIO Digital  </td><td class="markdownTableBodyLeft">Sinal <span class="tt">DIR</span> da Ponte H (<span class="tt">1</span> = Subindo, <span class="tt">0</span> = Descendo)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><b>RB0</b>  </td><td class="markdownTableBodyLeft">Entrada  </td><td class="markdownTableBodyLeft"><span class="tt">IOC</span> (<span class="tt">IOCBF0</span>)  </td><td class="markdownTableBodyLeft">Sensor 1º Andar (<span class="tt">S1</span> / Térreo) — Referência <span class="tt">0 mm</span> e fim de curso inferior  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><b>RB1</b>  </td><td class="markdownTableBodyLeft">Saída  </td><td class="markdownTableBodyLeft">GPIO Digital (<span class="tt">IO_RB1</span>)  </td><td class="markdownTableBodyLeft">Chip Select / <span class="tt">LOAD</span> (<span class="tt">CS</span>) da matriz de LEDs <span class="tt">MAX7219</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><b>RB2</b>  </td><td class="markdownTableBodyLeft">Entrada  </td><td class="markdownTableBodyLeft"><span class="tt">EUSART RX</span>  </td><td class="markdownTableBodyLeft">Recepção serial (<span class="tt">Rx</span>) vinda do <span class="tt">TX</span> do módulo Bluetooth <span class="tt">HC-06</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><b>RB3</b>  </td><td class="markdownTableBodyLeft">Entrada  </td><td class="markdownTableBodyLeft"><span class="tt">IOC</span> (<span class="tt">IOCBF3</span>)  </td><td class="markdownTableBodyLeft">Sensor 2º Andar (<span class="tt">S2</span>) — Interrupção individual por mudança de estado  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><b>RB4</b>  </td><td class="markdownTableBodyLeft">Saída  </td><td class="markdownTableBodyLeft"><span class="tt">SCK1</span> (SPI Modo 0, <span class="tt">1 MHz</span>)  </td><td class="markdownTableBodyLeft">Clock serial (<span class="tt">SCK</span>) para a matriz de LEDs <span class="tt">MAX7219</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><b>RB5</b>  </td><td class="markdownTableBodyLeft">Saída  </td><td class="markdownTableBodyLeft"><span class="tt">EUSART TX</span>  </td><td class="markdownTableBodyLeft">Transmissão serial (<span class="tt">Tx</span>) para o <span class="tt">RX</span> do módulo Bluetooth <span class="tt">HC-06</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><b>RB6</b>  </td><td class="markdownTableBodyLeft">Entrada  </td><td class="markdownTableBodyLeft"><span class="tt">ICSPCLK</span> (<span class="tt">PGC</span>)  </td><td class="markdownTableBodyLeft">Clock de programação e depuração (<span class="tt">MPLAB Snap</span>)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><b>RB7</b>  </td><td class="markdownTableBodyLeft">Entrada/Saída  </td><td class="markdownTableBodyLeft"><span class="tt">ICSPDAT</span> (<span class="tt">PGD</span>)  </td><td class="markdownTableBodyLeft">Dados de programação e depuração (<span class="tt">MPLAB Snap</span>)  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+Arquitetura do Firmware (Módulos)</h1>
+<p>O código-fonte está organizado em módulos funcionais desacoplados sobre a camada de abstração de hardware gerada pelo MCC:</p>
+<ul>
+<li><b>Configuração Global e Superloop:</b> <a class="el" href="projeto__config_8h.html" title="Definições globais, constantes físicas, tipos de dados, variáveis compartilhadas e contrato de interf...">projeto_config.h</a> reúne as constantes do sistema, tipos de dados e a estrutura compartilhada <span class="tt"><a class="el" href="main_8c.html#ae7f3246c92945f2e366ef61813ea7ebf" title="Instância única da estrutura de estado global (blackboard) declarada como extern em projeto_config....">g_elevador</a></span>; <a class="el" href="main_8c.html" title="Arquivo principal de inicialização, alocação de estado global e superloop cooperativo do sistema Elev...">main.c</a> executa a inicialização dos periféricos e o superloop cooperativo.</li>
+<li><b>Controle e Escalonamento:</b> <a class="el" href="controle_8h.html" title="Interface complementar de temporização e base de tempo do módulo de controle e escalonamento (algorit...">controle.h</a> e <a class="el" href="controle_8c.html" title="Implementação da máquina de estados de controle, escalonamento de chamadas (algoritmo SCAN) e base de...">controle.c</a> implementam a máquina de estados principal e o algoritmo SCAN para atendimento otimizado de até 5 chamadas simultâneas.</li>
+<li><b>Acionamento e Sensores:</b> <a class="el" href="movimentacao_8h.html" title="Interface pública do módulo de movimentação, sensoriamento e odometria do elevador (PIC16F1827).">movimentacao.h</a> e <a class="el" href="movimentacao_8c.html" title="Implementação do controle da ponte H (TB6612FNG), leitura dos sensores Hall (A3144),...">movimentacao.c</a> gerenciam o ciclo útil do PWM (<span class="tt">CCP3</span>), o sentido de rotação (<span class="tt">Dir</span>), a contagem de pulsos do encoder via <span class="tt">TMR0</span> e as rotinas de interrupção dos sensores Hall <span class="tt">S1</span> a <span class="tt">S4</span>.</li>
+<li><b>Comunicação e Interface:</b> <a class="el" href="comunicacao__interface_8h.html" title="Interface pública do módulo de comunicação Bluetooth (EUSART / HC-06), aquisição de temperatura (ADC ...">comunicacao_interface.h</a> e <a class="el" href="comunicacao__interface_8c.html" title="Implementação da comunicação Bluetooth via EUSART (HC-06), aquisição analógica de temperatura via ADC...">comunicacao_interface.c</a> controlam a fila circular da EUSART (<span class="tt">HC-06</span>), o parser de comandos, o envio periódico da telemetria, a conversão ADC do <span class="tt">LM35</span> e a atualização da matriz <span class="tt">MAX7219</span> via SPI.</li>
+<li><b>Drivers de Periféricos (MCC):</b> O diretório <span class="tt">mcc_generated_files/</span> contém os drivers de baixo nível configurados no MPLAB Code Configurator (<span class="tt">ADC</span>, <span class="tt">CMP1</span>, <span class="tt">CMP2</span>, <span class="tt">EUSART</span>, <span class="tt">PWM3</span>, <span class="tt">SPI1</span>, <span class="tt">TMR0</span>, <span class="tt">TMR1</span>, <span class="tt">TMR2</span> e <span class="tt">TMR4</span>).</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+Protocolo de Comunicação Serial (UART / Bluetooth)</h1>
+<ul>
+<li><b>Configuração física:</b> <span class="tt">19200 bps</span>, 1 bit de início, 8 bits de dados, sem paridade, 1 bit de parada (<span class="tt">8N1</span>), codificação <b>ASCII</b>.</li>
+<li><b>Terminador de linha:</b> Carriage Return (<span class="tt">&lt;CR&gt;</span> = <span class="tt">0x0D</span> = <span class="tt">'\r'</span>).</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+Protocolo de Entrada de Dados (<span class="tt">App / PC -&gt; Elevador</span>)</h2>
+<p>O sistema processa até <b>5 solicitações simultâneas</b>, utilizando o seguinte formato ASCII delimitado por <span class="tt">$</span> e <span class="tt">&lt;CR&gt;</span>:</p>
+<p>```text $OD&lt;CR&gt; </p>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<map id="deveParar" name="deveParar">
+<area shape="rect" id="Node000001" title="Avalia se a cabine deve parar ao atingir o sensor de andar durante uma viagem." alt="" coords="5,31,85,55"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#afd804655dfc4526067db87898364b356" title="Retorna o sentido desejado pelo passageiro (SUBIR ou DESCER)." alt="" coords="133,5,261,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,34,119,30,115,32,86,39"/>
+<area shape="rect" id="Node000003" href="$controle_8c.html#a067040948160478a96c484523996979f" title="Percorre a fila ativa para determinar se existe qualquer ponto de embarque ou desembarque adiante da ..." alt="" coords="140,55,254,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="85,47,128,55,123,57,85,52"/>
+<area shape="rect" id="Node000004" href="$controle_8c.html#ac2ed54a64bce946eea7c9ce15b0507bc" title="Verifica se andar está estritamente adiante da posição atual pos2 no sentido informado." alt="" coords="309,29,374,54"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="253,54,296,49,291,50,254,60"/>
+<area shape="rect" id="Node000005" href="$controle_8c.html#a58272a91d5c21578eb3d5792a87093af" title="Retorna o próximo andar&#45;alvo da solicitação." alt="" coords="320,79,364,103"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="254,74,307,85,302,85,254,79"/>
+</map>

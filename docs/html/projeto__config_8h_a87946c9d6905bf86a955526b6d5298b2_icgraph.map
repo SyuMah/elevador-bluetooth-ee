@@ -1,0 +1,25 @@
+<map id="SENSORES_NotificarAndarISR" name="SENSORES_NotificarAndarISR">
+<area shape="rect" id="Node000001" title="Tratamento unificado da ativação dos sensores Hall S1..S4 (0..3)." alt="" coords="742,104,949,129"/>
+<area shape="rect" id="Node000002" href="$movimentacao_8c.html#a9174f3a795b2d318442d7bddaf765a4d" title="Callback da interrupção IOCBF0 (sensor Hall S1 / térreo em RB0)." alt="" coords="562,5,661,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="804,96,693,45,658,33,658,28,695,41,810,96"/>
+<area shape="rect" id="Node000006" href="$movimentacao_8c.html#a6293bdaf54fe845bbb707b566b1c5cc3" title="Callback da interrupção IOCBF3 (sensor Hall S2 / andar 1 em RB3)." alt="" coords="562,55,661,79"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="766,100,661,80,662,75,771,100"/>
+<area shape="rect" id="Node000007" href="$movimentacao_8c.html#a5ac840e3e5b7c8795b5a903fc8cfc534" title="Callback da interrupção do comparador CMP1 (sensor Hall S3 / andar 2 em RA0)." alt="" coords="562,104,661,129"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="724,117,662,119,661,114,729,116"/>
+<area shape="rect" id="Node000008" href="$movimentacao_8c.html#a8e32f87e231ddbb6a960db04bfbffd5b" title="Callback da interrupção do comparador CMP2 (sensor Hall S4 / topo em RA1)." alt="" coords="562,153,661,178"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="771,132,662,158,661,153,766,133"/>
+<area shape="rect" id="Node000009" href="$movimentacao_8c.html#a60df6939603bf3526239c858ba90385b" title="Tarefa periódica não&#45;bloqueante do loop principal." alt="" coords="529,203,694,227"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="810,136,695,192,659,205,658,200,693,187,804,137"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#a1038b58603a1c2c40529a97b716b6e9b" title="Inicializa o módulo de movimentação após SYSTEM_Initialize()." alt="" coords="350,104,481,129"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="550,35,531,45,477,76,435,106,432,101,474,71,528,41,545,36"/>
+<area shape="rect" id="Node000004" href="$movimentacao_8c.html#a59256c3eb504a3d669b9bc5546ad36d4" title="Wrapper do contrato global para inicialização do hardware de movimentação." alt="" coords="123,109,282,134"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="331,119,283,122,282,117,337,118"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,148,55,173"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="128,140,56,157,54,152,130,136"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="544,84,468,106,467,101,549,83"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="543,117,482,119,482,114,549,116"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="544,150,468,132,468,127,549,149"/>
+<area shape="rect" id="Node000010" href="$movimentacao_8c.html#a9edc113b29d99fddde641814fff1a040" title="Wrapper do contrato global para atualização periódica de posição e velocidade." alt="" coords="103,169,302,208"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="511,209,302,197,302,192,517,208"/>
+<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="85,171,56,167,55,162,90,168"/>
+</map>

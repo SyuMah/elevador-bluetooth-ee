@@ -1,0 +1,5 @@
+<map id="sentidoEmbarcados" name="sentidoEmbarcados">
+<area shape="rect" id="Node000001" title="Retorna o sentido de deslocamento dos passageiros atualmente embarcados." alt="" coords="5,5,142,30"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#afd804655dfc4526067db87898364b356" title="Retorna o sentido desejado pelo passageiro (SUBIR ou DESCER)." alt="" coords="190,5,318,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,15,177,18,172,18,142,20"/>
+</map>

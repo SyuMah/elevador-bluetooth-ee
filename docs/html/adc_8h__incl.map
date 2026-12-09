@@ -1,0 +1,9 @@
+<map id="elevador_grupo1.X/mcc_generated_files/adc.h" name="elevador_grupo1.X/mcc_generated_files/adc.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="28,5,185,44"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,92,51,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,44,52,83,49,79,85,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="75,92,138,117"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="108,43,109,77,104,75,105,47"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="163,92,237,117"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="130,42,177,82,172,82,128,47"/>
+</map>

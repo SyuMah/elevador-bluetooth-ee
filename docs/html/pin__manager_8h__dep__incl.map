@@ -1,0 +1,19 @@
+<map id="elevador_grupo1.X/mcc_generated_files/pin_manager.h" name="elevador_grupo1.X/mcc_generated_files/pin_manager.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="646,5,803,58"/>
+<area shape="rect" id="Node000002" href="$mcc_8h.html" title=" " alt="" coords="555,113,713,152"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="694,68,652,115,650,110,689,70"/>
+<area shape="rect" id="Node000009" href="$pin__manager_8c.html" title=" " alt="" coords="737,106,894,159"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="759,67,794,106,789,105,757,72"/>
+<area shape="rect" id="Node000003" href="$comunicacao__interface_8c.html" title="Implementação da comunicação Bluetooth via EUSART (HC&#45;06), aquisição analógica de temperatura via ADC..." alt="" coords="5,214,215,252"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="540,152,228,209,196,216,195,210,227,204,540,147"/>
+<area shape="rect" id="Node000004" href="$controle_8c.html" title="Implementação da máquina de estados de controle, escalonamento de chamadas (algoritmo SCAN) e base de..." alt="" coords="239,221,429,245"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="565,157,370,223,369,218,560,157"/>
+<area shape="rect" id="Node000005" href="$main_8c.html" title="Arquivo principal de inicialização, alocação de estado global e superloop cooperativo do sistema Elev..." alt="" coords="452,221,624,245"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="608,162,551,222,548,218,603,164"/>
+<area shape="rect" id="Node000006" href="$interrupt__manager_8c.html" title=" " alt="" coords="648,207,815,259"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="664,161,709,207,704,206,662,165"/>
+<area shape="rect" id="Node000007" href="$mcc_8c.html" title=" " alt="" coords="839,214,997,252"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="703,155,867,213,861,213,702,160"/>
+<area shape="rect" id="Node000008" href="$movimentacao_8c.html" title="Implementação do controle da ponte H (TB6612FNG), leitura dos sensores Hall (A3144),..." alt="" coords="1021,221,1250,245"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="713,153,725,156,867,182,1009,204,1081,220,1075,220,1008,209,866,187,724,161,713,159"/>
+</map>

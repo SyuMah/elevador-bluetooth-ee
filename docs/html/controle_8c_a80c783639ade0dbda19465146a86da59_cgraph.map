@@ -1,0 +1,18 @@
+<map id="mover" name="mover">
+<area shape="rect" id="Node000001" title="Energiza o motor no sentido escolhido e atualiza a coordenada de meio&#45;andares." alt="" coords="5,80,62,105"/>
+<area shape="rect" id="Node000002" href="$movimentacao_8c.html#af9728533648e961c825210ad7e95de1d" title="Wrapper do contrato global para acionamento do motor." alt="" coords="110,80,231,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,90,96,91,92,94,63,95"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#a33e104ecfe5054ab48e137dd258dd264" title="Núcleo comum de acionamento do motor com intertravamentos de segurança." alt="" coords="279,80,376,105"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="231,90,266,92,261,93,232,95"/>
+<area shape="rect" id="Node000004" href="$movimentacao_8c.html#ae386c2c42a230543a1c13f91594f55c8" title="Zera o ciclo útil do PWM3 e coloca o motor em estado parado." alt="" coords="471,5,593,30"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="353,77,423,46,463,36,468,34,425,51,355,82"/>
+<area shape="rect" id="Node000005" href="$pwm3_8c.html#af9c974bd4a79b9c6c982df94f9eb8508" title=" " alt="" coords="688,31,843,55"/>
+<area shape="poly" id="edge8_Node000003_Node000005" title=" " alt="" coords="376,84,675,52,670,54,377,90"/>
+<area shape="rect" id="Node000006" href="$movimentacao_8c.html#a3bf1dee4d790fa11123c4905b4059bb3" title="Zera os acumuladores do bloco de velocidade na partida ou parada do motor." alt="" coords="424,104,640,129"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="377,95,412,102,406,102,377,101"/>
+<area shape="rect" id="Node000007" href="$movimentacao_8c.html#a9cf2880de68c577fff79e1c4cf914a27" title="Incorpora ao contador s_pulsos os pulsos acumulados no TMR0 desde a última leitura." alt="" coords="449,153,615,178"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="352,103,425,138,454,149,449,149,423,143,350,108"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="593,22,675,33,670,33,593,27"/>
+<area shape="rect" id="Node000008" href="$tmr0_8c.html#a091fd68f48dfccc6890ab47872b0e551" title=" " alt="" coords="702,153,829,178"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="615,163,688,166,683,166,615,168"/>
+</map>

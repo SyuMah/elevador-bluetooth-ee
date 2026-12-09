@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['s_5facumdtms_0',['s_acumDtMs',['../movimentacao_8c.html#a0f1fa0ccc82adbaa106bab7285295236',1,'movimentacao.c']]],
+  ['s_5facumn_1',['s_acumN',['../movimentacao_8c.html#ab82c2ab88fad7e02b8f9e54abc964fd7',1,'movimentacao.c']]],
+  ['s_5faguardaprimeiropulso_2',['s_aguardaPrimeiroPulso',['../movimentacao_8c.html#acb10dd0f4b3d8df65a2036fc87397c9f',1,'movimentacao.c']]],
+  ['s_5fandaralvo_3',['s_andarAlvo',['../movimentacao_8c.html#a08c6fa3e3ff95f0532fc6eb1dc9428ba',1,'movimentacao.c']]],
+  ['s_5fblocodtms_4',['s_blocoDtMs',['../movimentacao_8c.html#ad19bdda131e982f1c7bca09d86748c78',1,'movimentacao.c']]],
+  ['s_5fblocon_5',['s_blocoN',['../movimentacao_8c.html#a609d65b835bdef173100919032a4e0c7',1,'movimentacao.c']]],
+  ['s_5fbloconovo_6',['s_blocoNovo',['../movimentacao_8c.html#a656b52c7981ad52150860c8ebe3b83e5',1,'movimentacao.c']]],
+  ['s_5fchegoudestino_7',['s_chegouDestino',['../movimentacao_8c.html#acd26eb30bdc3ea6a974323eab387c52d',1,'movimentacao.c']]],
+  ['s_5festadomotor_8',['s_estadoMotor',['../movimentacao_8c.html#a4ffb4fa2d312c6e3f3abafcf76774200',1,'movimentacao.c']]],
+  ['s_5fjanelainercia_9',['s_janelaInercia',['../movimentacao_8c.html#aebf28e5c3b0cad46b62279110d5d738c',1,'movimentacao.c']]],
+  ['s_5fms_10',['s_ms',['../movimentacao_8c.html#adb5f3c20dd4b80b76721cd9359d87fa6',1,'movimentacao.c']]],
+  ['s_5fmsparada_11',['s_msParada',['../movimentacao_8c.html#a3c03a0e6ec0ee9b372f82c8e3de2a85d',1,'movimentacao.c']]],
+  ['s_5fmsultpulso_12',['s_msUltPulso',['../movimentacao_8c.html#a8b1bc3b85dadb87832dfaa9c88427b86',1,'movimentacao.c']]],
+  ['s_5fparadaprotecao_13',['s_paradaProtecao',['../movimentacao_8c.html#a6b89ccdc25bd93051d3c26642bf762ab',1,'movimentacao.c']]],
+  ['s_5fposicaomm_14',['s_posicaoMm',['../movimentacao_8c.html#a40c26f08adb6884086aedb91d224d4d1',1,'movimentacao.c']]],
+  ['s_5fpulsos_15',['s_pulsos',['../movimentacao_8c.html#acd3bd09de508b1db4131e46c4b352154',1,'movimentacao.c']]],
+  ['s_5freferenciado_16',['s_referenciado',['../movimentacao_8c.html#acced9b5a5280a56e4caed1c5353389d1',1,'movimentacao.c']]],
+  ['s_5fsubindo_17',['s_subindo',['../movimentacao_8c.html#a21dda8b57abbc09d56dfc0341f2e7d25',1,'movimentacao.c']]],
+  ['s_5ftmr0ant_18',['s_tmr0Ant',['../movimentacao_8c.html#ac93153ef5125312279ba826e08ee7215',1,'movimentacao.c']]],
+  ['s_5fultimoandar_19',['s_ultimoAndar',['../movimentacao_8c.html#a37587d0544be04d7c9f85f7ce0fecaca',1,'movimentacao.c']]],
+  ['s_5fvelocidadedecimms_20',['s_velocidadeDeciMmS',['../movimentacao_8c.html#a7de78e4b89abe3b9187f0a365eaa79c2',1,'movimentacao.c']]],
+  ['sentidoreversao_21',['sentidoReversao',['../controle_8c.html#a16524e50ad37e8cb87456070ae77fd75',1,'controle.c']]],
+  ['spi1_5fconfiguration_22',['spi1_configuration',['../spi1_8c.html#a8e5d89a8d3c3965f403af593f0e276ce',1,'spi1.c']]],
+  ['stat_23',['stat',['../structspi1__configuration__t.html#a027077435cef018c96c1d8112c6e6ff5',1,'spi1_configuration_t']]],
+  ['status_24',['status',['../unioneusart__status__t.html#a492069d6dbe842f9de9da6dc9ef83453',1,'eusart_status_t']]]
+];

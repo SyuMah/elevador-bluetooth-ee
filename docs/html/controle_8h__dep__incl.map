@@ -1,0 +1,7 @@
+<map id="elevador_grupo1.X/controle.h" name="elevador_grupo1.X/controle.h">
+<area shape="rect" id="Node000001" title="Interface complementar de temporização e base de tempo do módulo de controle e escalonamento (algorit..." alt="" coords="107,5,296,30"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html" title="Implementação da máquina de estados de controle, escalonamento de chamadas (algoritmo SCAN) e base de..." alt="" coords="5,78,195,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,38,118,80,115,75,170,39"/>
+<area shape="rect" id="Node000003" href="$main_8c.html" title="Arquivo principal de inicialização, alocação de estado global e superloop cooperativo do sistema Elev..." alt="" coords="218,78,390,103"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,36,290,77,284,77,230,41"/>
+</map>

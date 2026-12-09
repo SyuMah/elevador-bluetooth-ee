@@ -1,0 +1,1250 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elevador Bluetooth - Grupo 1: Referência do Arquivo elevador_grupo1.X/controle.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Elevador Bluetooth - Grupo 1
+   </div>
+   <div id="projectbrief">Firmware de controle do elevador (MPLAB X / MCC)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('controle_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo controle.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementação da máquina de estados de controle, escalonamento de chamadas (algoritmo SCAN) e base de tempo do elevador.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="mcc_8h_source.html">mcc_generated_files/mcc.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="projeto__config_8h_source.html">projeto_config.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="controle_8h_source.html">controle.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para controle.c:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c__incl.svg" width="1686" height="268"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:a72551ea9c7535fb6181be579e47be6f4" id="r_a72551ea9c7535fb6181be579e47be6f4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a72551ea9c7535fb6181be579e47be6f4">DESCER</a>&#160;&#160;&#160;0U</td></tr>
+<tr class="memitem:a7126921cb4e4aff47ed24afafad697ae" id="r_a7126921cb4e4aff47ed24afafad697ae"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7126921cb4e4aff47ed24afafad697ae">SUBIR</a>&#160;&#160;&#160;1U</td></tr>
+<tr class="memitem:a39ae76c9f7ad19ab69464a850d294fef" id="r_a39ae76c9f7ad19ab69464a850d294fef"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a39ae76c9f7ad19ab69464a850d294fef">NENHUM</a>&#160;&#160;&#160;2U</td></tr>
+<tr class="memitem:a171c6402eeeb5ff08153d701c1a60a85" id="r_a171c6402eeeb5ff08153d701c1a60a85"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a171c6402eeeb5ff08153d701c1a60a85">ANDAR_TOPO</a>&#160;&#160;&#160;(<a class="el" href="projeto__config_8h.html#a572df24df81885a94138492f80b7b7c5">TOTAL_ANDARES</a> - 1U</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a7bb0998b62b733a6bdba9c7e7c47457a" id="r_a7bb0998b62b733a6bdba9c7e7c47457a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7bb0998b62b733a6bdba9c7e7c47457a">CONTROLE_Tick1ms</a> (void)</td></tr>
+<tr class="memdesc:a7bb0998b62b733a6bdba9c7e7c47457a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gancho de 1 ms executado em contexto de ISR.  <br /></td></tr>
+<tr class="memitem:a4757dc8a112ff2b3fff46c1992b162d6" id="r_a4757dc8a112ff2b3fff46c1992b162d6"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a4757dc8a112ff2b3fff46c1992b162d6">CONTROLE_TempoMs</a> (void)</td></tr>
+<tr class="memdesc:a4757dc8a112ff2b3fff46c1992b162d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o tempo decorrido em milissegundos com leitura atômica de 16 bits.  <br /></td></tr>
+<tr class="memitem:a1ef0c9eecbb5fb3ce7f003df641937b2" id="r_a1ef0c9eecbb5fb3ce7f003df641937b2"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a1ef0c9eecbb5fb3ce7f003df641937b2">iniciarEspera</a> (uint16_t ms)</td></tr>
+<tr class="memdesc:a1ef0c9eecbb5fb3ce7f003df641937b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carrega o temporizador decrescente <code>g_contadorEsperaMs</code> de forma atômica.  <br /></td></tr>
+<tr class="memitem:a89a590e142302230dcc00ce25015203f" id="r_a89a590e142302230dcc00ce25015203f"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a89a590e142302230dcc00ce25015203f">esperaConcluida</a> (void)</td></tr>
+<tr class="memdesc:a89a590e142302230dcc00ce25015203f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica de forma atômica se o temporizador <code>g_contadorEsperaMs</code> chegou a zero.  <br /></td></tr>
+<tr class="memitem:ad3687c7336e1646a28a63f2dfa753013" id="r_ad3687c7336e1646a28a63f2dfa753013"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ad3687c7336e1646a28a63f2dfa753013">lerEventoAndar</a> (void)</td></tr>
+<tr class="memdesc:ad3687c7336e1646a28a63f2dfa753013"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê e limpa atomicamente a flag <code>g_eventoSensorAndar</code> levantada pelas ISRs Hall.  <br /></td></tr>
+<tr class="memitem:afd804655dfc4526067db87898364b356" id="r_afd804655dfc4526067db87898364b356"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#afd804655dfc4526067db87898364b356">sentidoPassageiro</a> (const <a class="el" href="structSolicitacao__t.html">Solicitacao_t</a> *s)</td></tr>
+<tr class="memdesc:afd804655dfc4526067db87898364b356"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o sentido desejado pelo passageiro (<code>SUBIR</code> ou <code>DESCER</code>).  <br /></td></tr>
+<tr class="memitem:a58272a91d5c21578eb3d5792a87093af" id="r_a58272a91d5c21578eb3d5792a87093af"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a58272a91d5c21578eb3d5792a87093af">alvo</a> (const <a class="el" href="structSolicitacao__t.html">Solicitacao_t</a> *s)</td></tr>
+<tr class="memdesc:a58272a91d5c21578eb3d5792a87093af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o próximo andar-alvo da solicitação.  <br /></td></tr>
+<tr class="memitem:a1173c40203050c236fe4cb1d7dce18fb" id="r_a1173c40203050c236fe4cb1d7dce18fb"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a1173c40203050c236fe4cb1d7dce18fb">removerSolicitacao</a> (uint8_t i)</td></tr>
+<tr class="memdesc:a1173c40203050c236fe4cb1d7dce18fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a solicitação no índice <code class="param">i</code> deslocando os elementos seguintes para frente.  <br /></td></tr>
+<tr class="memitem:a63bbdb4a304e2046d1046415a1a7e4d2" id="r_a63bbdb4a304e2046d1046415a1a7e4d2"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a63bbdb4a304e2046d1046415a1a7e4d2">existeSolicitacao</a> (void)</td></tr>
+<tr class="memdesc:a63bbdb4a304e2046d1046415a1a7e4d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se há ao menos uma chamada pendente testando o início da fila compactada.  <br /></td></tr>
+<tr class="memitem:ab34a27648d622b31084bca4161a56b22" id="r_ab34a27648d622b31084bca4161a56b22"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab34a27648d622b31084bca4161a56b22">CONTROLE_AdicionarSolicitacao</a> (uint8_t origem, uint8_t destino)</td></tr>
+<tr class="memdesc:ab34a27648d622b31084bca4161a56b22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida e insere uma nova solicitação de viagem na primeira posição livre da fila.  <br /></td></tr>
+<tr class="memitem:ac2ed54a64bce946eea7c9ce15b0507bc" id="r_ac2ed54a64bce946eea7c9ce15b0507bc"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ac2ed54a64bce946eea7c9ce15b0507bc">aFrente</a> (uint8_t andar, uint8_t sentido)</td></tr>
+<tr class="memdesc:ac2ed54a64bce946eea7c9ce15b0507bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se <code class="param">andar</code> está estritamente adiante da posição atual <code>pos2</code> no sentido informado.  <br /></td></tr>
+<tr class="memitem:a067040948160478a96c484523996979f" id="r_a067040948160478a96c484523996979f"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a067040948160478a96c484523996979f">trabalhoAFrente</a> (uint8_t sentido)</td></tr>
+<tr class="memdesc:a067040948160478a96c484523996979f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Percorre a fila ativa para determinar se existe qualquer ponto de embarque ou desembarque adiante da cabine.  <br /></td></tr>
+<tr class="memitem:ae9f012370fdc016b392a237762c2904e" id="r_ae9f012370fdc016b392a237762c2904e"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ae9f012370fdc016b392a237762c2904e">deveParar</a> (uint8_t andar, uint8_t sentido)</td></tr>
+<tr class="memdesc:ae9f012370fdc016b392a237762c2904e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Avalia se a cabine deve parar ao atingir o sensor de <code class="param">andar</code> durante uma viagem.  <br /></td></tr>
+<tr class="memitem:a910a033afa4354de211c3166ee550d03" id="r_a910a033afa4354de211c3166ee550d03"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a910a033afa4354de211c3166ee550d03">sentidoEmbarcados</a> (void)</td></tr>
+<tr class="memdesc:a910a033afa4354de211c3166ee550d03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o sentido de deslocamento dos passageiros atualmente embarcados.  <br /></td></tr>
+<tr class="memitem:a37013a82b46e1ecbd61719c1cf6334f5" id="r_a37013a82b46e1ecbd61719c1cf6334f5"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a37013a82b46e1ecbd61719c1cf6334f5">escolherSentido</a> (uint8_t andar, uint8_t sentido)</td></tr>
+<tr class="memdesc:a37013a82b46e1ecbd61719c1cf6334f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decide o próximo sentido de movimento a partir de <code class="param">andar</code> segundo a lógica SCAN.  <br /></td></tr>
+<tr class="memitem:a80c783639ade0dbda19465146a86da59" id="r_a80c783639ade0dbda19465146a86da59"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a80c783639ade0dbda19465146a86da59">mover</a> (uint8_t sentido)</td></tr>
+<tr class="memdesc:a80c783639ade0dbda19465146a86da59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Energiza o motor no sentido escolhido e atualiza a coordenada de meio-andares.  <br /></td></tr>
+<tr class="memitem:a0aaab124c841708a05807f0c46826ed0" id="r_a0aaab124c841708a05807f0c46826ed0"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a0aaab124c841708a05807f0c46826ed0">inverter</a> (uint8_t sentido)</td></tr>
+<tr class="memdesc:a0aaab124c841708a05807f0c46826ed0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interrompe o motor e inicia a temporização obrigatória de reversão (500 ms).  <br /></td></tr>
+<tr class="memitem:ae29120361ac19c67e377dd412440665c" id="r_ae29120361ac19c67e377dd412440665c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ae29120361ac19c67e377dd412440665c">partir</a> (uint8_t sentido)</td></tr>
+<tr class="memdesc:ae29120361ac19c67e377dd412440665c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicia deslocamento verificando a necessidade de tempo morto de reversão.  <br /></td></tr>
+<tr class="memitem:aac209d16ef72b35303acf0d5bd2f1866" id="r_aac209d16ef72b35303acf0d5bd2f1866"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aac209d16ef72b35303acf0d5bd2f1866">decidirNoAndar</a> (uint8_t sentido)</td></tr>
+<tr class="memdesc:aac209d16ef72b35303acf0d5bd2f1866"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa toda a lógica de atendimento quando a cabine está parada em um andar.  <br /></td></tr>
+<tr class="memitem:a55b85ddda53760e2f3f1e3655ec5fd91" id="r_a55b85ddda53760e2f3f1e3655ec5fd91"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a55b85ddda53760e2f3f1e3655ec5fd91">atualizarIndicadores</a> (void)</td></tr>
+<tr class="memdesc:a55b85ddda53760e2f3f1e3655ec5fd91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualiza os indicadores globais de paradas pendentes e destino atual.  <br /></td></tr>
+<tr class="memitem:a19d9347fa5137f2cf1c1f4de2f373daa" id="r_a19d9347fa5137f2cf1c1f4de2f373daa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a19d9347fa5137f2cf1c1f4de2f373daa">CONTROLE_Inicializar</a> (void)</td></tr>
+<tr class="memdesc:a19d9347fa5137f2cf1c1f4de2f373daa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa a fila de solicitações, limpa flags internas de controle e coloca a máquina de estados em repouso.  <br /></td></tr>
+<tr class="memitem:a31a55d08a7a761cebde7659c52ccbbb5" id="r_a31a55d08a7a761cebde7659c52ccbbb5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a31a55d08a7a761cebde7659c52ccbbb5">CONTROLE_AtualizarMaquinaEstados</a> (void)</td></tr>
+<tr class="memdesc:a31a55d08a7a761cebde7659c52ccbbb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa um passo não-bloqueante da máquina de estados principal do elevador.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variáveis</h2></td></tr>
+<tr class="memitem:a0680e70e92aa0efd0087789dfe69392a" id="r_a0680e70e92aa0efd0087789dfe69392a"><td class="memItemLeft">static volatile uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a0680e70e92aa0efd0087789dfe69392a">tickMs</a> = 0U</td></tr>
+<tr class="memitem:ad18b34c78f62871ce6f468ed69983d43" id="r_ad18b34c78f62871ce6f468ed69983d43"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ad18b34c78f62871ce6f468ed69983d43">pos2</a> = 0U</td></tr>
+<tr class="memitem:aacec419ba44719e36f8b3c627b2010bd" id="r_aacec419ba44719e36f8b3c627b2010bd"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aacec419ba44719e36f8b3c627b2010bd">retornando</a> = false</td></tr>
+<tr class="memitem:aa5526812658706e9c6aac667ef8be995" id="r_aa5526812658706e9c6aac667ef8be995"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aa5526812658706e9c6aac667ef8be995">paradaServico</a> = false</td></tr>
+<tr class="memitem:ae2b96fad72e1eb80d636d420b4b27305" id="r_ae2b96fad72e1eb80d636d420b4b27305"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ae2b96fad72e1eb80d636d420b4b27305">novaSolicitacao</a> = false</td></tr>
+<tr class="memitem:a16524e50ad37e8cb87456070ae77fd75" id="r_a16524e50ad37e8cb87456070ae77fd75"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a16524e50ad37e8cb87456070ae77fd75">sentidoReversao</a> = <a class="el" href="#a7126921cb4e4aff47ed24afafad697ae">SUBIR</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Implementação da máquina de estados de controle, escalonamento de chamadas (algoritmo SCAN) e base de tempo do elevador. </p>
+<p>Decisões de arquitetura e implementação:</p><ul>
+<li><b>Algoritmo SCAN (elevador):</b> a cabine mantém o sentido de deslocamento enquanto houver embarques ou desembarques à frente, invertendo a direção somente quando não restar trabalho adiante. Passageiros aguardando na plataforma só embarcam quando o sentido escolhido coincide com o destino;</li>
+<li><b>Coordenadas em meio-andares (<code>pos2</code>):</b> cada andar inteiro equivale a 2 unidades (<span class="tt"><a class="el" href="#ad18b34c78f62871ce6f468ed69983d43">pos2</a> = andar &lt;&lt; 1</span>). Valores pares (0, 2, 4, 6) representam a cabine alinhada sobre um sensor Hall, enquanto valores ímpares (1, 3, 5) indicam deslocamento entre andares. Isso permite avaliar com precisão quais andares estão "à frente" mesmo quando uma chamada chega em trânsito;</li>
+<li><b>Fila compactada de solicitações:</b> <code>g_filaSolicitacoes</code> é mantida sempre contígua a partir do índice 0 (chamada mais antiga primeiro), evitando fragmentação e simplificando a busca do próximo destino;</li>
+<li><b>Temporizações de segurança:</b> garante janela de espera de porta (<code>TEMPO_ESPERA_PORTA_MS</code>) após embarque/desembarque e tempo morto de reversão (<code>TEMPO_REVERSAO_MS</code> = 500 ms) antes de inverter o sentido do motor;</li>
+<li><b>Concorrência segura:</b> contadores de 16 bits e flags compartilhadas com as ISRs (timer de 1 ms e sensores Hall) são lidos e alterados com <code>GIE</code> = 0. </li>
+</ul>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Definições e macros</h2>
+<a id="a171c6402eeeb5ff08153d701c1a60a85" name="a171c6402eeeb5ff08153d701c1a60a85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a171c6402eeeb5ff08153d701c1a60a85">&#9670;&#160;</a></span>ANDAR_TOPO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANDAR_TOPO&#160;&#160;&#160;(<a class="el" href="projeto__config_8h.html#a572df24df81885a94138492f80b7b7c5">TOTAL_ANDARES</a> - 1U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Índice do último andar (3). </p>
+
+</div>
+</div>
+<a id="a72551ea9c7535fb6181be579e47be6f4" name="a72551ea9c7535fb6181be579e47be6f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72551ea9c7535fb6181be579e47be6f4">&#9670;&#160;</a></span>DESCER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DESCER&#160;&#160;&#160;0U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sentido descendente (<code>direcaoAtual</code> = 0). </p>
+
+</div>
+</div>
+<a id="a39ae76c9f7ad19ab69464a850d294fef" name="a39ae76c9f7ad19ab69464a850d294fef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39ae76c9f7ad19ab69464a850d294fef">&#9670;&#160;</a></span>NENHUM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NENHUM&#160;&#160;&#160;2U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sem sentido definido (fila vazia). </p>
+
+</div>
+</div>
+<a id="a7126921cb4e4aff47ed24afafad697ae" name="a7126921cb4e4aff47ed24afafad697ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7126921cb4e4aff47ed24afafad697ae">&#9670;&#160;</a></span>SUBIR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SUBIR&#160;&#160;&#160;1U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sentido ascendente (<code>direcaoAtual</code> = 1). </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="ac2ed54a64bce946eea7c9ce15b0507bc" name="ac2ed54a64bce946eea7c9ce15b0507bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2ed54a64bce946eea7c9ce15b0507bc">&#9670;&#160;</a></span>aFrente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool aFrente </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>andar</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>sentido</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica se <code class="param">andar</code> está estritamente adiante da posição atual <code>pos2</code> no sentido informado. </p>
+<p>Utiliza a escala de meio-andares (<span class="tt">a2 = andar &lt;&lt; 1</span>) para comparação. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">andar</td><td>Índice do andar a ser verificado. </td></tr>
+    <tr><td class="paramname">sentido</td><td>Sentido de deslocamento (<code>SUBIR</code> ou <code>DESCER</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se o andar estiver adiante no sentido informado; <code>false</code> caso contrário. </dd></dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_ac2ed54a64bce946eea7c9ce15b0507bc_icgraph.svg" width="904" height="103"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a58272a91d5c21578eb3d5792a87093af" name="a58272a91d5c21578eb3d5792a87093af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58272a91d5c21578eb3d5792a87093af">&#9670;&#160;</a></span>alvo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t alvo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSolicitacao__t.html">Solicitacao_t</a> *</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna o próximo andar-alvo da solicitação. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">s</td><td>Ponteiro para a estrutura <a class="el" href="structSolicitacao__t.html" title="Solicitacao_t">Solicitacao_t</a> a ser consultada. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Índice do andar de destino se o passageiro já estiver embarcado, ou o andar de origem caso contrário. </dd></dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a58272a91d5c21578eb3d5792a87093af_icgraph.svg" width="883" height="103"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a55b85ddda53760e2f3f1e3655ec5fd91" name="a55b85ddda53760e2f3f1e3655ec5fd91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55b85ddda53760e2f3f1e3655ec5fd91">&#9670;&#160;</a></span>atualizarIndicadores()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void atualizarIndicadores </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Atualiza os indicadores globais de paradas pendentes e destino atual. </p>
+<p>Recalcula <code>g_elevador.mascaraParadas</code> (para exibição na matriz de LEDs) e <code>g_elevador.andarDestinoAtual</code> (para o quadro de telemetria serial). </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a55b85ddda53760e2f3f1e3655ec5fd91_cgraph.svg" width="316" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a55b85ddda53760e2f3f1e3655ec5fd91_icgraph.svg" width="494" height="99"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ab34a27648d622b31084bca4161a56b22" name="ab34a27648d622b31084bca4161a56b22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab34a27648d622b31084bca4161a56b22">&#9670;&#160;</a></span>CONTROLE_AdicionarSolicitacao()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CONTROLE_AdicionarSolicitacao </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>origem</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>destino</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Valida e insere uma nova solicitação de viagem na primeira posição livre da fila. </p>
+<p>Valida e insere uma nova chamada (<code>"$OD"</code>) na fila compactada de solicitações.</p>
+<p>Rejeita andares fora da faixa <span class="tt">[0..TOTAL_ANDARES-1]</span>, chamadas com origem igual ao destino ou fila cheia; sinaliza <code>novaSolicitacao</code> para reavaliação imediata. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">origem</td><td>Índice do andar de embarque (0..<code>TOTAL_ANDARES</code> - 1). </td></tr>
+    <tr><td class="paramname">destino</td><td>Índice do andar de desembarque (0..<code>TOTAL_ANDARES</code> - 1). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se a solicitação foi validada e inserida na fila; <code>false</code> se inválida ou se a fila estiver cheia. </dd></dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_ab34a27648d622b31084bca4161a56b22_icgraph.svg" width="567" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a31a55d08a7a761cebde7659c52ccbbb5" name="a31a55d08a7a761cebde7659c52ccbbb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31a55d08a7a761cebde7659c52ccbbb5">&#9670;&#160;</a></span>CONTROLE_AtualizarMaquinaEstados()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void CONTROLE_AtualizarMaquinaEstados </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Executa um passo não-bloqueante da máquina de estados principal do elevador. </p>
+<p>Executa um passo não-bloqueante da máquina de estados e do algoritmo SCAN.</p>
+<p>Trata eventos dos sensores Hall em trânsito (decidindo entre parar ou passar direto), reavalia chamadas recém-chegadas durante o movimento e gerencia o término das temporizações de porta aberta (<code>ESTADO_ESPERA_PORTA</code>) e reversão de sentido (<code>ESTADO_REVERSAO</code>). </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a31a55d08a7a761cebde7659c52ccbbb5_cgraph.svg" width="1742" height="671"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a31a55d08a7a761cebde7659c52ccbbb5_icgraph.svg" width="308" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a19d9347fa5137f2cf1c1f4de2f373daa" name="a19d9347fa5137f2cf1c1f4de2f373daa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19d9347fa5137f2cf1c1f4de2f373daa">&#9670;&#160;</a></span>CONTROLE_Inicializar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void CONTROLE_Inicializar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa a fila de solicitações, limpa flags internas de controle e coloca a máquina de estados em repouso. </p>
+<p>Inicializa a fila de solicitações, limpa indicadores e posiciona a máquina de estados em repouso.</p>
+<p>Configura o estado inicial em <code>ESTADO_PARADO</code> no andar térreo (após calibração física), refletindo o sentido descendente final do <em>homing</em> em S1. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a19d9347fa5137f2cf1c1f4de2f373daa_cgraph.svg" width="520" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a19d9347fa5137f2cf1c1f4de2f373daa_icgraph.svg" width="264" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a4757dc8a112ff2b3fff46c1992b162d6" name="a4757dc8a112ff2b3fff46c1992b162d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4757dc8a112ff2b3fff46c1992b162d6">&#9670;&#160;</a></span>CONTROLE_TempoMs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t CONTROLE_TempoMs </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retorna o tempo decorrido em milissegundos com leitura atômica de 16 bits. </p>
+<p>Lê e retorna o contador interno de milissegundos de forma atômica (16 bits).</p>
+<p>Desabilita <code>GIE</code> brevemente para impedir que a ISR altere <code>tickMs</code> entre a leitura dos bytes baixo e alto. </p><dl class="section return"><dt>Retorna</dt><dd>Tempo atual decorrido em milissegundos (<code>tickMs</code>). </dd></dl>
+
+</div>
+</div>
+<a id="a7bb0998b62b733a6bdba9c7e7c47457a" name="a7bb0998b62b733a6bdba9c7e7c47457a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bb0998b62b733a6bdba9c7e7c47457a">&#9670;&#160;</a></span>CONTROLE_Tick1ms()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void CONTROLE_Tick1ms </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gancho de 1 ms executado em contexto de ISR. </p>
+<p>Gancho de 1 ms executado em contexto de interrupção (registrado no TMR1).</p>
+<p>Incrementa o relógio livre <code>tickMs</code>, decrementa o temporizador geral de espera (<code>g_contadorEsperaMs</code>, usado para porta ou reversão) e dispara a flag periódica de telemetria (<code>g_flagTelemetria300ms</code>) a cada <code>TEMPO_TELEMETRIA_MS</code> (300 ms). </p>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a7bb0998b62b733a6bdba9c7e7c47457a_icgraph.svg" width="378" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aac209d16ef72b35303acf0d5bd2f1866" name="aac209d16ef72b35303acf0d5bd2f1866"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac209d16ef72b35303acf0d5bd2f1866">&#9670;&#160;</a></span>decidirNoAndar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void decidirNoAndar </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>sentido</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Executa toda a lógica de atendimento quando a cabine está parada em um andar. </p>
+<p>Sequência de operação:</p><ol type="1">
+<li>Sincroniza <code>pos2</code> para o valor par exato do andar;</li>
+<li>Remove todas as solicitações cujo destino é este andar (desembarque);</li>
+<li>Escolhe o próximo sentido via SCAN e marca como embarcados os passageiros deste andar que vão nessa direção;</li>
+<li>Se houve embarque ou desembarque, aguarda <code>TEMPO_ESPERA_PORTA_MS</code> (<code>ESTADO_ESPERA_PORTA</code>);</li>
+<li>Caso contrário, entra em repouso no térreo (andar 0) ou inicia retorno ocioso ao térreo se estiver em andar superior sem solicitações. <dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sentido</td><td>Sentido de referência para a avaliação do algoritmo SCAN (<code>SUBIR</code> ou <code>DESCER</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+</li>
+</ol>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_aac209d16ef72b35303acf0d5bd2f1866_cgraph.svg" width="1466" height="332"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_aac209d16ef72b35303acf0d5bd2f1866_icgraph.svg" width="467" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ae9f012370fdc016b392a237762c2904e" name="ae9f012370fdc016b392a237762c2904e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9f012370fdc016b392a237762c2904e">&#9670;&#160;</a></span>deveParar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool deveParar </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>andar</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>sentido</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Avalia se a cabine deve parar ao atingir o sensor de <code class="param">andar</code> durante uma viagem. </p>
+<p>Condições de parada:</p><ol type="1">
+<li>Chegada ao térreo em retorno ocioso;</li>
+<li>Limites físicos do poço (topo subindo ou térreo descendo);</li>
+<li>Desembarque de passageiro a bordo;</li>
+<li>Embarque de passageiro neste andar que siga no mesmo sentido ou no ponto de virada do algoritmo SCAN (quando não há mais trabalho à frente). <dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">andar</td><td>Índice do andar cujo sensor foi atingido. </td></tr>
+    <tr><td class="paramname">sentido</td><td>Sentido atual de deslocamento (<code>SUBIR</code> ou <code>DESCER</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se a cabine deve parar neste andar; <code>false</code> se deve passar direto. </dd></dl>
+</li>
+</ol>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_ae9f012370fdc016b392a237762c2904e_cgraph.svg" width="380" height="110"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_ae9f012370fdc016b392a237762c2904e_icgraph.svg" width="436" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a37013a82b46e1ecbd61719c1cf6334f5" name="a37013a82b46e1ecbd61719c1cf6334f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37013a82b46e1ecbd61719c1cf6334f5">&#9670;&#160;</a></span>escolherSentido()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t escolherSentido </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>andar</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>sentido</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decide o próximo sentido de movimento a partir de <code class="param">andar</code> segundo a lógica SCAN. </p>
+<p>Ordem de prioridade:</p><ol type="1">
+<li>Sentido dos passageiros já embarcados;</li>
+<li>Manutenção do sentido atual se houver chamadas à frente ou passageiros esperando neste andar na mesma direção;</li>
+<li>Inversão para o sentido oposto se houver trabalho atrás;</li>
+<li><code>NENHUM</code> caso não existam solicitações pendentes. <dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">andar</td><td>Índice do andar atual onde a decisão está sendo tomada. </td></tr>
+    <tr><td class="paramname">sentido</td><td>Sentido anterior ou de referência (<code>SUBIR</code> ou <code>DESCER</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Próximo sentido escolhido (<code>SUBIR</code>, <code>DESCER</code> ou <code>NENHUM</code>). </dd></dl>
+</li>
+</ol>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a37013a82b46e1ecbd61719c1cf6334f5_cgraph.svg" width="486" height="171"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a37013a82b46e1ecbd61719c1cf6334f5_icgraph.svg" width="630" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a89a590e142302230dcc00ce25015203f" name="a89a590e142302230dcc00ce25015203f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89a590e142302230dcc00ce25015203f">&#9670;&#160;</a></span>esperaConcluida()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool esperaConcluida </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica de forma atômica se o temporizador <code>g_contadorEsperaMs</code> chegou a zero. </p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se o tempo de espera foi concluído (<code>g_contadorEsperaMs</code> == 0); <code>false</code> caso contrário. </dd></dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a89a590e142302230dcc00ce25015203f_icgraph.svg" width="475" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a63bbdb4a304e2046d1046415a1a7e4d2" name="a63bbdb4a304e2046d1046415a1a7e4d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63bbdb4a304e2046d1046415a1a7e4d2">&#9670;&#160;</a></span>existeSolicitacao()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool existeSolicitacao </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verifica se há ao menos uma chamada pendente testando o início da fila compactada. </p>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se existir solicitação ativa na fila; <code>false</code> caso contrário. </dd></dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a63bbdb4a304e2046d1046415a1a7e4d2_icgraph.svg" width="663" height="99"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a1ef0c9eecbb5fb3ce7f003df641937b2" name="a1ef0c9eecbb5fb3ce7f003df641937b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ef0c9eecbb5fb3ce7f003df641937b2">&#9670;&#160;</a></span>iniciarEspera()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void iniciarEspera </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>ms</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Carrega o temporizador decrescente <code>g_contadorEsperaMs</code> de forma atômica. </p>
+<p>Utilizado para contabilizar tempos de porta aberta e espera de reversão. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ms</td><td>Duração da espera em milissegundos. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a1ef0c9eecbb5fb3ce7f003df641937b2_icgraph.svg" width="823" height="92"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a0aaab124c841708a05807f0c46826ed0" name="a0aaab124c841708a05807f0c46826ed0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aaab124c841708a05807f0c46826ed0">&#9670;&#160;</a></span>inverter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void inverter </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>sentido</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Interrompe o motor e inicia a temporização obrigatória de reversão (500 ms). </p>
+<p>Protege a ponte H e o conjunto mecânico contra inversão brusca de polaridade, configurando o estado para <code>ESTADO_REVERSAO</code>. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sentido</td><td>Novo sentido desejado após o término do tempo morto (<code>SUBIR</code> ou <code>DESCER</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a0aaab124c841708a05807f0c46826ed0_cgraph.svg" width="1036" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a0aaab124c841708a05807f0c46826ed0_icgraph.svg" width="679" height="67"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad3687c7336e1646a28a63f2dfa753013" name="ad3687c7336e1646a28a63f2dfa753013"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3687c7336e1646a28a63f2dfa753013">&#9670;&#160;</a></span>lerEventoAndar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool lerEventoAndar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lê e limpa atomicamente a flag <code>g_eventoSensorAndar</code> levantada pelas ISRs Hall. </p>
+<p>A operação <em>test-and-clear</em> com <code>GIE</code> = 0 evita perder uma nova detecção de andar ocorrida exatamente entre a leitura e a limpeza da flag. </p><dl class="section return"><dt>Retorna</dt><dd><code>true</code> se houve detecção de sensor de andar desde a última leitura; <code>false</code> caso contrário. </dd></dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_ad3687c7336e1646a28a63f2dfa753013_icgraph.svg" width="466" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a80c783639ade0dbda19465146a86da59" name="a80c783639ade0dbda19465146a86da59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80c783639ade0dbda19465146a86da59">&#9670;&#160;</a></span>mover()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mover </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>sentido</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Energiza o motor no sentido escolhido e atualiza a coordenada de meio-andares. </p>
+<p>Se a cabine estava alinhada sobre um sensor (<code>pos2</code> par), avança 1 unidade em <code>pos2</code> para registrar que deixou o andar e entrou em trânsito. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sentido</td><td>Sentido de movimento desejado (<code>SUBIR</code> ou <code>DESCER</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a80c783639ade0dbda19465146a86da59_cgraph.svg" width="848" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a80c783639ade0dbda19465146a86da59_icgraph.svg" width="671" height="67"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ae29120361ac19c67e377dd412440665c" name="ae29120361ac19c67e377dd412440665c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae29120361ac19c67e377dd412440665c">&#9670;&#160;</a></span>partir()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void partir </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>sentido</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inicia deslocamento verificando a necessidade de tempo morto de reversão. </p>
+<p>Se houve mudança de sentido sem uma parada de serviço prévia (que já teria mantido o motor parado durante <code>TEMPO_ESPERA_PORTA_MS</code>), aciona <a class="el" href="#a0aaab124c841708a05807f0c46826ed0" title="Interrompe o motor e inicia a temporização obrigatória de reversão (500 ms).">inverter()</a>; caso contrário, chama <a class="el" href="#a80c783639ade0dbda19465146a86da59" title="Energiza o motor no sentido escolhido e atualiza a coordenada de meio-andares.">mover()</a> diretamente. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sentido</td><td>Sentido de deslocamento desejado (<code>SUBIR</code> ou <code>DESCER</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_ae29120361ac19c67e377dd412440665c_cgraph.svg" width="1135" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_ae29120361ac19c67e377dd412440665c_icgraph.svg" width="567" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a1173c40203050c236fe4cb1d7dce18fb" name="a1173c40203050c236fe4cb1d7dce18fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1173c40203050c236fe4cb1d7dce18fb">&#9670;&#160;</a></span>removerSolicitacao()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void removerSolicitacao </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Remove a solicitação no índice <code class="param">i</code> deslocando os elementos seguintes para frente. </p>
+<p>Mantém a fila <code>g_filaSolicitacoes</code> sempre compactada (sem lacunas) para que a chamada mais antiga permaneça no índice 0 e a verificação de fila vazia seja imediata. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">i</td><td>Índice do elemento a ser removido da fila (0..<code>MAX_SOLICITACOES</code> - 1). </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a1173c40203050c236fe4cb1d7dce18fb_icgraph.svg" width="647" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a910a033afa4354de211c3166ee550d03" name="a910a033afa4354de211c3166ee550d03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a910a033afa4354de211c3166ee550d03">&#9670;&#160;</a></span>sentidoEmbarcados()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t sentidoEmbarcados </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna o sentido de deslocamento dos passageiros atualmente embarcados. </p>
+<p>Pela invariante do algoritmo SCAN, todos os ocupantes a bordo compartilham o mesmo sentido de viagem. </p><dl class="section return"><dt>Retorna</dt><dd><code>SUBIR</code> ou <code>DESCER</code> conforme os passageiros a bordo, ou <code>NENHUM</code> caso a cabine esteja vazia. </dd></dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a910a033afa4354de211c3166ee550d03_cgraph.svg" width="324" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a910a033afa4354de211c3166ee550d03_icgraph.svg" width="814" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="afd804655dfc4526067db87898364b356" name="afd804655dfc4526067db87898364b356"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd804655dfc4526067db87898364b356">&#9670;&#160;</a></span>sentidoPassageiro()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t sentidoPassageiro </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSolicitacao__t.html">Solicitacao_t</a> *</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retorna o sentido desejado pelo passageiro (<code>SUBIR</code> ou <code>DESCER</code>). </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">s</td><td>Ponteiro para a estrutura <a class="el" href="structSolicitacao__t.html" title="Solicitacao_t">Solicitacao_t</a> a ser avaliada. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>SUBIR</code> se o destino for maior que a origem; <code>DESCER</code> caso contrário. </dd></dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_afd804655dfc4526067db87898364b356_icgraph.svg" width="990" height="152"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a067040948160478a96c484523996979f" name="a067040948160478a96c484523996979f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a067040948160478a96c484523996979f">&#9670;&#160;</a></span>trabalhoAFrente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool trabalhoAFrente </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>sentido</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Percorre a fila ativa para determinar se existe qualquer ponto de embarque ou desembarque adiante da cabine. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sentido</td><td>Sentido de deslocamento atual (<code>SUBIR</code> ou <code>DESCER</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se houver origem (não embarcada) ou destino (embarcado) à frente; <code>false</code> caso contrário. </dd></dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a067040948160478a96c484523996979f_cgraph.svg" width="238" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="controle_8c_a067040948160478a96c484523996979f_icgraph.svg" width="791" height="103"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variáveis</h2>
+<a id="ae2b96fad72e1eb80d636d420b4b27305" name="ae2b96fad72e1eb80d636d420b4b27305"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2b96fad72e1eb80d636d420b4b27305">&#9670;&#160;</a></span>novaSolicitacao</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool novaSolicitacao = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Sinaliza entrada de nova chamada no ciclo atual (<code>true</code>). </p>
+
+</div>
+</div>
+<a id="aa5526812658706e9c6aac667ef8be995" name="aa5526812658706e9c6aac667ef8be995"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5526812658706e9c6aac667ef8be995">&#9670;&#160;</a></span>paradaServico</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool paradaServico = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Indica se a última parada teve embarque ou desembarque (<code>true</code>). </p>
+
+</div>
+</div>
+<a id="ad18b34c78f62871ce6f468ed69983d43" name="ad18b34c78f62871ce6f468ed69983d43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad18b34c78f62871ce6f468ed69983d43">&#9670;&#160;</a></span>pos2</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t pos2 = 0U</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Coordenada em meio-andares: par = alinhado no andar, ímpar = em trânsito. </p>
+
+</div>
+</div>
+<a id="aacec419ba44719e36f8b3c627b2010bd" name="aacec419ba44719e36f8b3c627b2010bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacec419ba44719e36f8b3c627b2010bd">&#9670;&#160;</a></span>retornando</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool retornando = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Indica retorno ocioso em andamento ao andar 0 (<code>true</code>). </p>
+
+</div>
+</div>
+<a id="a16524e50ad37e8cb87456070ae77fd75" name="a16524e50ad37e8cb87456070ae77fd75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16524e50ad37e8cb87456070ae77fd75">&#9670;&#160;</a></span>sentidoReversao</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t sentidoReversao = <a class="el" href="#a7126921cb4e4aff47ed24afafad697ae">SUBIR</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Sentido alvo armazenado durante o tempo morto de espera de 500 ms. </p>
+
+</div>
+</div>
+<a id="a0680e70e92aa0efd0087789dfe69392a" name="a0680e70e92aa0efd0087789dfe69392a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0680e70e92aa0efd0087789dfe69392a">&#9670;&#160;</a></span>tickMs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t tickMs = 0U</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Relógio livre de 1 ms (wrap natural de 16 bits). </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_6286491e856e3205d098fb0ccfb9532f.html">elevador_grupo1.X</a></li><li class="navelem"><a href="controle_8c.html">controle.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

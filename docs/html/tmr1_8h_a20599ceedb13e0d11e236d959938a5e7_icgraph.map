@@ -1,0 +1,10 @@
+<map id="TMR1_SetInterruptHandler" name="TMR1_SetInterruptHandler">
+<area shape="rect" id="Node000001" title=" " alt="" coords="438,5,616,30"/>
+<area shape="rect" id="Node000002" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,5,55,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="423,20,55,20,55,15,423,15"/>
+<area shape="rect" id="Node000003" href="$tmr1_8c.html#aeca9435d024c8eeada966c9dffbb8427" title=" " alt="" coords="279,29,390,54"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="426,30,391,37,391,32,420,31"/>
+<area shape="rect" id="Node000004" href="$mcc_8c.html#a5e8391114a0cf91ac20002be25e3d352" title=" " alt="" coords="103,29,231,54"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="261,42,232,44,231,39,266,42"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="85,29,55,25,55,19,90,26"/>
+</map>

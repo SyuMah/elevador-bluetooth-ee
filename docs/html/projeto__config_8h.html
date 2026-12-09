@@ -1,0 +1,1084 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elevador Bluetooth - Grupo 1: Referência do Arquivo elevador_grupo1.X/projeto_config.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Elevador Bluetooth - Grupo 1
+   </div>
+   <div id="projectbrief">Firmware de controle do elevador (MPLAB X / MCC)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('projeto__config_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo projeto_config.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Definições globais, constantes físicas, tipos de dados, variáveis compartilhadas e contrato de interfaces entre os módulos do sistema Elevador Inteligente (PIC16F1827).  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para projeto_config.h:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h__incl.svg" width="183" height="123"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com esse arquivo:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h__dep__incl.svg" width="947" height="223"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="projeto__config_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estruturas de Dados</h2></td></tr>
+<tr class="memitem:Solicitacao_5Ft" id="r_Solicitacao_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structSolicitacao__t.html">Solicitacao_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Representa uma solicitação de viagem (<code>"$OD"</code>) armazenada na fila do controle.  <a href="structSolicitacao__t.html#details">Mais...</a><br /></td></tr>
+<tr class="memitem:DadosElevador_5Ft" id="r_DadosElevador_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDadosElevador__t.html">DadosElevador_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estrutura central de estado compartilhado (<em>blackboard</em>) do elevador.  <a href="structDadosElevador__t.html#details">Mais...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:ab8fc57fc3c2de309281f6bb4ff636c68" id="r_ab8fc57fc3c2de309281f6bb4ff636c68"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab8fc57fc3c2de309281f6bb4ff636c68">MAX_SOLICITACOES</a>&#160;&#160;&#160;5U</td></tr>
+<tr class="memitem:a572df24df81885a94138492f80b7b7c5" id="r_a572df24df81885a94138492f80b7b7c5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a572df24df81885a94138492f80b7b7c5">TOTAL_ANDARES</a>&#160;&#160;&#160;4U</td></tr>
+<tr class="memitem:ab0fe2574adf591a0158c598e7b6e5367" id="r_ab0fe2574adf591a0158c598e7b6e5367"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab0fe2574adf591a0158c598e7b6e5367">ANDAR_TERREO</a>&#160;&#160;&#160;0U</td></tr>
+<tr class="memitem:a171c6402eeeb5ff08153d701c1a60a85" id="r_a171c6402eeeb5ff08153d701c1a60a85"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a171c6402eeeb5ff08153d701c1a60a85">ANDAR_TOPO</a>&#160;&#160;&#160;3U</td></tr>
+<tr class="memitem:a33f8fad7e2c5534237243fd1a4ced761" id="r_a33f8fad7e2c5534237243fd1a4ced761"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a33f8fad7e2c5534237243fd1a4ced761">ANDAR_INVALIDO</a>&#160;&#160;&#160;0xFFU</td></tr>
+<tr class="memitem:a7cef963253500fe68371734cbebfa882" id="r_a7cef963253500fe68371734cbebfa882"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7cef963253500fe68371734cbebfa882">PERCURSO_TOTAL_MM</a>&#160;&#160;&#160;180U</td></tr>
+<tr class="memitem:aef12551c76f76d75a98ca2745f538aab" id="r_aef12551c76f76d75a98ca2745f538aab"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aef12551c76f76d75a98ca2745f538aab">PULSOS_PERCURSO_TOTAL</a>&#160;&#160;&#160;215U</td></tr>
+<tr class="memitem:a79a50caa69460987ae2b1cbdc2b0e5d5" id="r_a79a50caa69460987ae2b1cbdc2b0e5d5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a79a50caa69460987ae2b1cbdc2b0e5d5">TEMPO_TELEMETRIA_MS</a>&#160;&#160;&#160;300U</td></tr>
+<tr class="memitem:ab0610c6dec60f4334bf70372af61782b" id="r_ab0610c6dec60f4334bf70372af61782b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab0610c6dec60f4334bf70372af61782b">TEMPO_ESPERA_PORTA_MS</a>&#160;&#160;&#160;2000U</td></tr>
+<tr class="memitem:a827f24d826db93991938e1271bf8fa01" id="r_a827f24d826db93991938e1271bf8fa01"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a827f24d826db93991938e1271bf8fa01">TEMPO_REVERSAO_MS</a>&#160;&#160;&#160;500U</td></tr>
+<tr class="memitem:a33802f035bc5c771d1b713fd8de43519" id="r_a33802f035bc5c771d1b713fd8de43519"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a33802f035bc5c771d1b713fd8de43519">PWM_DUTY_PADRAO</a>&#160;&#160;&#160;450U</td></tr>
+<tr class="memitem:adfb65ecdeb6967cb8a97514034d7edb7" id="r_adfb65ecdeb6967cb8a97514034d7edb7"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#adfb65ecdeb6967cb8a97514034d7edb7">PWM_DUTY_MIN</a>&#160;&#160;&#160;410U</td></tr>
+<tr class="memitem:a2831df0aa8b292da039c902373faa384" id="r_a2831df0aa8b292da039c902373faa384"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2831df0aa8b292da039c902373faa384">PWM_DUTY_MAX</a>&#160;&#160;&#160;512U</td></tr>
+<tr class="memitem:a7302187078187f77b69c31cdba0d0ef4" id="r_a7302187078187f77b69c31cdba0d0ef4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7302187078187f77b69c31cdba0d0ef4">VELOCIDADE_MAX_DECIMM_S</a>&#160;&#160;&#160;511U</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerações</h2></td></tr>
+<tr class="memitem:af6ed0d160533ada4760b04267d418e86" id="r_af6ed0d160533ada4760b04267d418e86"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#af6ed0d160533ada4760b04267d418e86">EstadoElevador_t</a> { <br />
+&#160;&#160;<a class="el" href="#af6ed0d160533ada4760b04267d418e86ad085165c80754a828e055f4155fb604e">ESTADO_PARADO</a> = 0
+, <a class="el" href="#af6ed0d160533ada4760b04267d418e86a108fd91f7e7c58cf0b7f31b081917a62">ESTADO_SUBINDO</a>
+, <a class="el" href="#af6ed0d160533ada4760b04267d418e86a3b4420afef515c83b56ccef92c8bac7f">ESTADO_DESCENDO</a>
+, <a class="el" href="#af6ed0d160533ada4760b04267d418e86acea7f5f8fe73675b6d7c32f2dfff559d">ESTADO_ESPERA_PORTA</a>
+, <br />
+&#160;&#160;<a class="el" href="#af6ed0d160533ada4760b04267d418e86a128565a77c30327a9e2b385fca1ad67f">ESTADO_REVERSAO</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:af6ed0d160533ada4760b04267d418e86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estados da máquina de estados finitos (FSM) do módulo de controle.  <a href="#af6ed0d160533ada4760b04267d418e86">Mais...</a><br /></td></tr>
+<tr class="memitem:ac0c94370a74f3edfa68258ebbc0d2076" id="r_ac0c94370a74f3edfa68258ebbc0d2076"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ac0c94370a74f3edfa68258ebbc0d2076">EstadoMotorSerial_t</a> { <a class="el" href="#ac0c94370a74f3edfa68258ebbc0d2076aaaf8a2628a672be55fc10bf3ea40f34b">MOTOR_PARADO</a> = 0
+, <a class="el" href="#ac0c94370a74f3edfa68258ebbc0d2076a2ac89e262574887d03cbb54044448461">MOTOR_DESCENDO</a> = 2
+, <a class="el" href="#ac0c94370a74f3edfa68258ebbc0d2076a0dc6de150d40040b99fe60c18af25cdc">MOTOR_SUBINDO</a> = 3
+ }</td></tr>
+<tr class="memdesc:ac0c94370a74f3edfa68258ebbc0d2076"><td class="mdescLeft">&#160;</td><td class="mdescRight">Codificação do estado do motor transmitida no campo M da telemetria serial.  <a href="#ac0c94370a74f3edfa68258ebbc0d2076">Mais...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a19d9347fa5137f2cf1c1f4de2f373daa" id="r_a19d9347fa5137f2cf1c1f4de2f373daa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a19d9347fa5137f2cf1c1f4de2f373daa">CONTROLE_Inicializar</a> (void)</td></tr>
+<tr class="memdesc:a19d9347fa5137f2cf1c1f4de2f373daa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa a fila de solicitações, limpa indicadores e posiciona a máquina de estados em repouso.  <br /></td></tr>
+<tr class="memitem:ab34a27648d622b31084bca4161a56b22" id="r_ab34a27648d622b31084bca4161a56b22"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab34a27648d622b31084bca4161a56b22">CONTROLE_AdicionarSolicitacao</a> (uint8_t origem, uint8_t destino)</td></tr>
+<tr class="memdesc:ab34a27648d622b31084bca4161a56b22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida e insere uma nova chamada (<code>"$OD"</code>) na fila compactada de solicitações.  <br /></td></tr>
+<tr class="memitem:a31a55d08a7a761cebde7659c52ccbbb5" id="r_a31a55d08a7a761cebde7659c52ccbbb5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a31a55d08a7a761cebde7659c52ccbbb5">CONTROLE_AtualizarMaquinaEstados</a> (void)</td></tr>
+<tr class="memdesc:a31a55d08a7a761cebde7659c52ccbbb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa um passo não-bloqueante da máquina de estados e do algoritmo SCAN.  <br /></td></tr>
+<tr class="memitem:a59256c3eb504a3d669b9bc5546ad36d4" id="r_a59256c3eb504a3d669b9bc5546ad36d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a59256c3eb504a3d669b9bc5546ad36d4">HARDWARE_Inicializar</a> (void)</td></tr>
+<tr class="memdesc:a59256c3eb504a3d669b9bc5546ad36d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura estado seguro inicial da ponte H (PWM = 0) e registra handlers das ISRs.  <br /></td></tr>
+<tr class="memitem:af9728533648e961c825210ad7e95de1d" id="r_af9728533648e961c825210ad7e95de1d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af9728533648e961c825210ad7e95de1d">MOTOR_Acionar</a> (bool subir, uint16_t duty10Bits)</td></tr>
+<tr class="memdesc:af9728533648e961c825210ad7e95de1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Energiza o motor no sentido desejado aplicando o ciclo útil de 10 bits informado.  <br /></td></tr>
+<tr class="memitem:ad380fcc7057720ea004c4c0242d923ca" id="r_ad380fcc7057720ea004c4c0242d923ca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad380fcc7057720ea004c4c0242d923ca">MOTOR_Parar</a> (void)</td></tr>
+<tr class="memdesc:ad380fcc7057720ea004c4c0242d923ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Corta imediatamente o PWM3 (duty = 0) parando o motor.  <br /></td></tr>
+<tr class="memitem:a9edc113b29d99fddde641814fff1a040" id="r_a9edc113b29d99fddde641814fff1a040"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9edc113b29d99fddde641814fff1a040">SENSORES_AtualizarPosicaoVelocidade</a> (void)</td></tr>
+<tr class="memdesc:a9edc113b29d99fddde641814fff1a040"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotina periódica não-bloqueante que sincroniza o encoder e atualiza odometria.  <br /></td></tr>
+<tr class="memitem:af3e9f0d2b8c8f2f571206cdc4857b8c4" id="r_af3e9f0d2b8c8f2f571206cdc4857b8c4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af3e9f0d2b8c8f2f571206cdc4857b8c4">SENSORES_AtualizarTemperatura</a> (void)</td></tr>
+<tr class="memdesc:af3e9f0d2b8c8f2f571206cdc4857b8c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Realiza leitura ADC (10 bits) do sensor LM35 em RA2/AN2 e atualiza a temperatura.  <br /></td></tr>
+<tr class="memitem:a87946c9d6905bf86a955526b6d5298b2" id="r_a87946c9d6905bf86a955526b6d5298b2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a87946c9d6905bf86a955526b6d5298b2">SENSORES_NotificarAndarISR</a> (uint8_t andarDetectado)</td></tr>
+<tr class="memdesc:a87946c9d6905bf86a955526b6d5298b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tratamento unificado da ativação dos sensores Hall S1..S4 (0..3).  <br /></td></tr>
+<tr class="memitem:ab17788f7fd7186ff60ba750c18ed9e69" id="r_ab17788f7fd7186ff60ba750c18ed9e69"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab17788f7fd7186ff60ba750c18ed9e69">INTERFACE_Inicializar</a> (void)</td></tr>
+<tr class="memdesc:ab17788f7fd7186ff60ba750c18ed9e69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa o periférico SPI (MSSP1) e a interface com o controlador MAX7219.  <br /></td></tr>
+<tr class="memitem:a31638cce55ae9f482cb885775faa968f" id="r_a31638cce55ae9f482cb885775faa968f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a31638cce55ae9f482cb885775faa968f">SERIAL_ProcessarRecepcao</a> (void)</td></tr>
+<tr class="memdesc:a31638cce55ae9f482cb885775faa968f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consome os bytes drenados da EUSART pela ISR de 1 ms e interpreta comandos.  <br /></td></tr>
+<tr class="memitem:aed1b60a5db9b2ebbbd88d98899462e8c" id="r_aed1b60a5db9b2ebbbd88d98899462e8c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aed1b60a5db9b2ebbbd88d98899462e8c">SERIAL_EnviarTelemetria</a> (void)</td></tr>
+<tr class="memdesc:aed1b60a5db9b2ebbbd88d98899462e8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Captura fotografia atômica de <code>g_elevador</code> e transmite telemetria serial.  <br /></td></tr>
+<tr class="memitem:a71af216b08554ae483a433e065157a32" id="r_a71af216b08554ae483a433e065157a32"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a71af216b08554ae483a433e065157a32">MATRIZ_AtualizarDisplay</a> (void)</td></tr>
+<tr class="memdesc:a71af216b08554ae483a433e065157a32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atualiza o conteúdo visual da matriz de LEDs 8x8 (MAX7219).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variáveis</h2></td></tr>
+<tr class="memitem:ae7f3246c92945f2e366ef61813ea7ebf" id="r_ae7f3246c92945f2e366ef61813ea7ebf"><td class="memItemLeft">volatile <a class="el" href="structDadosElevador__t.html">DadosElevador_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae7f3246c92945f2e366ef61813ea7ebf">g_elevador</a></td></tr>
+<tr class="memdesc:ae7f3246c92945f2e366ef61813ea7ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instância única da estrutura de estado global (<em>blackboard</em>) declarada como <code>extern</code> em <code><a class="el" href="projeto__config_8h.html" title="Definições globais, constantes físicas, tipos de dados, variáveis compartilhadas e contrato de interf...">projeto_config.h</a></code>.  <br /></td></tr>
+<tr class="memitem:a8618732cccb683f8e08ae65577d2c004" id="r_a8618732cccb683f8e08ae65577d2c004"><td class="memItemLeft"><a class="el" href="structSolicitacao__t.html">Solicitacao_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8618732cccb683f8e08ae65577d2c004">g_filaSolicitacoes</a> [<a class="el" href="#ab8fc57fc3c2de309281f6bb4ff636c68">MAX_SOLICITACOES</a>]</td></tr>
+<tr class="memitem:a1d2c30ae6fc0a1ab7fd767e4003ff909" id="r_a1d2c30ae6fc0a1ab7fd767e4003ff909"><td class="memItemLeft">volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#a1d2c30ae6fc0a1ab7fd767e4003ff909">g_flagTelemetria300ms</a></td></tr>
+<tr class="memitem:ae298c89e0d576dec84fef0f1502833f1" id="r_ae298c89e0d576dec84fef0f1502833f1"><td class="memItemLeft">volatile uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ae298c89e0d576dec84fef0f1502833f1">g_contadorEsperaMs</a></td></tr>
+<tr class="memitem:a3c56578e3a62cf73bd19d0cd172dd323" id="r_a3c56578e3a62cf73bd19d0cd172dd323"><td class="memItemLeft">volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#a3c56578e3a62cf73bd19d0cd172dd323">g_eventoSensorAndar</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Definições globais, constantes físicas, tipos de dados, variáveis compartilhadas e contrato de interfaces entre os módulos do sistema Elevador Inteligente (PIC16F1827). </p>
+<p>Atua como espinha dorsal de integração entre as três camadas do firmware:</p><ul>
+<li>**Módulo 1 (Controle / <code><a class="el" href="controle_8c.html" title="Implementação da máquina de estados de controle, escalonamento de chamadas (algoritmo SCAN) e base de...">controle.c</a></code>):** máquina de estados principal, base de tempo de 1 ms e algoritmo SCAN de escalonamento de chamadas;</li>
+<li>**Módulo 2 (Hardware e Odometria / <code><a class="el" href="movimentacao_8c.html" title="Implementação do controle da ponte H (TB6612FNG), leitura dos sensores Hall (A3144),...">movimentacao.c</a></code>):** acionamento da ponte H (TB6612FNG), leitura dos sensores Hall (IOC e comparadores), contagem do encoder óptico (TMR0) e cálculo de posição/velocidade;</li>
+<li>**Módulo 3 (Comunicação e IHM / <code><a class="el" href="comunicacao__interface_8c.html" title="Implementação da comunicação Bluetooth via EUSART (HC-06), aquisição analógica de temperatura via ADC...">comunicacao_interface.c</a></code>):** recepção e telemetria Bluetooth via EUSART (HC-06), aquisição analógica do LM35 (ADC) e exibição visual na matriz de LEDs 8x8 via SPI (MAX7219).</li>
+</ul>
+<p><b>Regras de concorrência e propriedade de dados (PIC16F1827 - arquitetura 8 bits):</b></p><ul>
+<li>Variáveis globais compartilhadas com ISRs usam o qualificador <code>volatile</code>;</li>
+<li>Leituras e escritas de campos multi-byte (16 bits) no loop principal devem ocorrer em seção crítica (<code>GIE</code> = 0) para evitar corrupção entre bytes;</li>
+<li>Cada campo de <code>g_elevador</code> possui um único módulo escritor autorizado, evitando condições de corrida sem necessidade de travas complexas. </li>
+</ul>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Definições e macros</h2>
+<a id="a33f8fad7e2c5534237243fd1a4ced761" name="a33f8fad7e2c5534237243fd1a4ced761"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33f8fad7e2c5534237243fd1a4ced761">&#9670;&#160;</a></span>ANDAR_INVALIDO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANDAR_INVALIDO&#160;&#160;&#160;0xFFU</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Sentinela: cabine entre andares ou sem destino definido. </p>
+
+</div>
+</div>
+<a id="ab0fe2574adf591a0158c598e7b6e5367" name="ab0fe2574adf591a0158c598e7b6e5367"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0fe2574adf591a0158c598e7b6e5367">&#9670;&#160;</a></span>ANDAR_TERREO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANDAR_TERREO&#160;&#160;&#160;0U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Índice do pavimento inferior (sensor Hall S1). </p>
+
+</div>
+</div>
+<a id="a171c6402eeeb5ff08153d701c1a60a85" name="a171c6402eeeb5ff08153d701c1a60a85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a171c6402eeeb5ff08153d701c1a60a85">&#9670;&#160;</a></span>ANDAR_TOPO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ANDAR_TOPO&#160;&#160;&#160;3U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Índice do pavimento superior (sensor Hall S4). </p>
+
+</div>
+</div>
+<a id="ab8fc57fc3c2de309281f6bb4ff636c68" name="ab8fc57fc3c2de309281f6bb4ff636c68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8fc57fc3c2de309281f6bb4ff636c68">&#9670;&#160;</a></span>MAX_SOLICITACOES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_SOLICITACOES&#160;&#160;&#160;5U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Capacidade máxima da fila de chamadas ($OD). </p>
+
+</div>
+</div>
+<a id="a7cef963253500fe68371734cbebfa882" name="a7cef963253500fe68371734cbebfa882"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cef963253500fe68371734cbebfa882">&#9670;&#160;</a></span>PERCURSO_TOTAL_MM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PERCURSO_TOTAL_MM&#160;&#160;&#160;180U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Curso mecânico útil entre S1 e S4 (em mm). </p>
+
+</div>
+</div>
+<a id="aef12551c76f76d75a98ca2745f538aab" name="aef12551c76f76d75a98ca2745f538aab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef12551c76f76d75a98ca2745f538aab">&#9670;&#160;</a></span>PULSOS_PERCURSO_TOTAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PULSOS_PERCURSO_TOTAL&#160;&#160;&#160;215U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Total de bordas do encoder óptico ao longo dos 180 mm (~0,837 mm por borda). </p>
+
+</div>
+</div>
+<a id="a2831df0aa8b292da039c902373faa384" name="a2831df0aa8b292da039c902373faa384"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2831df0aa8b292da039c902373faa384">&#9670;&#160;</a></span>PWM_DUTY_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PWM_DUTY_MAX&#160;&#160;&#160;512U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Limite superior de segurança em 10 bits (~50,0% para evitar sobrecarga no motor DC). </p>
+
+</div>
+</div>
+<a id="adfb65ecdeb6967cb8a97514034d7edb7" name="adfb65ecdeb6967cb8a97514034d7edb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfb65ecdeb6967cb8a97514034d7edb7">&#9670;&#160;</a></span>PWM_DUTY_MIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PWM_DUTY_MIN&#160;&#160;&#160;410U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Limite inferior de partida/operação em 10 bits (~40,1% para vencer o atrito estático). </p>
+
+</div>
+</div>
+<a id="a33802f035bc5c771d1b713fd8de43519" name="a33802f035bc5c771d1b713fd8de43519"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33802f035bc5c771d1b713fd8de43519">&#9670;&#160;</a></span>PWM_DUTY_PADRAO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PWM_DUTY_PADRAO&#160;&#160;&#160;450U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Ciclo útil nominal de deslocamento em 10 bits (~44,0% de 0..1023). </p>
+
+</div>
+</div>
+<a id="ab0610c6dec60f4334bf70372af61782b" name="ab0610c6dec60f4334bf70372af61782b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0610c6dec60f4334bf70372af61782b">&#9670;&#160;</a></span>TEMPO_ESPERA_PORTA_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TEMPO_ESPERA_PORTA_MS&#160;&#160;&#160;2000U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Tempo (ms) não-bloqueante de embarque/desembarque no andar (2 s). </p>
+
+</div>
+</div>
+<a id="a827f24d826db93991938e1271bf8fa01" name="a827f24d826db93991938e1271bf8fa01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a827f24d826db93991938e1271bf8fa01">&#9670;&#160;</a></span>TEMPO_REVERSAO_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TEMPO_REVERSAO_MS&#160;&#160;&#160;500U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Tempo morto (ms) não-bloqueante antes de inverter o sentido do motor. </p>
+
+</div>
+</div>
+<a id="a79a50caa69460987ae2b1cbdc2b0e5d5" name="a79a50caa69460987ae2b1cbdc2b0e5d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79a50caa69460987ae2b1cbdc2b0e5d5">&#9670;&#160;</a></span>TEMPO_TELEMETRIA_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TEMPO_TELEMETRIA_MS&#160;&#160;&#160;300U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Período (ms) não-bloqueante de envio do quadro serial de telemetria ($A,D,M,...). </p>
+
+</div>
+</div>
+<a id="a572df24df81885a94138492f80b7b7c5" name="a572df24df81885a94138492f80b7b7c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a572df24df81885a94138492f80b7b7c5">&#9670;&#160;</a></span>TOTAL_ANDARES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define TOTAL_ANDARES&#160;&#160;&#160;4U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Quantidade total de pavimentos (0 a 3). </p>
+
+</div>
+</div>
+<a id="a7302187078187f77b69c31cdba0d0ef4" name="a7302187078187f77b69c31cdba0d0ef4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7302187078187f77b69c31cdba0d0ef4">&#9670;&#160;</a></span>VELOCIDADE_MAX_DECIMM_S</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define VELOCIDADE_MAX_DECIMM_S&#160;&#160;&#160;511U</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Saturação da velocidade medida para telemetria em décimos de mm/s (51,1 mm/s). </p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumerações</h2>
+<a id="af6ed0d160533ada4760b04267d418e86" name="af6ed0d160533ada4760b04267d418e86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6ed0d160533ada4760b04267d418e86">&#9670;&#160;</a></span>EstadoElevador_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#af6ed0d160533ada4760b04267d418e86">EstadoElevador_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Estados da máquina de estados finitos (FSM) do módulo de controle. </p>
+<p>Coordena o ciclo de atendimento das chamadas: partida, deslocamento, parada de serviço para embarque/desembarque e pausa de segurança na reversão. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="af6ed0d160533ada4760b04267d418e86ad085165c80754a828e055f4155fb604e" name="af6ed0d160533ada4760b04267d418e86ad085165c80754a828e055f4155fb604e"></a>ESTADO_PARADO&#160;</td><td class="fielddoc"><p>Cabine em repouso no térreo ou aguardando decisão. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="af6ed0d160533ada4760b04267d418e86a108fd91f7e7c58cf0b7f31b081917a62" name="af6ed0d160533ada4760b04267d418e86a108fd91f7e7c58cf0b7f31b081917a62"></a>ESTADO_SUBINDO&#160;</td><td class="fielddoc"><p>Motor energizado no sentido ascendente (Dir = 1). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="af6ed0d160533ada4760b04267d418e86a3b4420afef515c83b56ccef92c8bac7f" name="af6ed0d160533ada4760b04267d418e86a3b4420afef515c83b56ccef92c8bac7f"></a>ESTADO_DESCENDO&#160;</td><td class="fielddoc"><p>Motor energizado no sentido descendente (Dir = 0). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="af6ed0d160533ada4760b04267d418e86acea7f5f8fe73675b6d7c32f2dfff559d" name="af6ed0d160533ada4760b04267d418e86acea7f5f8fe73675b6d7c32f2dfff559d"></a>ESTADO_ESPERA_PORTA&#160;</td><td class="fielddoc"><p>Aguardando <code>TEMPO_ESPERA_PORTA_MS</code> após parar em andar. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="af6ed0d160533ada4760b04267d418e86a128565a77c30327a9e2b385fca1ad67f" name="af6ed0d160533ada4760b04267d418e86a128565a77c30327a9e2b385fca1ad67f"></a>ESTADO_REVERSAO&#160;</td><td class="fielddoc"><p>Aguardando <code>TEMPO_REVERSAO_MS</code> antes de inverter sentido. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ac0c94370a74f3edfa68258ebbc0d2076" name="ac0c94370a74f3edfa68258ebbc0d2076"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0c94370a74f3edfa68258ebbc0d2076">&#9670;&#160;</a></span>EstadoMotorSerial_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ac0c94370a74f3edfa68258ebbc0d2076">EstadoMotorSerial_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Codificação do estado do motor transmitida no campo M da telemetria serial. </p>
+<p>Segue o protocolo especificado: 0 = parado, 2 = descendo, 3 = subindo. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="ac0c94370a74f3edfa68258ebbc0d2076aaaf8a2628a672be55fc10bf3ea40f34b" name="ac0c94370a74f3edfa68258ebbc0d2076aaaf8a2628a672be55fc10bf3ea40f34b"></a>MOTOR_PARADO&#160;</td><td class="fielddoc"><p>Ponte H com PWM = 0 (freio curto / motor desligado). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac0c94370a74f3edfa68258ebbc0d2076a2ac89e262574887d03cbb54044448461" name="ac0c94370a74f3edfa68258ebbc0d2076a2ac89e262574887d03cbb54044448461"></a>MOTOR_DESCENDO&#160;</td><td class="fielddoc"><p>Motor tracionando no sentido descendente. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac0c94370a74f3edfa68258ebbc0d2076a0dc6de150d40040b99fe60c18af25cdc" name="ac0c94370a74f3edfa68258ebbc0d2076a0dc6de150d40040b99fe60c18af25cdc"></a>MOTOR_SUBINDO&#160;</td><td class="fielddoc"><p>Motor tracionando no sentido ascendente. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="ab34a27648d622b31084bca4161a56b22" name="ab34a27648d622b31084bca4161a56b22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab34a27648d622b31084bca4161a56b22">&#9670;&#160;</a></span>CONTROLE_AdicionarSolicitacao()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CONTROLE_AdicionarSolicitacao </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>origem</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>destino</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Valida e insere uma nova chamada (<code>"$OD"</code>) na fila compactada de solicitações. </p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">origem</td><td>Índice do andar de origem (0..<code>TOTAL_ANDARES</code> - 1). </td></tr>
+    <tr><td class="paramname">destino</td><td>Índice do andar de destino (0..<code>TOTAL_ANDARES</code> - 1). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se a solicitação foi aceita; <code>false</code> caso os andares sejam inválidos, iguais ou a fila já tenha atingido <code>MAX_SOLICITACOES</code>.</dd></dl>
+<p>Valida e insere uma nova chamada (<code>"$OD"</code>) na fila compactada de solicitações.</p>
+<p>Rejeita andares fora da faixa <span class="tt">[0..TOTAL_ANDARES-1]</span>, chamadas com origem igual ao destino ou fila cheia; sinaliza <code>novaSolicitacao</code> para reavaliação imediata. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">origem</td><td>Índice do andar de embarque (0..<code>TOTAL_ANDARES</code> - 1). </td></tr>
+    <tr><td class="paramname">destino</td><td>Índice do andar de desembarque (0..<code>TOTAL_ANDARES</code> - 1). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><code>true</code> se a solicitação foi validada e inserida na fila; <code>false</code> se inválida ou se a fila estiver cheia. </dd></dl>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_ab34a27648d622b31084bca4161a56b22_icgraph.svg" width="567" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a31a55d08a7a761cebde7659c52ccbbb5" name="a31a55d08a7a761cebde7659c52ccbbb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31a55d08a7a761cebde7659c52ccbbb5">&#9670;&#160;</a></span>CONTROLE_AtualizarMaquinaEstados()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void CONTROLE_AtualizarMaquinaEstados </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Executa um passo não-bloqueante da máquina de estados e do algoritmo SCAN. </p>
+<p>Avalia eventos de sensores Hall, novas chamadas e fim de temporizações.</p>
+<p>Executa um passo não-bloqueante da máquina de estados e do algoritmo SCAN.</p>
+<p>Trata eventos dos sensores Hall em trânsito (decidindo entre parar ou passar direto), reavalia chamadas recém-chegadas durante o movimento e gerencia o término das temporizações de porta aberta (<code>ESTADO_ESPERA_PORTA</code>) e reversão de sentido (<code>ESTADO_REVERSAO</code>). </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a31a55d08a7a761cebde7659c52ccbbb5_cgraph.svg" width="1742" height="671"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a31a55d08a7a761cebde7659c52ccbbb5_icgraph.svg" width="308" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a19d9347fa5137f2cf1c1f4de2f373daa" name="a19d9347fa5137f2cf1c1f4de2f373daa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19d9347fa5137f2cf1c1f4de2f373daa">&#9670;&#160;</a></span>CONTROLE_Inicializar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void CONTROLE_Inicializar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa a fila de solicitações, limpa indicadores e posiciona a máquina de estados em repouso. </p>
+<p>Coloca a máquina de estados em repouso no andar térreo (andar 0).</p>
+<p>Inicializa a fila de solicitações, limpa indicadores e posiciona a máquina de estados em repouso.</p>
+<p>Configura o estado inicial em <code>ESTADO_PARADO</code> no andar térreo (após calibração física), refletindo o sentido descendente final do <em>homing</em> em S1. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a19d9347fa5137f2cf1c1f4de2f373daa_cgraph.svg" width="520" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a19d9347fa5137f2cf1c1f4de2f373daa_icgraph.svg" width="264" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a59256c3eb504a3d669b9bc5546ad36d4" name="a59256c3eb504a3d669b9bc5546ad36d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59256c3eb504a3d669b9bc5546ad36d4">&#9670;&#160;</a></span>HARDWARE_Inicializar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void HARDWARE_Inicializar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configura estado seguro inicial da ponte H (PWM = 0) e registra handlers das ISRs. </p>
+<p>Vincula os handlers das ISRs dos sensores Hall S1..S4 e verifica se a cabine parte referenciada em S1.</p>
+<p>Configura estado seguro inicial da ponte H (PWM = 0) e registra handlers das ISRs.</p>
+<p>Delega a inicialização para <a class="el" href="movimentacao_8c.html#a1038b58603a1c2c40529a97b716b6e9b" title="Inicializa o módulo de movimentação após SYSTEM_Initialize().">Movimentacao_Init()</a>. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a59256c3eb504a3d669b9bc5546ad36d4_cgraph.svg" width="1332" height="728"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a59256c3eb504a3d669b9bc5546ad36d4_icgraph.svg" width="267" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ab17788f7fd7186ff60ba750c18ed9e69" name="ab17788f7fd7186ff60ba750c18ed9e69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab17788f7fd7186ff60ba750c18ed9e69">&#9670;&#160;</a></span>INTERFACE_Inicializar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void INTERFACE_Inicializar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa o periférico SPI (MSSP1) e a interface com o controlador MAX7219. </p>
+<p>Configura os registradores internos do controlador MAX7219, apaga a matriz 8x8 e reinicia o parser de recepção UART.</p>
+<p>Inicializa o periférico SPI (MSSP1) e a interface com o controlador MAX7219.</p>
+<p>Inicializa a comunicação SPI com o controlador MAX7219 e limpa os buffers.</p>
+<p>Coloca CS (RB1) em repouso alto, habilita o módulo MSSP1, desativa modos de teste e decodificação BCD, ajusta varredura para 8 colunas com brilho moderado, sai do modo shutdown, apaga todos os LEDs da matriz e reinicia o parser serial. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_ab17788f7fd7186ff60ba750c18ed9e69_cgraph.svg" width="719" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_ab17788f7fd7186ff60ba750c18ed9e69_icgraph.svg" width="264" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a71af216b08554ae483a433e065157a32" name="a71af216b08554ae483a433e065157a32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71af216b08554ae483a433e065157a32">&#9670;&#160;</a></span>MATRIZ_AtualizarDisplay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MATRIZ_AtualizarDisplay </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atualiza o conteúdo visual da matriz de LEDs 8x8 (MAX7219). </p>
+<p>Exibe o último andar detectado, a seta de direção do movimento e os andares pendentes.</p>
+<p>Atualiza o conteúdo visual da matriz de LEDs 8x8 (MAX7219).</p>
+<p>Atualiza a matriz de LEDs 8x8 (MAX7219) com o estado atual do elevador.</p>
+<p>Lê atomicamente o estado de <code>g_elevador</code> e exibe três informações:</p><ul>
+<li><b>Colunas 1 a 4 (índices 0..3):</b> algarismo do último andar detectado (0..3);</li>
+<li><b>Colunas 6 a 8 (bits superiores):</b> seta para cima, seta para baixo ou traço parado;</li>
+<li><b>Coluna 8 (bits 3..0):</b> indicadores individuais dos andares pendentes na fila.</li>
+</ul>
+<p>Ao final, transmite as 8 colunas invertendo a indexação (<span class="tt">8 - col</span>) devido ao espelhamento físico da matriz na placa. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a71af216b08554ae483a433e065157a32_cgraph.svg" width="732" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a71af216b08554ae483a433e065157a32_icgraph.svg" width="279" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="af9728533648e961c825210ad7e95de1d" name="af9728533648e961c825210ad7e95de1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9728533648e961c825210ad7e95de1d">&#9670;&#160;</a></span>MOTOR_Acionar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MOTOR_Acionar </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>subir</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>duty10Bits</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Energiza o motor no sentido desejado aplicando o ciclo útil de 10 bits informado. </p>
+<p>Respeita intertravamentos de fim de curso e bloqueio de reversão direta em movimento. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">subir</td><td>Sentido de acionamento (<code>true</code> = Dir 1 / subir, <code>false</code> = Dir 0 / descer). </td></tr>
+    <tr><td class="paramname">duty10Bits</td><td>Ciclo útil de 10 bits a aplicar no PWM.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Energiza o motor no sentido desejado aplicando o ciclo útil de 10 bits informado.</p>
+<p>Delega o acionamento para <a class="el" href="movimentacao_8c.html#a33e104ecfe5054ab48e137dd258dd264" title="Núcleo comum de acionamento do motor com intertravamentos de segurança.">Mov_Acionar()</a>, descartando o retorno booleano. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">subir</td><td>Sentido de acionamento (<code>true</code> para subir, <code>false</code> para descer). </td></tr>
+    <tr><td class="paramname">duty10Bits</td><td>Ciclo útil de 10 bits para o PWM3. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_af9728533648e961c825210ad7e95de1d_cgraph.svg" width="744" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_af9728533648e961c825210ad7e95de1d_icgraph.svg" width="840" height="67"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad380fcc7057720ea004c4c0242d923ca" name="ad380fcc7057720ea004c4c0242d923ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad380fcc7057720ea004c4c0242d923ca">&#9670;&#160;</a></span>MOTOR_Parar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MOTOR_Parar </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Corta imediatamente o PWM3 (duty = 0) parando o motor. </p>
+<p>Coloca a ponte H TB6612FNG em freio curto (<em>short brake</em>) e inicia a janela de contagem de inércia.</p>
+<p>Corta imediatamente o PWM3 (duty = 0) parando o motor.</p>
+<p>Delega a parada para <a class="el" href="movimentacao_8c.html#a50a1f2ac603a966ba6b493aefce7a219" title="Interrompe o movimento aplicando freio curto (duty = 0).">Movimentacao_Parar()</a>. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_ad380fcc7057720ea004c4c0242d923ca_cgraph.svg" width="924" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_ad380fcc7057720ea004c4c0242d923ca_icgraph.svg" width="835" height="111"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a9edc113b29d99fddde641814fff1a040" name="a9edc113b29d99fddde641814fff1a040"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9edc113b29d99fddde641814fff1a040">&#9670;&#160;</a></span>SENSORES_AtualizarPosicaoVelocidade()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SENSORES_AtualizarPosicaoVelocidade </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rotina periódica não-bloqueante que sincroniza o encoder e atualiza odometria. </p>
+<p>Converte pulsos em altura (mm) e velocidade (0,1 mm/s) usando aritmética inteira e publica os resultados em <code>g_elevador</code>.</p>
+<p>Rotina periódica não-bloqueante que sincroniza o encoder e atualiza odometria.</p>
+<p>Delega o processamento periódico para <a class="el" href="movimentacao_8c.html#a60df6939603bf3526239c858ba90385b" title="Tarefa periódica não-bloqueante do loop principal.">Movimentacao_Atualizar()</a>. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a9edc113b29d99fddde641814fff1a040_cgraph.svg" width="1144" height="159"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a9edc113b29d99fddde641814fff1a040_icgraph.svg" width="308" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="af3e9f0d2b8c8f2f571206cdc4857b8c4" name="af3e9f0d2b8c8f2f571206cdc4857b8c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3e9f0d2b8c8f2f571206cdc4857b8c4">&#9670;&#160;</a></span>SENSORES_AtualizarTemperatura()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SENSORES_AtualizarTemperatura </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Realiza leitura ADC (10 bits) do sensor LM35 em RA2/AN2 e atualiza a temperatura. </p>
+<p>Grava o resultado em <code>g_elevador.temperaturaDeciC</code> em décimos de grau Celsius.</p>
+<p>Realiza leitura ADC (10 bits) do sensor LM35 em RA2/AN2 e atualiza a temperatura.</p>
+<p>Executa a conversão ADC do sensor LM35 (canal AN2 / RA2) e atualiza a temperatura.</p>
+<p>Atualiza <code>g_elevador.temperaturaDeciC</code> em décimos de grau Celsius (saturado em 999, equivalente a 99,9 °C, para compatibilidade com o formato <code>"TTT.T"</code>). Com Vref = 5,0 V, ADC de 10 bits (4,883 mV/LSB) e escala do LM35 de 10 mV/°C, cada LSB equivale a 0,4883 °C (4,883 décimos). A aproximação <span class="tt">(ADC * 39) &gt;&gt; 3</span> multiplica por 4,875 (erro &lt; 0,2%) sem estourar 16 bits (<span class="tt">1023 * 39 = 39897</span>). </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_af3e9f0d2b8c8f2f571206cdc4857b8c4_cgraph.svg" width="428" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_af3e9f0d2b8c8f2f571206cdc4857b8c4_icgraph.svg" width="332" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a87946c9d6905bf86a955526b6d5298b2" name="a87946c9d6905bf86a955526b6d5298b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87946c9d6905bf86a955526b6d5298b2">&#9670;&#160;</a></span>SENSORES_NotificarAndarISR()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SENSORES_NotificarAndarISR </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>andarDetectado</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tratamento unificado da ativação dos sensores Hall S1..S4 (0..3). </p>
+<p>Executado em contexto atômico (ISR ou seção crítica): corta o PWM se o andar for destino ou fim de curso, fecha contagem do encoder e recalibra zero em S1. </p><dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">andarDetectado</td><td>Índice do andar detectado pelo sensor Hall (0..3).</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Tratamento unificado da ativação dos sensores Hall S1..S4 (0..3).</p>
+<p>Chamada pelas ISRs dos sensores ou pela rede de segurança por polling. Executa com <code>GIE</code> = 0 em ordem estrita de prioridade:</p><ol type="1">
+<li>Corta o PWM imediatamente se houver fim de curso ou chegada no alvo;</li>
+<li>Fecha a contagem do encoder;</li>
+<li>Recalibra o zero físico (<em>homing</em>) ao atingir S1;</li>
+<li>Atualiza flags de chegada, proteção e evento (<code>g_eventoSensorAndar</code>). <dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">andarDetectado</td><td>Índice do andar detectado (0..<code>TOTAL_ANDARES</code> - 1). </td></tr>
+  </table>
+  </dd>
+</dl>
+</li>
+</ol>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a87946c9d6905bf86a955526b6d5298b2_cgraph.svg" width="686" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a87946c9d6905bf86a955526b6d5298b2_icgraph.svg" width="955" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aed1b60a5db9b2ebbbd88d98899462e8c" name="aed1b60a5db9b2ebbbd88d98899462e8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed1b60a5db9b2ebbbd88d98899462e8c">&#9670;&#160;</a></span>SERIAL_EnviarTelemetria()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SERIAL_EnviarTelemetria </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Captura fotografia atômica de <code>g_elevador</code> e transmite telemetria serial. </p>
+<p>Envia pela EUSART o pacote de telemetria <code>"$A,D,M,HHH,VV.V,TTT.T\r"</code> a cada 300 ms.</p>
+<p>Captura fotografia atômica de <code>g_elevador</code> e transmite telemetria serial.</p>
+<p>Formata e transmite o pacote de telemetria <code>"$A,D,M,HHH,VV.V,TTT.T\r"</code> a cada 300 ms.</p>
+<p>Copia os campos compartilhados de <code>g_elevador</code> dentro de uma seção crítica curta (<code>GIE</code> = 0) para garantir coerência temporal entre posição, velocidade e estado, e envia os campos formatados pela EUSART sem utilizar bibliotecas pesadas. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_aed1b60a5db9b2ebbbd88d98899462e8c_cgraph.svg" width="563" height="60"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_aed1b60a5db9b2ebbbd88d98899462e8c_icgraph.svg" width="280" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a31638cce55ae9f482cb885775faa968f" name="a31638cce55ae9f482cb885775faa968f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31638cce55ae9f482cb885775faa968f">&#9670;&#160;</a></span>SERIAL_ProcessarRecepcao()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SERIAL_ProcessarRecepcao </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consome os bytes drenados da EUSART pela ISR de 1 ms e interpreta comandos. </p>
+<p>Valida quadros no formato <code>"$OD\r"</code> e encaminha chamadas válidas para o módulo de controle.</p>
+<p>Consome os bytes drenados da EUSART pela ISR de 1 ms e interpreta comandos.</p>
+<p>Consome os bytes acumulados na fila circular e interpreta quadros <code>"$OD\r"</code>.</p>
+<p>Sincroniza no caractere inicial <code>'$'</code>, armazena origem (<code>'0'</code>..'3') e destino (<code>'0'</code>..'3'), e ao receber <code>'\r</code> ' valida o quadro antes de enfileirar o pedido no módulo de controle via <a class="el" href="#ab34a27648d622b31084bca4161a56b22" title="Valida e insere uma nova chamada (&quot;$OD&quot;) na fila compactada de solicitações.">CONTROLE_AdicionarSolicitacao()</a> (caso origem != destino). Quadros malformados ou maiores que o buffer são descartados. </p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a31638cce55ae9f482cb885775faa968f_cgraph.svg" width="470" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="projeto__config_8h_a31638cce55ae9f482cb885775faa968f_icgraph.svg" width="300" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variáveis</h2>
+<a id="ae298c89e0d576dec84fef0f1502833f1" name="ae298c89e0d576dec84fef0f1502833f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae298c89e0d576dec84fef0f1502833f1">&#9670;&#160;</a></span>g_contadorEsperaMs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t g_contadorEsperaMs</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Temporizador decrescente em milissegundos atualizado na ISR de 1 ms.</p>
+<p>Temporizador decrescente em milissegundos (porta aberta e reversão), decrementado na ISR do TMR1. </p>
+
+</div>
+</div>
+<a id="ae7f3246c92945f2e366ef61813ea7ebf" name="ae7f3246c92945f2e366ef61813ea7ebf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7f3246c92945f2e366ef61813ea7ebf">&#9670;&#160;</a></span>g_elevador</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile <a class="el" href="structDadosElevador__t.html">DadosElevador_t</a> g_elevador</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Instância única da estrutura de estado global (<em>blackboard</em>) declarada como <code>extern</code> em <code><a class="el" href="projeto__config_8h.html" title="Definições globais, constantes físicas, tipos de dados, variáveis compartilhadas e contrato de interf...">projeto_config.h</a></code>. </p>
+<p>Instância global compartilhada com o estado consolidado do elevador.</p>
+<p>Centraliza os dados de controle, odometria e temperatura trocados entre os módulos; campos de 16 bits e leituras compostas devem ser acessados em seção crítica (<code>GIE</code> = 0) por se tratar de uma arquitetura de 8 bits. </p>
+
+</div>
+</div>
+<a id="a3c56578e3a62cf73bd19d0cd172dd323" name="a3c56578e3a62cf73bd19d0cd172dd323"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c56578e3a62cf73bd19d0cd172dd323">&#9670;&#160;</a></span>g_eventoSensorAndar</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool g_eventoSensorAndar</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Flag levantada pelas ISRs dos sensores Hall (IOC/CMP) ao detectar um andar.</p>
+<p>Flag levantada pelas ISRs dos sensores Hall (IOC / CMP1 / CMP2) ao detectar cruzamento de andar. </p>
+
+</div>
+</div>
+<a id="a8618732cccb683f8e08ae65577d2c004" name="a8618732cccb683f8e08ae65577d2c004"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8618732cccb683f8e08ae65577d2c004">&#9670;&#160;</a></span>g_filaSolicitacoes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structSolicitacao__t.html">Solicitacao_t</a> g_filaSolicitacoes[<a class="el" href="#ab8fc57fc3c2de309281f6bb4ff636c68">MAX_SOLICITACOES</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Fila global compactada de solicitações de viagem.</p>
+<p>Fila compactada de solicitações de viagem ($OD) gerenciada pelo módulo de controle (acesso exclusivo no loop principal). </p>
+
+</div>
+</div>
+<a id="a1d2c30ae6fc0a1ab7fd767e4003ff909" name="a1d2c30ae6fc0a1ab7fd767e4003ff909"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d2c30ae6fc0a1ab7fd767e4003ff909">&#9670;&#160;</a></span>g_flagTelemetria300ms</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool g_flagTelemetria300ms</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Flag levantada pela ISR de 1 ms a cada 300 ms para disparo da telemetria serial.</p>
+<p>Flag sinalizada pela ISR de 1 ms (TMR1) ao vencer o período de 300 ms da telemetria serial. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_6286491e856e3205d098fb0ccfb9532f.html">elevador_grupo1.X</a></li><li class="navelem"><a href="projeto__config_8h.html">projeto_config.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

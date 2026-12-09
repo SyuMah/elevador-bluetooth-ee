@@ -1,0 +1,148 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elevador Bluetooth - Grupo 1: Código-Fonte de elevador_grupo1.X/comunicacao_interface.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Elevador Bluetooth - Grupo 1
+   </div>
+   <div id="projectbrief">Firmware de controle do elevador (MPLAB X / MCC)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('comunicacao__interface_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">comunicacao_interface.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="comunicacao__interface_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#ifndef COMUNICACAO_INTERFACE_H</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#define COMUNICACAO_INTERFACE_H</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#include &quot;<a class="code" href="projeto__config_8h.html">projeto_config.h</a>&quot;</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#include &lt;xc.h&gt;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment"> * INICIALIZACAO DA INTERFACE E PERIFERICOS EXTERNOS</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keywordtype">void</span> <a class="code hl_function" href="comunicacao__interface_8h.html#ab17788f7fd7186ff60ba750c18ed9e69">INTERFACE_Inicializar</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment"> * COMUNICACAO BLUETOOTH (EUSART / HC-06)</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">void</span> <a class="code hl_function" href="comunicacao__interface_8h.html#a2aa42cea2b16638a71fb365ed4a20f2d">SERIAL_Tick1ms</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keywordtype">void</span> <a class="code hl_function" href="comunicacao__interface_8h.html#a31638cce55ae9f482cb885775faa968f">SERIAL_ProcessarRecepcao</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="keywordtype">void</span> <a class="code hl_function" href="comunicacao__interface_8h.html#aed1b60a5db9b2ebbbd88d98899462e8c">SERIAL_EnviarTelemetria</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment">/* ============================================================================</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="comment"> * SENSORIAMENTO DE TEMPERATURA E DISPLAY MATRICIAL</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="comment"> * ============================================================================ */</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="keywordtype">void</span> <a class="code hl_function" href="comunicacao__interface_8h.html#af3e9f0d2b8c8f2f571206cdc4857b8c4">SENSORES_AtualizarTemperatura</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="keywordtype">void</span> <a class="code hl_function" href="comunicacao__interface_8h.html#a71af216b08554ae483a433e065157a32">MATRIZ_AtualizarDisplay</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="preprocessor">#endif </span><span class="comment">/* COMUNICACAO_INTERFACE_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="acomunicacao__interface_8h_html_a2aa42cea2b16638a71fb365ed4a20f2d"><div class="ttname"><a href="comunicacao__interface_8h.html#a2aa42cea2b16638a71fb365ed4a20f2d">SERIAL_Tick1ms</a></div><div class="ttdeci">void SERIAL_Tick1ms(void)</div><div class="ttdoc">Gancho de 1 ms executado dentro da ISR do TMR1 para drenar a recepção UART.</div><div class="ttdef"><b>Definição</b> comunicacao_interface.c:141</div></div>
+<div class="ttc" id="acomunicacao__interface_8h_html_a31638cce55ae9f482cb885775faa968f"><div class="ttname"><a href="comunicacao__interface_8h.html#a31638cce55ae9f482cb885775faa968f">SERIAL_ProcessarRecepcao</a></div><div class="ttdeci">void SERIAL_ProcessarRecepcao(void)</div><div class="ttdoc">Consome os bytes acumulados na fila circular e interpreta quadros &quot;$OD\r&quot;.</div><div class="ttdef"><b>Definição</b> comunicacao_interface.c:155</div></div>
+<div class="ttc" id="acomunicacao__interface_8h_html_a71af216b08554ae483a433e065157a32"><div class="ttname"><a href="comunicacao__interface_8h.html#a71af216b08554ae483a433e065157a32">MATRIZ_AtualizarDisplay</a></div><div class="ttdeci">void MATRIZ_AtualizarDisplay(void)</div><div class="ttdoc">Atualiza a matriz de LEDs 8x8 (MAX7219) com o estado atual do elevador.</div><div class="ttdef"><b>Definição</b> comunicacao_interface.c:282</div></div>
+<div class="ttc" id="acomunicacao__interface_8h_html_ab17788f7fd7186ff60ba750c18ed9e69"><div class="ttname"><a href="comunicacao__interface_8h.html#ab17788f7fd7186ff60ba750c18ed9e69">INTERFACE_Inicializar</a></div><div class="ttdeci">void INTERFACE_Inicializar(void)</div><div class="ttdoc">Inicializa a comunicação SPI com o controlador MAX7219 e limpa os buffers.</div><div class="ttdef"><b>Definição</b> comunicacao_interface.c:115</div></div>
+<div class="ttc" id="acomunicacao__interface_8h_html_aed1b60a5db9b2ebbbd88d98899462e8c"><div class="ttname"><a href="comunicacao__interface_8h.html#aed1b60a5db9b2ebbbd88d98899462e8c">SERIAL_EnviarTelemetria</a></div><div class="ttdeci">void SERIAL_EnviarTelemetria(void)</div><div class="ttdoc">Formata e transmite o pacote de telemetria &quot;$A,D,M,HHH,VV.V,TTT.T\r&quot; a cada 300 ms.</div><div class="ttdef"><b>Definição</b> comunicacao_interface.c:196</div></div>
+<div class="ttc" id="acomunicacao__interface_8h_html_af3e9f0d2b8c8f2f571206cdc4857b8c4"><div class="ttname"><a href="comunicacao__interface_8h.html#af3e9f0d2b8c8f2f571206cdc4857b8c4">SENSORES_AtualizarTemperatura</a></div><div class="ttdeci">void SENSORES_AtualizarTemperatura(void)</div><div class="ttdoc">Executa a conversão ADC do sensor LM35 (canal AN2 / RA2) e atualiza a temperatura.</div><div class="ttdef"><b>Definição</b> comunicacao_interface.c:256</div></div>
+<div class="ttc" id="aprojeto__config_8h_html"><div class="ttname"><a href="projeto__config_8h.html">projeto_config.h</a></div><div class="ttdoc">Definições globais, constantes físicas, tipos de dados, variáveis compartilhadas e contrato de interf...</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_6286491e856e3205d098fb0ccfb9532f.html">elevador_grupo1.X</a></li><li class="navelem"><a href="comunicacao__interface_8h.html">comunicacao_interface.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

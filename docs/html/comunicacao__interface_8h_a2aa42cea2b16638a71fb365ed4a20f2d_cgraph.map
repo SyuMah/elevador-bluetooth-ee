@@ -1,0 +1,7 @@
+<map id="SERIAL_Tick1ms" name="SERIAL_Tick1ms">
+<area shape="rect" id="Node000001" title="Gancho de 1 ms executado dentro da ISR do TMR1 para drenar a recepção UART." alt="" coords="5,31,131,55"/>
+<area shape="rect" id="Node000002" href="$eusart_8c.html#a1428fbfafd1b08c0910b037ccae9aa09" title=" " alt="" coords="179,5,328,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,32,166,29,160,31,132,37"/>
+<area shape="rect" id="Node000003" href="$eusart_8c.html#ae1f0c4e5aabff2a4c28fc3e6a8cf8776" title=" " alt="" coords="198,55,309,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="131,48,185,57,180,58,131,54"/>
+</map>

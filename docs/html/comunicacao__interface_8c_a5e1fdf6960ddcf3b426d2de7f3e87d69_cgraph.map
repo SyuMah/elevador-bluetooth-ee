@@ -1,0 +1,5 @@
+<map id="SPI_TransferirByte" name="SPI_TransferirByte">
+<area shape="rect" id="Node000001" title="Transfere 1 byte full&#45;duplex pelo periférico MSSP1 (SPI Modo 0 a 1 MHz)." alt="" coords="5,5,136,30"/>
+<area shape="rect" id="Node000002" href="$spi1_8c.html#ae07af4d41776972ec7a7691cec4ca0c4" title=" " alt="" coords="184,5,324,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,15,171,18,166,18,136,20"/>
+</map>

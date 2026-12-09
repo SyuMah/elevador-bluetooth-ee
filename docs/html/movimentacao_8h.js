@@ -1,0 +1,27 @@
+var movimentacao_8h =
+[
+    [ "MovimentacaoSnapshot_t", "structMovimentacaoSnapshot__t.html", "structMovimentacaoSnapshot__t" ],
+    [ "MOV_REGISTRAR_TMR4_PROPRIO", "movimentacao_8h.html#a7034ddd1ef600ede98030511472ecb03", null ],
+    [ "Movimentacao_AndarPeloSensor", "movimentacao_8h.html#ae3f59795e24383dfaaed9078b3d49a58", null ],
+    [ "Movimentacao_Atualizar", "movimentacao_8h.html#a60df6939603bf3526239c858ba90385b", null ],
+    [ "Movimentacao_ConsumirChegada", "movimentacao_8h.html#ab104b96914fc4de6cd0920042d77ccab", null ],
+    [ "Movimentacao_ConsumirParadaProtecao", "movimentacao_8h.html#aad1530a294099209e96e729127ba0e1a", null ],
+    [ "Movimentacao_DefinirAndarAlvo", "movimentacao_8h.html#aa0243fe738c91fa65c471565d3fb3b37", null ],
+    [ "Movimentacao_EmMovimento", "movimentacao_8h.html#ae2135f289f2665291326c831a9c21a00", null ],
+    [ "Movimentacao_GetAndarAlvo", "movimentacao_8h.html#a215922c5e0c06f41d7067b1ab6bfdd08", null ],
+    [ "Movimentacao_GetDirecaoSubindo", "movimentacao_8h.html#a6dd979b003363febb49eea6e6ce951e3", null ],
+    [ "Movimentacao_GetEstadoMotorSerial", "movimentacao_8h.html#adedad570b7aa61cfe7cd9d37bd12674e", null ],
+    [ "Movimentacao_GetPosicaoMm", "movimentacao_8h.html#a1d4d2e8a0d17ce62b48b5d04229a12b1", null ],
+    [ "Movimentacao_GetPulsos", "movimentacao_8h.html#a06067e724a80c3e3486fa0456a40086f", null ],
+    [ "Movimentacao_GetSnapshot", "movimentacao_8h.html#a3a8e04c513dc222d8b30dd4356530f5f", null ],
+    [ "Movimentacao_GetUltimoAndar", "movimentacao_8h.html#adf885d50ccca8e12fb57a901b2899ea5", null ],
+    [ "Movimentacao_GetVelocidadeDeciMmS", "movimentacao_8h.html#abfd68bad41ee77217f3d2e9d9a158bf8", null ],
+    [ "Movimentacao_Init", "movimentacao_8h.html#a1038b58603a1c2c40529a97b716b6e9b", null ],
+    [ "Movimentacao_LimparAndarAlvo", "movimentacao_8h.html#a3699642aea2668e04a047dc4816501ba", null ],
+    [ "Movimentacao_Mover", "movimentacao_8h.html#a5a9da4c602007ffe41fcb97cb771aa90", null ],
+    [ "Movimentacao_Parar", "movimentacao_8h.html#a50a1f2ac603a966ba6b493aefce7a219", null ],
+    [ "Movimentacao_Referenciado", "movimentacao_8h.html#aa38cfa3b817eb2d08e0dc916c3441893", null ],
+    [ "Movimentacao_S1Ativo", "movimentacao_8h.html#a18187854333c9525c1456abf2da937e2", null ],
+    [ "Movimentacao_SensorAtivo", "movimentacao_8h.html#a65fac961c8e477df27b8eebd1cc7687b", null ],
+    [ "Movimentacao_Tick1ms", "movimentacao_8h.html#a2cb313beeec77fd99742a42642c038ca", null ]
+];

@@ -1,0 +1,5 @@
+<map id="SPI1_WriteBlock" name="SPI1_WriteBlock">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,125,30"/>
+<area shape="rect" id="Node000002" href="$spi1_8c.html#ae07af4d41776972ec7a7691cec4ca0c4" title=" " alt="" coords="173,5,313,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,15,160,17,154,18,125,20"/>
+</map>

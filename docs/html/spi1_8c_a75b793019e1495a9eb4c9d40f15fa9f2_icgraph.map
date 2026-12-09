@@ -1,0 +1,7 @@
+<map id="SPI1_Open" name="SPI1_Open">
+<area shape="rect" id="Node000001" title=" " alt="" coords="307,5,394,30"/>
+<area shape="rect" id="Node000002" href="$comunicacao__interface_8c.html#ab17788f7fd7186ff60ba750c18ed9e69" title="Inicializa a interface SPI e configura os registradores do controlador MAX7219." alt="" coords="103,5,259,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="289,18,259,20,259,15,294,18"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,5,55,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,18,55,20,55,15,90,17"/>
+</map>

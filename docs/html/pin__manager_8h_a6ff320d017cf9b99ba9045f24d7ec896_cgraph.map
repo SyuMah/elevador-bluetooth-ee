@@ -1,0 +1,7 @@
+<map id="PIN_MANAGER_IOC" name="PIN_MANAGER_IOC">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,153,55"/>
+<area shape="rect" id="Node000002" href="$pin__manager_8c.html#af604943b8a79191100d2c31fecadbb76" title=" " alt="" coords="201,5,300,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,29,188,27,183,28,154,35"/>
+<area shape="rect" id="Node000003" href="$pin__manager_8c.html#a2d089cba024a3068b33fcaadeb42df12" title=" " alt="" coords="201,55,300,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,51,188,58,183,58,153,56"/>
+</map>

@@ -1,0 +1,18 @@
+<map id="SPI1_ExchangeByte" name="SPI1_ExchangeByte">
+<area shape="rect" id="Node000001" title=" " alt="" coords="684,55,824,79"/>
+<area shape="rect" id="Node000002" href="$spi1_8c.html#a0d9ea49076af2ddeec759efe4fadc70a" title=" " alt="" coords="511,5,630,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="688,50,619,33,619,28,694,50"/>
+<area shape="rect" id="Node000003" href="$spi1_8c.html#af8e73470ce8af7f2ce8fd04990162caf" title=" " alt="" coords="511,55,630,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="665,67,631,70,631,64,671,67"/>
+<area shape="rect" id="Node000004" href="$comunicacao__interface_8c.html#a5e1fdf6960ddcf3b426d2de7f3e87d69" title="Transfere 1 byte full&#45;duplex pelo periférico MSSP1 (SPI Modo 0 a 1 MHz)." alt="" coords="505,104,636,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="693,83,619,106,618,101,688,84"/>
+<area shape="rect" id="Node000005" href="$comunicacao__interface_8c.html#aed5197e05ac80a3815c169113fe2953d" title="Envia um comando de 16 bits (endereço de registrador + dado) ao MAX7219." alt="" coords="321,104,457,129"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="487,116,458,119,458,114,493,116"/>
+<area shape="rect" id="Node000006" href="$comunicacao__interface_8c.html#ab17788f7fd7186ff60ba750c18ed9e69" title="Inicializa a interface SPI e configura os registradores do controlador MAX7219." alt="" coords="110,79,266,103"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="303,106,267,104,267,98,308,106"/>
+<area shape="rect" id="Node000008" href="$comunicacao__interface_8c.html#a71af216b08554ae483a433e065157a32" title="Atualiza o mapa de bits da matriz de LEDs 8x8 (MAX7219)." alt="" coords="103,128,273,153"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="308,126,274,133,273,127,303,127"/>
+<area shape="rect" id="Node000007" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,104,55,129"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="93,108,56,115,54,110,97,104"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="85,126,55,123,55,117,90,124"/>
+</map>

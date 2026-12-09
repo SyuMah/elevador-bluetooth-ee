@@ -1,0 +1,57 @@
+<map id="Mov_SincronizarEncoder" name="Mov_SincronizarEncoder">
+<area shape="rect" id="Node000001" title="Incorpora ao contador s_pulsos os pulsos acumulados no TMR0 desde a última leitura." alt="" coords="1564,218,1730,243"/>
+<area shape="rect" id="Node000002" href="$movimentacao_8c.html#a33e104ecfe5054ab48e137dd258dd264" title="Núcleo comum de acionamento do motor com intertravamentos de segurança." alt="" coords="1364,119,1461,144"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1599,211,1444,147,1444,142,1604,212"/>
+<area shape="rect" id="Node000013" href="$movimentacao_8c.html#a60df6939603bf3526239c858ba90385b" title="Tarefa periódica não&#45;bloqueante do loop principal." alt="" coords="1096,242,1261,267"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="1546,236,1261,253,1261,248,1551,235"/>
+<area shape="rect" id="Node000015" href="$movimentacao_8c.html#a2cb313beeec77fd99742a42642c038ca" title="Gancho de 1 ms executado na ISR do TMR4." alt="" coords="1097,193,1260,217"/>
+<area shape="poly" id="edge19_Node000001_Node000015" title=" " alt="" coords="1546,225,1261,212,1260,207,1551,225"/>
+<area shape="rect" id="Node000018" href="$movimentacao_8c.html#a87946c9d6905bf86a955526b6d5298b2" title="Rotina central de atendimento à detecção de andar." alt="" coords="1309,317,1516,341"/>
+<area shape="poly" id="edge24_Node000001_Node000018" title=" " alt="" coords="1604,249,1445,319,1443,314,1599,250"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#af9728533648e961c825210ad7e95de1d" title="Wrapper do contrato global para acionamento do motor." alt="" coords="922,45,1043,69"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1362,114,1314,99,1260,85,1146,68,1044,61,1044,56,1146,63,1261,80,1316,94,1367,114"/>
+<area shape="rect" id="Node000009" href="$movimentacao_8c.html#a5a9da4c602007ffe41fcb97cb771aa90" title="Aciona o motor no sentido pedido com o ciclo útil padrão (PWM_DUTY_PADRAO)." alt="" coords="1104,143,1253,168"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="1345,139,1254,151,1253,145,1351,138"/>
+<area shape="rect" id="Node000010" href="$movimentacao_8c.html#a50a1f2ac603a966ba6b493aefce7a219" title="Interrompe o movimento aplicando freio curto (duty = 0)." alt="" coords="1106,94,1251,119"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="1345,125,1251,117,1251,112,1351,125"/>
+<area shape="rect" id="Node000004" href="$controle_8c.html#a80c783639ade0dbda19465146a86da59" title="Energiza o motor no sentido escolhido e atualiza a coordenada de meio&#45;andares." alt="" coords="809,43,865,68"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="904,57,866,59,865,53,909,56"/>
+<area shape="rect" id="Node000005" href="$controle_8c.html#a31a55d08a7a761cebde7659c52ccbbb5" title="Executa um passo não&#45;bloqueante da máquina de estados principal do elevador." alt="" coords="103,86,303,124"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="791,41,756,34,642,17,553,9,464,13,352,34,319,44,288,58,235,87,232,83,285,53,317,39,350,29,463,8,553,4,643,12,757,29,797,40"/>
+<area shape="rect" id="Node000007" href="$controle_8c.html#ae29120361ac19c67e377dd412440665c" title="Inicia deslocamento verificando a necessidade de tempo morto de reversão." alt="" coords="631,43,683,68"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="790,57,684,58,683,53,796,55"/>
+<area shape="rect" id="Node000006" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,221,55,245"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="162,137,50,222,46,218,164,131"/>
+<area shape="rect" id="Node000008" href="$controle_8c.html#aac209d16ef72b35303acf0d5bd2f1866" title="Executa toda a lógica de atendimento quando a cabine está parada em um andar." alt="" coords="375,43,485,68"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="613,57,487,58,485,53,618,55"/>
+<area shape="poly" id="edge8_Node000008_Node000005" title=" " alt="" coords="358,72,296,88,294,83,362,69"/>
+<area shape="rect" id="Node000011" href="$movimentacao_8c.html#ad380fcc7057720ea004c4c0242d923ca" title="Wrapper do contrato global para parada imediata do motor." alt="" coords="928,94,1037,119"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="1088,107,1037,109,1037,104,1093,106"/>
+<area shape="poly" id="edge12_Node000011_Node000005" title=" " alt="" coords="911,123,869,132,837,133,805,132,532,123,304,113,303,108,533,118,805,126,837,128,869,126,916,122"/>
+<area shape="rect" id="Node000012" href="$controle_8c.html#a0aaab124c841708a05807f0c46826ed0" title="Interrompe o motor e inicia a temporização obrigatória de reversão (500 ms)." alt="" coords="805,93,869,117"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="910,106,870,108,869,103,916,105"/>
+<area shape="poly" id="edge14_Node000012_Node000005" title=" " alt="" coords="788,107,304,108,303,102,790,103"/>
+<area shape="poly" id="edge15_Node000012_Node000007" title=" " alt="" coords="787,93,683,65,683,60,792,92"/>
+<area shape="rect" id="Node000014" href="$movimentacao_8c.html#a9edc113b29d99fddde641814fff1a040" title="Wrapper do contrato global para atualização periódica de posição e velocidade." alt="" coords="557,244,757,283"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="1079,257,757,265,757,259,1084,256"/>
+<area shape="poly" id="edge18_Node000014_Node000006" title=" " alt="" coords="541,261,55,237,55,232,542,256"/>
+<area shape="poly" id="edge20_Node000015_Node000006" title=" " alt="" coords="1079,206,838,209,429,209,266,214,103,228,57,232,54,228,102,222,265,208,429,204,838,204,1084,205"/>
+<area shape="rect" id="Node000016" href="$movimentacao_8c.html#a1038b58603a1c2c40529a97b716b6e9b" title="Inicializa o módulo de movimentação após SYSTEM_Initialize()." alt="" coords="917,333,1048,357"/>
+<area shape="poly" id="edge21_Node000015_Node000016" title=" " alt="" coords="1111,223,1098,233,1065,257,1036,285,994,335,992,330,1032,281,1062,253,1095,228,1106,225"/>
+<area shape="rect" id="Node000017" href="$movimentacao_8c.html#a59256c3eb504a3d669b9bc5546ad36d4" title="Wrapper do contrato global para inicialização do hardware de movimentação." alt="" coords="351,303,509,328"/>
+<area shape="poly" id="edge22_Node000016_Node000017" title=" " alt="" coords="899,342,510,323,510,317,904,340"/>
+<area shape="poly" id="edge23_Node000017_Node000006" title=" " alt="" coords="333,318,222,310,161,299,102,282,70,266,47,248,45,243,73,262,104,277,162,294,223,305,338,316"/>
+<area shape="poly" id="edge33_Node000018_Node000013" title=" " alt="" coords="1355,311,1260,282,1221,270,1222,265,1261,277,1360,312"/>
+<area shape="rect" id="Node000019" href="$movimentacao_8c.html#a9174f3a795b2d318442d7bddaf765a4d" title="Callback da interrupção IOCBF0 (sensor Hall S1 / térreo em RB0)." alt="" coords="1129,390,1228,415"/>
+<area shape="poly" id="edge25_Node000018_Node000019" title=" " alt="" coords="1359,346,1261,380,1222,392,1221,387,1260,375,1354,347"/>
+<area shape="rect" id="Node000020" href="$movimentacao_8c.html#a6293bdaf54fe845bbb707b566b1c5cc3" title="Callback da interrupção IOCBF3 (sensor Hall S2 / andar 1 em RB3)." alt="" coords="1129,439,1228,464"/>
+<area shape="poly" id="edge27_Node000018_Node000020" title=" " alt="" coords="1385,350,1329,391,1262,429,1229,441,1228,436,1260,424,1326,387,1380,352"/>
+<area shape="rect" id="Node000021" href="$movimentacao_8c.html#a5ac840e3e5b7c8795b5a903fc8cfc534" title="Callback da interrupção do comparador CMP1 (sensor Hall S3 / andar 2 em RA0)." alt="" coords="1129,291,1228,316"/>
+<area shape="poly" id="edge29_Node000018_Node000021" title=" " alt="" coords="1291,316,1229,312,1229,306,1296,316"/>
+<area shape="rect" id="Node000022" href="$movimentacao_8c.html#a8e32f87e231ddbb6a960db04bfbffd5b" title="Callback da interrupção do comparador CMP2 (sensor Hall S4 / topo em RA1)." alt="" coords="1129,341,1228,365"/>
+<area shape="poly" id="edge31_Node000018_Node000022" title=" " alt="" coords="1296,341,1229,351,1228,345,1291,342"/>
+<area shape="poly" id="edge26_Node000019_Node000016" title=" " alt="" coords="1117,385,1027,361,1028,355,1122,385"/>
+<area shape="poly" id="edge28_Node000020_Node000016" title=" " alt="" coords="1111,434,1095,429,1039,394,998,361,999,356,1042,390,1098,424,1117,435"/>
+<area shape="poly" id="edge30_Node000021_Node000016" title=" " alt="" coords="1116,317,1045,335,1044,329,1111,318"/>
+<area shape="poly" id="edge32_Node000022_Node000016" title=" " alt="" coords="1110,351,1049,350,1049,345,1116,350"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="atualizarIndicadores" name="atualizarIndicadores">
+<area shape="rect" id="Node000001" title="Atualiza os indicadores globais de paradas pendentes e destino atual." alt="" coords="5,5,143,30"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#a63bbdb4a304e2046d1046415a1a7e4d2" title="Verifica se há ao menos uma chamada pendente testando o início da fila compactada." alt="" coords="191,5,311,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,15,178,18,172,18,143,20"/>
+</map>

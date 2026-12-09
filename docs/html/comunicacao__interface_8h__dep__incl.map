@@ -1,0 +1,7 @@
+<map id="elevador_grupo1.X/comunicacao_interface.h" name="elevador_grupo1.X/comunicacao_interface.h">
+<area shape="rect" id="Node000001" title="Interface pública do módulo de comunicação Bluetooth (EUSART / HC&#45;06), aquisição de temperatura (ADC ..." alt="" coords="112,5,321,44"/>
+<area shape="rect" id="Node000002" href="$comunicacao__interface_8c.html" title="Implementação da comunicação Bluetooth via EUSART (HC&#45;06), aquisição analógica de temperatura via ADC..." alt="" coords="5,92,215,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,53,135,94,132,89,179,55"/>
+<area shape="rect" id="Node000003" href="$main_8c.html" title="Arquivo principal de inicialização, alocação de estado global e superloop cooperativo do sistema Elev..." alt="" coords="239,99,410,124"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="253,51,312,99,307,98,251,56"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="CONTROLE_AtualizarMaquinaEstados" name="CONTROLE_AtualizarMaquinaEstados">
+<area shape="rect" id="Node000001" title="Executa um passo não&#45;bloqueante da máquina de estados principal do elevador." alt="" coords="103,5,303,44"/>
+<area shape="rect" id="Node000002" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,12,55,37"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,26,55,27,55,22,89,24"/>
+</map>

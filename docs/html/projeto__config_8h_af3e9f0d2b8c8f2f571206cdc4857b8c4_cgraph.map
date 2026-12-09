@@ -1,0 +1,5 @@
+<map id="SENSORES_AtualizarTemperatura" name="SENSORES_AtualizarTemperatura">
+<area shape="rect" id="Node000001" title="Realiza leitura ADC (10 bits) do sensor LM35 em RA2/AN2 e atualiza a temperatura." alt="" coords="5,5,230,30"/>
+<area shape="rect" id="Node000002" href="$adc_8c.html#a81501f9b96aa9bb8dbe63b49d0f8e909" title=" " alt="" coords="278,5,422,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,15,265,18,260,18,230,20"/>
+</map>

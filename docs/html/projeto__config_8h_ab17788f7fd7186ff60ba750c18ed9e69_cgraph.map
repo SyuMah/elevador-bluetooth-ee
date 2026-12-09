@@ -1,0 +1,11 @@
+<map id="INTERFACE_Inicializar" name="INTERFACE_Inicializar">
+<area shape="rect" id="Node000001" title="Inicializa o periférico SPI (MSSP1) e a interface com o controlador MAX7219." alt="" coords="5,31,162,55"/>
+<area shape="rect" id="Node000002" href="$comunicacao__interface_8c.html#aed5197e05ac80a3815c169113fe2953d" title="Envia um comando de 16 bits (endereço de registrador + dado) ao MAX7219." alt="" coords="210,5,346,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,30,197,28,192,29,163,35"/>
+<area shape="rect" id="Node000005" href="$spi1_8c.html#a75b793019e1495a9eb4c9d40f15fa9f2" title=" " alt="" coords="234,55,322,79"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="162,50,221,59,216,60,162,55"/>
+<area shape="rect" id="Node000003" href="$comunicacao__interface_8c.html#a5e1fdf6960ddcf3b426d2de7f3e87d69" title="Transfere 1 byte full&#45;duplex pelo periférico MSSP1 (SPI Modo 0 a 1 MHz)." alt="" coords="394,5,524,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="346,15,381,17,376,18,346,20"/>
+<area shape="rect" id="Node000004" href="$spi1_8c.html#ae07af4d41776972ec7a7691cec4ca0c4" title=" " alt="" coords="572,5,713,30"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="525,15,560,17,554,18,525,20"/>
+</map>

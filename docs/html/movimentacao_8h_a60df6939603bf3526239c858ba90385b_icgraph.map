@@ -1,0 +1,7 @@
+<map id="Movimentacao_Atualizar" name="Movimentacao_Atualizar">
+<area shape="rect" id="Node000001" title="Tarefa periódica não&#45;bloqueante chamada a cada iteração do loop principal." alt="" coords="350,12,514,37"/>
+<area shape="rect" id="Node000002" href="$movimentacao_8c.html#a9edc113b29d99fddde641814fff1a040" title="Wrapper do contrato global para atualização periódica de posição e velocidade." alt="" coords="103,5,302,44"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="332,25,302,27,302,22,337,25"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,12,55,37"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,26,56,27,55,22,89,24"/>
+</map>

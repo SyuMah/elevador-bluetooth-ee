@@ -1,0 +1,10 @@
+<map id="Movimentacao_Tick1ms" name="Movimentacao_Tick1ms">
+<area shape="rect" id="Node000001" title="Gancho de 1 ms executado em contexto de interrupção (TMR4)." alt="" coords="488,5,652,30"/>
+<area shape="rect" id="Node000002" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,5,55,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="473,20,55,20,55,15,473,15"/>
+<area shape="rect" id="Node000003" href="$movimentacao_8c.html#a1038b58603a1c2c40529a97b716b6e9b" title="Inicializa o módulo de movimentação após SYSTEM_Initialize()." alt="" coords="309,29,440,54"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="476,29,441,36,440,31,470,30"/>
+<area shape="rect" id="Node000004" href="$movimentacao_8c.html#a59256c3eb504a3d669b9bc5546ad36d4" title="Wrapper do contrato global para inicialização do hardware de movimentação." alt="" coords="103,29,261,54"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="291,42,262,44,262,39,296,42"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="85,28,55,24,55,19,90,25"/>
+</map>

@@ -1,0 +1,322 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Elevador Bluetooth - Grupo 1: Referência do Arquivo elevador_grupo1.X/mcc_generated_files/tmr0.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Elevador Bluetooth - Grupo 1
+   </div>
+   <div id="projectbrief">Firmware de controle do elevador (MPLAB X / MCC)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('tmr0_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo tmr0.c</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;xc.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="tmr0_8h_source.html">tmr0.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para tmr0.c:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="tmr0_8c__incl.svg" width="212" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a73398a18b711af030af4db3c4c6c15e1" id="r_a73398a18b711af030af4db3c4c6c15e1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a73398a18b711af030af4db3c4c6c15e1">TMR0_Initialize</a> (void)</td></tr>
+<tr class="memitem:a091fd68f48dfccc6890ab47872b0e551" id="r_a091fd68f48dfccc6890ab47872b0e551"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a091fd68f48dfccc6890ab47872b0e551">TMR0_ReadTimer</a> (void)</td></tr>
+<tr class="memitem:a951111850fea5583b9f98b566b2e4508" id="r_a951111850fea5583b9f98b566b2e4508"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a951111850fea5583b9f98b566b2e4508">TMR0_WriteTimer</a> (uint8_t timerVal)</td></tr>
+<tr class="memitem:a61659c2dc0ff29595abe23b24cf81d14" id="r_a61659c2dc0ff29595abe23b24cf81d14"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a61659c2dc0ff29595abe23b24cf81d14">TMR0_Reload</a> (void)</td></tr>
+<tr class="memitem:af10b9afd1b51b19c8be5dd2354e00fc7" id="r_af10b9afd1b51b19c8be5dd2354e00fc7"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af10b9afd1b51b19c8be5dd2354e00fc7">TMR0_HasOverflowOccured</a> (void)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variáveis</h2></td></tr>
+<tr class="memitem:aee53ca6ad8ef9a518fdc9a0a8af1fe91" id="r_aee53ca6ad8ef9a518fdc9a0a8af1fe91"><td class="memItemLeft">volatile uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#aee53ca6ad8ef9a518fdc9a0a8af1fe91">timer0ReloadVal</a></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Funções</h2>
+<a id="af10b9afd1b51b19c8be5dd2354e00fc7" name="af10b9afd1b51b19c8be5dd2354e00fc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af10b9afd1b51b19c8be5dd2354e00fc7">&#9670;&#160;</a></span>TMR0_HasOverflowOccured()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TMR0_HasOverflowOccured </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>@Summary Boolean routine to poll or to check for the overflow flag on the fly.</p>
+<p>@Description This function is called to check for the timer overflow flag. This function is usd in timer polling method.</p>
+<p>@Preconditions Initialize the TMR0 module before calling this routine.</p>
+<p>@Param None</p>
+<p>@Returns true - timer overflow has occured. false - timer overflow has not occured.</p>
+<p>@Example <code>
+    while(1)
+    {
+check the overflow flag
+        if(TMR0_HasOverflowOccured())
+        {
+Do something else...</code></p>
+<p><code>clear the TMR0 interrupt flag
+            TMR0IF = 0;</code></p>
+<p><code>Reload the TMR0 value
+            <a class="el" href="tmr0_8h.html#a61659c2dc0ff29595abe23b24cf81d14">TMR0_Reload()</a>;
+        }
+    }
+    </code> </p>
+
+</div>
+</div>
+<a id="a73398a18b711af030af4db3c4c6c15e1" name="a73398a18b711af030af4db3c4c6c15e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73398a18b711af030af4db3c4c6c15e1">&#9670;&#160;</a></span>TMR0_Initialize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TMR0_Initialize </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Section: TMR0 APIs </p>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="tmr0_8c_a73398a18b711af030af4db3c4c6c15e1_icgraph.svg" width="396" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a091fd68f48dfccc6890ab47872b0e551" name="a091fd68f48dfccc6890ab47872b0e551"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a091fd68f48dfccc6890ab47872b0e551">&#9670;&#160;</a></span>TMR0_ReadTimer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t TMR0_ReadTimer </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>@Summary Reads the TMR0 register.</p>
+<p>@Description This function reads the TMR0 register value and return it.</p>
+<p>@Preconditions Initialize the TMR0 before calling this function.</p>
+<p>@Param None</p>
+<p>@Returns This function returns the current value of TMR0 register.</p>
+<p>@Example <code>
+Initialize TMR0 module
+Read the current value of TMR0
+    if(0 == <a class="el" href="tmr0_8h.html#a091fd68f48dfccc6890ab47872b0e551">TMR0_ReadTimer()</a>)
+    {
+Do something else...</code></p>
+<p><code>Reload the TMR value
+        <a class="el" href="tmr0_8h.html#a61659c2dc0ff29595abe23b24cf81d14">TMR0_Reload()</a>;
+    }
+    </code> </p>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="tmr0_8c_a091fd68f48dfccc6890ab47872b0e551_icgraph.svg" width="1911" height="526"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a61659c2dc0ff29595abe23b24cf81d14" name="a61659c2dc0ff29595abe23b24cf81d14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61659c2dc0ff29595abe23b24cf81d14">&#9670;&#160;</a></span>TMR0_Reload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TMR0_Reload </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>@Summary Reload the TMR0 register.</p>
+<p>@Description This function reloads the TMR0 register. This function must be called to write initial value into TMR0 register.</p>
+<p>@Preconditions Initialize the TMR0 before calling this function.</p>
+<p>@Param None</p>
+<p>@Returns None</p>
+<p>@Example <code>
+    while(1)
+    {
+        if(TMR0IF)
+        {
+Do something else...</code></p>
+<p><code>clear the TMR0 interrupt flag
+            TMR0IF = 0;</code></p>
+<p><code>Reload the initial value of TMR0
+            <a class="el" href="tmr0_8h.html#a61659c2dc0ff29595abe23b24cf81d14">TMR0_Reload()</a>;
+        }
+    }
+    </code> </p>
+
+</div>
+</div>
+<a id="a951111850fea5583b9f98b566b2e4508" name="a951111850fea5583b9f98b566b2e4508"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a951111850fea5583b9f98b566b2e4508">&#9670;&#160;</a></span>TMR0_WriteTimer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TMR0_WriteTimer </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>timerVal</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>@Summary Writes the TMR0 register.</p>
+<p>@Description This function writes the TMR0 register. This function must be called after the initialization of TMR0.</p>
+<p>@Preconditions Initialize the TMR0 before calling this function.</p>
+<p>@Param timerVal - Value to write into TMR0 register.</p>
+<p>@Returns None</p>
+<p>@Example <code>
+    #define PERIOD 0x80
+    #define ZERO   0x00</code></p>
+<p><code>    while(1)
+    {
+Read the TMR0 register
+        if(ZERO == <a class="el" href="tmr0_8h.html#a091fd68f48dfccc6890ab47872b0e551">TMR0_ReadTimer()</a>)
+        {
+Do something else...</code></p>
+<p><code>Write the TMR0 register
+            TMR0_WriteTimer(PERIOD);
+        }</code></p>
+<p><code>Do something else...
+    }
+    </code> </p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variáveis</h2>
+<a id="aee53ca6ad8ef9a518fdc9a0a8af1fe91" name="aee53ca6ad8ef9a518fdc9a0a8af1fe91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee53ca6ad8ef9a518fdc9a0a8af1fe91">&#9670;&#160;</a></span>timer0ReloadVal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t timer0ReloadVal</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>TMR0 Generated Driver File</p>
+<p>@Company Microchip Technology Inc.</p>
+<p>@File Name <a class="el" href="tmr0_8c.html">tmr0.c</a></p>
+<p>@Summary This is the generated driver implementation file for the TMR0 driver using PIC10 / PIC12 / PIC16 / PIC18 MCUs</p>
+<p>@Description This source file provides APIs for TMR0. Generation Information : Product Revision : PIC10 / PIC12 / PIC16 / PIC18 MCUs - 1.81.8 Device : PIC16F1827 Driver Version : 2.01 The generated drivers are tested against the following: Compiler : XC8 2.36 and above MPLAB : MPLAB X 6.00 Section: Included Files Section: Global Variables Definitions </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_6286491e856e3205d098fb0ccfb9532f.html">elevador_grupo1.X</a></li><li class="navelem"><a href="dir_295d22c1657258d2361365f940f6c7de.html">mcc_generated_files</a></li><li class="navelem"><a href="tmr0_8c.html">tmr0.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

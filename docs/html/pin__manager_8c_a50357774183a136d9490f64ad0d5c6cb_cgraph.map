@@ -1,0 +1,11 @@
+<map id="PIN_MANAGER_Initialize" name="PIN_MANAGER_Initialize">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,80,176,105"/>
+<area shape="rect" id="Node000002" href="$pin__manager_8c.html#a7785df331b1ef41d8cb46f09192cff38" title=" " alt="" coords="224,5,435,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,77,223,40,257,33,252,35,224,46,124,82"/>
+<area shape="rect" id="Node000003" href="$pin__manager_8c.html#a1fa094f74ec24d587df5fd9e546e55a2" title=" " alt="" coords="235,55,424,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,81,222,78,217,80,176,86"/>
+<area shape="rect" id="Node000004" href="$pin__manager_8c.html#a1a8f2c2e2614db62356a2266be7d69a7" title=" " alt="" coords="224,104,435,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="176,98,211,104,206,105,176,104"/>
+<area shape="rect" id="Node000005" href="$pin__manager_8c.html#abc46d8993ed4544cd83fc6ccb8f68d67" title=" " alt="" coords="235,153,424,178"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="124,103,224,138,258,149,252,149,223,143,124,108"/>
+</map>

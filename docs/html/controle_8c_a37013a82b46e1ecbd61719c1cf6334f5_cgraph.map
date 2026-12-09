@@ -1,0 +1,14 @@
+<map id="escolherSentido" name="escolherSentido">
+<area shape="rect" id="Node000001" title="Decide o próximo sentido de movimento a partir de andar segundo a lógica SCAN." alt="" coords="5,55,120,79"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#a910a033afa4354de211c3166ee550d03" title="Retorna o sentido de deslocamento dos passageiros atualmente embarcados." alt="" coords="168,5,304,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,52,177,33,173,37,110,56"/>
+<area shape="rect" id="Node000003" href="$controle_8c.html#afd804655dfc4526067db87898364b356" title="Retorna o sentido desejado pelo passageiro (SUBIR ou DESCER)." alt="" coords="352,17,480,42"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="120,58,304,39,339,37,334,39,304,44,121,64"/>
+<area shape="rect" id="Node000004" href="$controle_8c.html#a067040948160478a96c484523996979f" title="Percorre a fila ativa para determinar se existe qualquer ponto de embarque ou desembarque adiante da ..." alt="" coords="179,104,292,129"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="109,77,178,98,173,100,109,83"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="304,20,339,24,334,25,305,25"/>
+<area shape="rect" id="Node000005" href="$controle_8c.html#ac2ed54a64bce946eea7c9ce15b0507bc" title="Verifica se andar está estritamente adiante da posição atual pos2 no sentido informado." alt="" coords="384,91,449,115"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="293,110,371,106,365,107,293,115"/>
+<area shape="rect" id="Node000006" href="$controle_8c.html#a58272a91d5c21578eb3d5792a87093af" title="Retorna o próximo andar&#45;alvo da solicitação." alt="" coords="394,140,438,165"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="293,125,381,145,376,145,293,130"/>
+</map>

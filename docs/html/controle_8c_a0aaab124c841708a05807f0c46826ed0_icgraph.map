@@ -1,0 +1,12 @@
+<map id="inverter" name="inverter">
+<area shape="rect" id="Node000001" title="Interrompe o motor e inicia a temporização obrigatória de reversão (500 ms)." alt="" coords="609,12,673,37"/>
+<area shape="rect" id="Node000002" href="$controle_8c.html#a31a55d08a7a761cebde7659c52ccbbb5" title="Executa um passo não&#45;bloqueante da máquina de estados principal do elevador." alt="" coords="103,5,303,44"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="591,26,303,27,303,22,595,23"/>
+<area shape="rect" id="Node000004" href="$controle_8c.html#ae29120361ac19c67e377dd412440665c" title="Inicia deslocamento verificando a necessidade de tempo morto de reversão." alt="" coords="509,36,561,61"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="596,35,561,46,561,40,591,36"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,12,55,37"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,26,56,27,55,22,89,23"/>
+<area shape="rect" id="Node000005" href="$controle_8c.html#aac209d16ef72b35303acf0d5bd2f1866" title="Executa toda a lógica de atendimento quando a cabine está parada em um andar." alt="" coords="351,36,461,61"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="491,49,462,51,462,46,496,49"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="333,40,303,39,303,34,338,40"/>
+</map>

@@ -1,21 +1,21 @@
 /**
  * @file comunicacao_interface.c
- * @brief Implementação da comunicação Bluetooth via EUSART (HC-06), aquisição analógica
+ * @brief ImplementaÃ§Ã£o da comunicaÃ§Ã£o Bluetooth via EUSART (HC-06), aquisiÃ§Ã£o analÃ³gica
  *        de temperatura via ADC (LM35 em RA2/AN2) e controle da matriz de LEDs 8x8 via SPI (MAX7219).
- * @details Decisões de arquitetura e implementação:
- *          - **Desacoplamento da recepção UART:** o hardware EUSART do PIC16F1827 possui
- *            FIFO de recepção de apenas 2 bytes (@c RCREG). Para evitar perda de bytes
+ * @details DecisÃµes de arquitetura e implementaÃ§Ã£o:
+ *          - **Desacoplamento da recepÃ§Ã£o UART:** o hardware EUSART do PIC16F1827 possui
+ *            FIFO de recepÃ§Ã£o de apenas 2 bytes (@c RCREG). Para evitar perda de bytes
  *            (*overrun*) enquanto o loop principal executa SPI ou ADC, a ISR de 1 ms
  *            (TMR1) drena continuamente o @c RCREG para uma fila circular de 32 bytes
- *            (produtor único na ISR, consumidor único no loop principal);
- *          - **Formatação sem stdio:** a montagem do quadro de telemetria dispensa @c printf()
- *            e @c sprintf(), utilizando conversão decimal inteira dedicada para economizar
- *            memória Flash, RAM e níveis da pilha de hardware;
- *          - **Aritmética inteira no ADC:** a conversão do LM35 (10 mV/°C com Vref = 5,0 V)
- *            usa a aproximação racional 39/8 (erro de 0,16%), operando inteiramente em
+ *            (produtor Ãºnico na ISR, consumidor Ãºnico no loop principal);
+ *          - **FormataÃ§Ã£o sem stdio:** a montagem do quadro de telemetria dispensa @c printf()
+ *            e @c sprintf(), utilizando conversÃ£o decimal inteira dedicada para economizar
+ *            memÃ³ria Flash, RAM e nÃ­veis da pilha de hardware;
+ *          - **AritmÃ©tica inteira no ADC:** a conversÃ£o do LM35 (10 mV/Â°C com Vref = 5,0 V)
+ *            usa a aproximaÃ§Ã£o racional 39/8 (erro de 0,16%), operando inteiramente em
  *            16 bits sem ponto flutuante;
- *          - **Mapeamento espelhado da matriz:** a transmissão SPI para o MAX7219 inverte
- *            a ordem dos dígitos (<tt>8 - col</tt>) para compensar a orientação física da placa.
+ *          - **Mapeamento espelhado da matriz:** a transmissÃ£o SPI para o MAX7219 inverte
+ *            a ordem dos dÃ­gitos (<tt>8 - col</tt>) para compensar a orientaÃ§Ã£o fÃ­sica da placa.
  */
 
 #include "comunicacao_interface.h"
@@ -27,11 +27,11 @@
  * CONSTANTES PRIVADAS E REGISTRADORES DO MAX7219
  * ============================================================================ */
 
-#define MAX7219_REG_NOOP        0x00U   /**< Operação nula (cascateamento). */
-#define MAX7219_REG_DECODE_MODE 0x09U   /**< Modo de decodificação (0x00 = matriz sem decodificação BCD). */
+#define MAX7219_REG_NOOP        0x00U   /**< OperaÃ§Ã£o nula (cascateamento). */
+#define MAX7219_REG_DECODE_MODE 0x09U   /**< Modo de decodificaÃ§Ã£o (0x00 = matriz sem decodificaÃ§Ã£o BCD). */
 #define MAX7219_REG_INTENSITY   0x0AU   /**< Brilho PWM dos LEDs (0x00..0x0F). */
-#define MAX7219_REG_SCAN_LIMIT  0x0BU   /**< Número de colunas varridas (0x07 = 8 colunas). */
-#define MAX7219_REG_SHUTDOWN    0x0CU   /**< Modo de operação (0x01 = operação normal, 0x00 = shutdown). */
+#define MAX7219_REG_SCAN_LIMIT  0x0BU   /**< NÃºmero de colunas varridas (0x07 = 8 colunas). */
+#define MAX7219_REG_SHUTDOWN    0x0CU   /**< Modo de operaÃ§Ã£o (0x01 = operaÃ§Ã£o normal, 0x00 = shutdown). */
 #define MAX7219_REG_DISPLAYTEST 0x0FU   /**< Teste de segmentos (0x00 = desativado). */
 
 /* ============================================================================
@@ -39,17 +39,17 @@
  * ============================================================================ */
 
 static char    rxBuffer[6];             /**< Buffer do parser do quadro de comando "$OD\r" (acumula caracteres entre '$' e '\r'). */
-static uint8_t rxIndice     = 0U;       /**< Posição de escrita atual em @c rxBuffer. */
-static bool    quadroAberto = false;    /**< Indica se o delimitador inicial '$' já foi lido (@c true). */
+static uint8_t rxIndice     = 0U;       /**< PosiÃ§Ã£o de escrita atual em @c rxBuffer. */
+static bool    quadroAberto = false;    /**< Indica se o delimitador inicial '$' jÃ¡ foi lido (@c true). */
 
-#define RX_FILA_TAM 32U                 /**< Tamanho da fila circular SPSC de recepção UART (potência de 2). */
+#define RX_FILA_TAM 32U                 /**< Tamanho da fila circular SPSC de recepÃ§Ã£o UART (potÃªncia de 2). */
 static volatile uint8_t rxFila[RX_FILA_TAM]; /**< Fila circular (ring buffer) SPSC para desacoplar a ISR de 1 ms do loop principal. */
-static volatile uint8_t rxEntrada = 0U; /**< Índice de inserção na fila circular (produtor único: ISR do TMR1 em SERIAL_Tick1ms()). */
-static uint8_t          rxSaida   = 0U; /**< Índice de leitura na fila circular (consumidor único: loop principal em SERIAL_ProcessarRecepcao()). */
+static volatile uint8_t rxEntrada = 0U; /**< Ãndice de inserÃ§Ã£o na fila circular (produtor Ãºnico: ISR do TMR1 em SERIAL_Tick1ms()). */
+static uint8_t          rxSaida   = 0U; /**< Ãndice de leitura na fila circular (consumidor Ãºnico: loop principal em SERIAL_ProcessarRecepcao()). */
 
 /**
  * @brief Mapas de bits (colunas 1 a 4 da matriz) para os algarismos dos andares 0..3.
- * @details Guardados na memória Flash (@c const) para preservar a RAM do PIC16F1827.
+ * @details Guardados na memÃ³ria Flash (@c const) para preservar a RAM do PIC16F1827.
  */
 static const uint8_t FONTE_ANDAR[4][4] = {
     {0x3EU, 0x41U, 0x41U, 0x3EU},       /* Digito '0' - Andar 0 (Terreo)            */
@@ -63,7 +63,7 @@ static const uint8_t FONTE_ANDAR[4][4] = {
  * ============================================================================ */
 
 /**
- * @brief Transfere 1 byte full-duplex pelo periférico MSSP1 (SPI Modo 0 a 1 MHz).
+ * @brief Transfere 1 byte full-duplex pelo perifÃ©rico MSSP1 (SPI Modo 0 a 1 MHz).
  * @param dado Byte a ser transmitido pelo barramento SPI.
  * @return Byte recebido simultaneamente durante a troca SPI.
  */
@@ -72,10 +72,10 @@ static uint8_t SPI_TransferirByte(uint8_t dado) {
 }
 
 /**
- * @brief Envia um comando de 16 bits (endereço de registrador + dado) ao MAX7219.
- * @details Mantém CS/LOAD (RB1) em nível baixo durante os dois bytes e gera borda de subida
+ * @brief Envia um comando de 16 bits (endereÃ§o de registrador + dado) ao MAX7219.
+ * @details MantÃ©m CS/LOAD (RB1) em nÃ­vel baixo durante os dois bytes e gera borda de subida
  *          ao final para carregar o registrador de deslocamento interno do controlador.
- * @param reg Endereço do registrador interno do MAX7219.
+ * @param reg EndereÃ§o do registrador interno do MAX7219.
  * @param dado Valor de 8 bits a ser escrito no registrador.
  */
 static void MAX7219_Escrever(uint8_t reg, uint8_t dado) {
@@ -86,10 +86,10 @@ static void MAX7219_Escrever(uint8_t reg, uint8_t dado) {
 }
 
 /**
- * @brief Converte um inteiro sem sinal em caracteres ASCII com zeros à esquerda e transmite pela EUSART.
- * @details Substitui @c sprintf() para poupar memória Flash, utilizando um buffer local de 5 caracteres.
+ * @brief Converte um inteiro sem sinal em caracteres ASCII com zeros Ã  esquerda e transmite pela EUSART.
+ * @details Substitui @c sprintf() para poupar memÃ³ria Flash, utilizando um buffer local de 5 caracteres.
  * @param valor Valor inteiro sem sinal a ser convertido.
- * @param digitos Quantidade de dígitos decimais a formatar e transmitir (1..5).
+ * @param digitos Quantidade de dÃ­gitos decimais a formatar e transmitir (1..5).
  */
 static void SERIAL_EscreverNumero(uint16_t valor, uint8_t digitos) {
     char texto[5];
@@ -108,8 +108,8 @@ static void SERIAL_EscreverNumero(uint16_t valor, uint8_t digitos) {
 
 /**
  * @brief Inicializa a interface SPI e configura os registradores do controlador MAX7219.
- * @details Coloca CS (RB1) em repouso alto, habilita o módulo MSSP1, desativa modos de
- *          teste e decodificação BCD, ajusta varredura para 8 colunas com brilho moderado,
+ * @details Coloca CS (RB1) em repouso alto, habilita o mÃ³dulo MSSP1, desativa modos de
+ *          teste e decodificaÃ§Ã£o BCD, ajusta varredura para 8 colunas com brilho moderado,
  *          sai do modo shutdown, apaga todos os LEDs da matriz e reinicia o parser serial.
  */
 void INTERFACE_Inicializar(void) {
@@ -149,8 +149,8 @@ void SERIAL_Tick1ms(void) {
  * @brief Consome os bytes acumulados na fila circular e interpreta comandos @c "$OD\r".
  * @details Sincroniza no caractere inicial @c '$', armazena origem (@c '0'..'3') e destino
  *          (@c '0'..'3'), e ao receber @c '\r' valida o quadro antes de enfileirar o pedido no
- *          módulo de controle via CONTROLE_AdicionarSolicitacao() (caso origem != destino).
- *          Quadros malformados ou maiores que o buffer são descartados.
+ *          mÃ³dulo de controle via CONTROLE_AdicionarSolicitacao() (caso origem != destino).
+ *          Quadros malformados ou maiores que o buffer sÃ£o descartados.
  */
 void SERIAL_ProcessarRecepcao(void) {
     while (rxSaida != rxEntrada) {
@@ -188,9 +188,9 @@ void SERIAL_ProcessarRecepcao(void) {
 }
 
 /**
- * @brief Transmite o quadro periódico de telemetria @c "$A,D,M,HHH,VV.V,TTT.T\r" a cada 300 ms.
- * @details Copia os campos compartilhados de @c g_elevador dentro de uma seção crítica curta
- *          (@c GIE = 0) para garantir coerência temporal entre posição, velocidade e estado,
+ * @brief Transmite o quadro periÃ³dico de telemetria @c "$A,D,M,HHH,VV.V,TTT.T\r" a cada 300 ms.
+ * @details Copia os campos compartilhados de @c g_elevador dentro de uma seÃ§Ã£o crÃ­tica curta
+ *          (@c GIE = 0) para garantir coerÃªncia temporal entre posiÃ§Ã£o, velocidade e estado,
  *          e envia os campos formatados pela EUSART sem utilizar bibliotecas pesadas.
  */
 void SERIAL_EnviarTelemetria(void) {
@@ -246,11 +246,11 @@ void SERIAL_EnviarTelemetria(void) {
 }
 
 /**
- * @brief Realiza a conversão analógico-digital do sensor LM35 (canal AN2 / RA2) e atualiza a temperatura.
- * @details Atualiza @c g_elevador.temperaturaDeciC em décimos de grau Celsius (saturado em 999,
- *          equivalente a 99,9 °C, para compatibilidade com o formato @c "TTT.T"). Com Vref = 5,0 V,
- *          ADC de 10 bits (4,883 mV/LSB) e escala do LM35 de 10 mV/°C, cada LSB equivale a 0,4883 °C
- *          (4,883 décimos). A aproximação <tt>(ADC * 39) >> 3</tt> multiplica por 4,875 (erro < 0,2%)
+ * @brief Realiza a conversÃ£o analÃ³gico-digital do sensor LM35 (canal AN2 / RA2) e atualiza a temperatura.
+ * @details Atualiza @c g_elevador.temperaturaDeciC em dÃ©cimos de grau Celsius (saturado em 999,
+ *          equivalente a 99,9 Â°C, para compatibilidade com o formato @c "TTT.T"). Com Vref = 5,0 V,
+ *          ADC de 10 bits (4,883 mV/LSB) e escala do LM35 de 10 mV/Â°C, cada LSB equivale a 0,4883 Â°C
+ *          (4,883 dÃ©cimos). A aproximaÃ§Ã£o <tt>(ADC * 39) >> 3</tt> multiplica por 4,875 (erro < 0,2%)
  *          sem estourar 16 bits (<tt>1023 * 39 = 39897</tt>).
  */
 void SENSORES_AtualizarTemperatura(void) {
@@ -271,13 +271,13 @@ void SENSORES_AtualizarTemperatura(void) {
 
 /**
  * @brief Atualiza o mapa de bits da matriz de LEDs 8x8 (MAX7219).
- * @details Lê atomicamente o estado de @c g_elevador e exibe três informações:
- *          - **Colunas 1 a 4 (índices 0..3):** algarismo do último andar detectado (0..3);
- *          - **Colunas 6 a 8 (bits superiores):** seta para cima, seta para baixo ou traço parado;
+ * @details LÃª atomicamente o estado de @c g_elevador e exibe trÃªs informaÃ§Ãµes:
+ *          - **Colunas 1 a 4 (Ã­ndices 0..3):** algarismo do Ãºltimo andar detectado (0..3);
+ *          - **Colunas 6 a 8 (bits superiores):** seta para cima, seta para baixo ou traÃ§o parado;
  *          - **Coluna 8 (bits 3..0):** indicadores individuais dos andares pendentes na fila.
  *
- *          Ao final, transmite as 8 colunas invertendo a indexação (<tt>8 - col</tt>) devido ao
- *          espelhamento físico da matriz na placa.
+ *          Ao final, transmite as 8 colunas invertendo a indexaÃ§Ã£o (<tt>8 - col</tt>) devido ao
+ *          espelhamento fÃ­sico da matriz na placa.
  */
 void MATRIZ_AtualizarDisplay(void) {
     uint8_t colunas[8] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U};

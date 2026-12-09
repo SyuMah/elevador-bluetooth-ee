@@ -1,0 +1,7 @@
+<map id="SERIAL_EscreverNumero" name="SERIAL_EscreverNumero">
+<area shape="rect" id="Node000001" title="Converte um inteiro sem sinal em caracteres ASCII com zeros à esquerda e transmite pela EUSART." alt="" coords="323,5,495,30"/>
+<area shape="rect" id="Node000002" href="$comunicacao__interface_8c.html#aed1b60a5db9b2ebbbd88d98899462e8c" title="Transmite o quadro periódico de telemetria &quot;$A,D,M,HHH,VV.V,TTT.T\r&quot; a cada 300 ms." alt="" coords="103,5,275,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="305,18,275,20,275,15,310,18"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667" title="Ponto de entrada da aplicação no microcontrolador PIC16F1827." alt="" coords="5,5,55,30"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="84,18,55,20,55,15,89,17"/>
+</map>
