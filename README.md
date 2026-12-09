@@ -140,39 +140,54 @@ O sistema opera com base em **5 estados** principais:
 ## Fluxograma do Sistema
 
 ```mermaid
+%%{init: {'theme': 'base', 'flowchart': {'curve': 'basis'}, 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#475569', 'lineColor': '#64748b', 'secondaryColor': '#0f172a', 'tertiaryColor': '#f1f5f9'}}}%%
 flowchart TD
-    A(["Início: Inicializar MCC, UART 19200 bps, SPI 1 MHz, ADC, Comparadores, IOC e Timers"]) --> B["Calibrar referência inicial em S1 (Posição = 0 mm)"]
-    B --> C{"Chegou quadro OD + CR na UART/BT?"}
-    C -- Sim --> D["Validar O e D em 0..3 e inserir na fila SCAN (até 5 solic.)"]
-    C -- Não --> E["Atualizar encoder: posição (mm) e velocidade (mm/s)"]
-    D --> E
-    E --> F["Ler ADC 10 bits LM35: temperatura da ponte H"]
-    F --> G{"Completou 300 ms?"}
-    G -- Sim --> H["Transmitir telemetria A,D,M,HHH,VV.V,TTT.T em ASCII 8N1"]
-    G -- Não --> I["Atualizar matriz MAX7219 via SPI 1 MHz"]
-    H --> I
-    I --> J{"Estado atual?"}
+    classDef inicio fill:#0f766e,stroke:#14b8a6,stroke-width:2px,color:#ffffff
+    classDef comms fill:#1d4ed8,stroke:#60a5fa,stroke-width:2px,color:#ffffff
+    classDef decisao fill:#334155,stroke:#94a3b8,stroke-width:1.5px,color:#f8fafc
+    classDef estado fill:#7c3aed,stroke:#a78bfa,stroke-width:2px,color:#ffffff
+    classDef acao fill:#1e293b,stroke:#38bdf8,stroke-width:1.5px,color:#f8fafc
 
-    J -- ESTADO_PARADO --> K{"Há solicitações na fila?"}
-    K -- Sim --> L["Selecionar próximo destino SCAN e Dir; aplicar PWM 40%-50%"]
-    K -- Não --> M{"Posição > Andar 0?"}
-    M -- Sim --> N["Definir Dir = 0 e retornar ao Andar 0"]
-    M -- Não --> O["Manter repouso no Andar 0"]
+    A(["Início: MCC, UART 19200 bps, SPI 1 MHz, ADC, CMP1/2, IOC e Timers"]):::inicio --> B["Calibrar referência inicial em S1 (Posição = 0 mm)"]:::inicio
+    B --> C{"Chegou quadro OD + CR na UART/BT?"}:::decisao
 
-    J -- "ESTADO_SUBINDO / DESCENDO" --> P{"Atingiu destino ou sensor S1..S4?"}
-    P -- Sim --> Q["Parar motor, atualizar último andar e iniciar espera de 2 s"]
-    P -- Não --> C
+    subgraph LOOP ["Ciclo de Aquisição e Telemetria"]
+        direction TB
+        C -->|Sim| D["Validar O e D em 0..3 e inserir na fila SCAN (até 5 solic.)"]:::comms
+        C -->|Não| E["Atualizar encoder: posição (mm) e velocidade (mm/s)"]:::acao
+        D --> E
+        E --> F["Ler ADC 10 bits LM35: temperatura da ponte H"]:::acao
+        F --> G{"Completou 300 ms?"}:::decisao
+        G -->|Sim| H["Transmitir telemetria A,D,M,HHH,VV.V,TTT.T em ASCII 8N1"]:::comms
+        G -->|Não| I["Atualizar matriz MAX7219 via SPI 1 MHz"]:::comms
+        H --> I
+    end
 
-    J -- ESTADO_ESPERA_PORTA --> R{"Passaram 2000 ms?"}
-    R -- Sim --> S{"Próxima solicitação exige inverter Dir?"}
-    S -- Sim --> T["Entrar em ESTADO_REVERSAO (pausa 500 ms)"]
-    S -- Não --> C
-    R -- Não --> C
+    I --> J{"Estado atual?"}:::decisao
 
-    J -- ESTADO_REVERSAO --> U{"Passaram 500 ms?"}
-    U -- Sim --> V["Atualizar Dir e retomar movimento"]
-    U -- Não --> C
+    subgraph FSM ["Máquina de Estados do Elevador"]
+        direction TB
+        J -->|ESTADO_PARADO| K{"Há solicitações na fila?"}:::decisao
+        K -->|Sim| L["Selecionar destino SCAN e Dir; PWM 40%-50%"]:::estado
+        K -->|Não| M{"Posição acima do Andar 0?"}:::decisao
+        M -->|Sim| N["Definir Dir = 0 e retornar ao Andar 0"]:::estado
+        M -->|Não| O["Manter repouso no Andar 0"]:::acao
 
+        J -->|ESTADO_SUBINDO / DESCENDO| P{"Atingiu destino ou sensor S1..S4?"}:::decisao
+        P -->|Sim| Q["Parar motor, atualizar andar e iniciar espera de 2 s"]:::estado
+
+        J -->|ESTADO_ESPERA_PORTA| R{"Passaram 2000 ms?"}:::decisao
+        R -->|Sim| S{"Próxima chamada inverte Dir?"}:::decisao
+        S -->|Sim| T["Entrar em ESTADO_REVERSAO (pausa 500 ms)"]:::estado
+
+        J -->|ESTADO_REVERSAO| U{"Passaram 500 ms?"}:::decisao
+        U -->|Sim| V["Atualizar Dir e retomar movimento"]:::estado
+    end
+
+    P -->|Não| C
+    R -->|Não| C
+    S -->|Não| C
+    U -->|Não| C
     L --> C
     N --> C
     O --> C
