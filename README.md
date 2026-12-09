@@ -140,7 +140,7 @@ O sistema opera com base em **5 estados** principais:
 ## Fluxograma do Sistema
 
 ```mermaid
-%%{init: {'theme': 'base', 'flowchart': {'curve': 'basis'}, 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#475569', 'lineColor': '#64748b', 'secondaryColor': '#0f172a', 'tertiaryColor': '#f1f5f9'}}}%%
+%%{init: {'theme': 'base', 'flowchart': {'curve': 'basis'}, 'themeVariables': {'lineColor': '#cbd5e1', 'primaryTextColor': '#f8fafc', 'edgeLabelBackground': '#1e293b', 'tertiaryColor': '#1e293b'}}}%%
 flowchart TD
     classDef inicio fill:#0f766e,stroke:#14b8a6,stroke-width:2px,color:#ffffff
     classDef comms fill:#1d4ed8,stroke:#60a5fa,stroke-width:2px,color:#ffffff
@@ -151,48 +151,44 @@ flowchart TD
     A(["Início: MCC, UART 19200 bps, SPI 1 MHz, ADC, CMP1/2, IOC e Timers"]):::inicio --> B["Calibrar referência inicial em S1 (Posição = 0 mm)"]:::inicio
     B --> C{"Chegou quadro OD + CR na UART/BT?"}:::decisao
 
-    subgraph LOOP ["Ciclo de Aquisição e Telemetria"]
-        direction TB
-        C -->|Sim| D["Validar O e D em 0..3 e inserir na fila SCAN (até 5 solic.)"]:::comms
-        C -->|Não| E["Atualizar encoder: posição (mm) e velocidade (mm/s)"]:::acao
-        D --> E
-        E --> F["Ler ADC 10 bits LM35: temperatura da ponte H"]:::acao
-        F --> G{"Completou 300 ms?"}:::decisao
-        G -->|Sim| H["Transmitir telemetria A,D,M,HHH,VV.V,TTT.T em ASCII 8N1"]:::comms
-        G -->|Não| I["Atualizar matriz MAX7219 via SPI 1 MHz"]:::comms
-        H --> I
-    end
-
+    C -->|Sim| D["Validar O e D em 0..3 e inserir na fila SCAN (até 5 solic.)"]:::comms
+    C -->|Não| E["Atualizar encoder: posição (mm) e velocidade (mm/s)"]:::acao
+    D --> E
+    E --> F["Ler ADC 10 bits LM35: temperatura da ponte H"]:::acao
+    F --> G{"Completou 300 ms?"}:::decisao
+    G -->|Sim| H["Transmitir telemetria A,D,M,HHH,VV.V,TTT.T em ASCII 8N1"]:::comms
+    G -->|Não| I["Atualizar matriz MAX7219 via SPI 1 MHz"]:::comms
+    H --> I
     I --> J{"Estado atual?"}:::decisao
 
-    subgraph FSM ["Máquina de Estados do Elevador"]
-        direction TB
-        J -->|ESTADO_PARADO| K{"Há solicitações na fila?"}:::decisao
-        K -->|Sim| L["Selecionar destino SCAN e Dir; PWM 40%-50%"]:::estado
-        K -->|Não| M{"Posição acima do Andar 0?"}:::decisao
-        M -->|Sim| N["Definir Dir = 0 e retornar ao Andar 0"]:::estado
-        M -->|Não| O["Manter repouso no Andar 0"]:::acao
+    J -->|ESTADO_PARADO| K{"Há solicitações na fila?"}:::decisao
+    K -->|Sim| L["Selecionar destino SCAN e Dir; PWM 40%-50%"]:::estado
+    K -->|Não| M{"Posição acima do Andar 0?"}:::decisao
+    M -->|Sim| N["Definir Dir = 0 e retornar ao Andar 0"]:::estado
+    M -->|Não| O["Manter repouso no Andar 0"]:::acao
 
-        J -->|ESTADO_SUBINDO / DESCENDO| P{"Atingiu destino ou sensor S1..S4?"}:::decisao
-        P -->|Sim| Q["Parar motor, atualizar andar e iniciar espera de 2 s"]:::estado
+    J -->|ESTADO_SUBINDO / DESCENDO| P{"Atingiu destino ou sensor S1..S4?"}:::decisao
+    P -->|Sim| Q["Parar motor, atualizar andar e iniciar espera de 2 s"]:::estado
+    P -->|Não| Z
 
-        J -->|ESTADO_ESPERA_PORTA| R{"Passaram 2000 ms?"}:::decisao
-        R -->|Sim| S{"Próxima chamada inverte Dir?"}:::decisao
-        S -->|Sim| T["Entrar em ESTADO_REVERSAO (pausa 500 ms)"]:::estado
+    J -->|ESTADO_ESPERA_PORTA| R{"Passaram 2000 ms?"}:::decisao
+    R -->|Sim| S{"Próxima chamada inverte Dir?"}:::decisao
+    S -->|Sim| T["Entrar em ESTADO_REVERSAO (pausa 500 ms)"]:::estado
+    S -->|Não| Z
+    R -->|Não| Z
 
-        J -->|ESTADO_REVERSAO| U{"Passaram 500 ms?"}:::decisao
-        U -->|Sim| V["Atualizar Dir e retomar movimento"]:::estado
-    end
+    J -->|ESTADO_REVERSAO| U{"Passaram 500 ms?"}:::decisao
+    U -->|Sim| V["Atualizar Dir e retomar movimento"]:::estado
+    U -->|Não| Z
 
-    P -->|Não| C
-    R -->|Não| C
-    S -->|Não| C
-    U -->|Não| C
-    L --> C
-    N --> C
-    O --> C
-    Q --> C
-    V --> C
+    L --> Z
+    N --> Z
+    O --> Z
+    Q --> Z
+    T --> Z
+    V --> Z
+
+    Z(["Próximo ciclo do superloop"]):::acao --> C
 ```
 
 ---
